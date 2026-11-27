@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Greasy Pole — Fiesta Playtest (v3.2)</title>
+  <title>Greasy Pole — Fiesta Playtest (v3.3)</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -67,9 +67,9 @@
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Phase 1 Sandbox v3.2</span>
+          <span>Phase 1 Sandbox v3.3</span>
           <span>•</span>
-          <span>Layered Fiesta Hazards · Dynamic Follow-Cam · 7 Physics-Tracked Falls · Optional Replays</span>
+          <span>Pavilion Beach Vista · Grease Wear &amp; Courtesy Round · Platform Sabotage · 7 Falls</span>
         </div>
         <h1 class="text-xl font-bold tracking-tight mt-0.5">Greasy Pole — Difficulty, Falls &amp; Celebration Lab</h1>
       </div>
@@ -84,8 +84,8 @@
       </div>
     </header>
 
-    <!-- Primary Controls, Walker & Fiesta Heat Bar -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <!-- Primary Controls & Walker Selector -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <!-- Control Scheme -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between">
@@ -102,26 +102,43 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Modular Rig Walker</span>
-          <span id="walker-stat-label" class="text-xs text-[var(--muted-foreground)]">Balanced</span>
+          <span id="walker-stat-label" class="text-xs text-[var(--muted-foreground)]">Balanced Local</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
           <button data-walker="vinny" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Vinny</button>
-          <button data-walker="joey" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Joey</button>
+          <button data-walker="capn" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Cap'n</button>
           <button data-walker="sully" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Sully</button>
         </div>
       </div>
+    </section>
 
-      <!-- Fiesta Heat Difficulty -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Fiesta Heat Preset</span>
-          <span id="heat-desc" class="text-xs text-[var(--muted-foreground)]">Fri · Crisco + Light Gull</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button data-heat="friday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Fri Heat</button>
-          <button data-heat="saturday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Sat Slop</button>
-          <button data-heat="champions" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Champs</button>
-        </div>
+    <!-- 5-Stage Fiesta Progression Ladder -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Fiesta Stage Progression (Grease Wears Down · Obstacles Layer Up)</span>
+        <span id="heat-desc" class="text-xs text-[var(--primary)] font-semibold">1 · Fresh 100% Crisco (Pure Balance)</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <button data-heat="courtesy" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
+          <div>1. Courtesy</div>
+          <span class="block text-xs opacity-80 font-normal">Fresh Grease</span>
+        </button>
+        <button data-heat="friday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
+          <div>2. Fri Heat</div>
+          <span class="block text-xs opacity-80 font-normal">+ Wind Gusts</span>
+        </button>
+        <button data-heat="saturday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
+          <div>3. Sat Slop</div>
+          <span class="block text-xs opacity-80 font-normal">+ Seagulls</span>
+        </button>
+        <button data-heat="sunday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
+          <div>4. Sun Chaos</div>
+          <span class="block text-xs opacity-80 font-normal">+ Boats &amp; Wakes</span>
+        </button>
+        <button data-heat="champions" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
+          <div>5. Champs</div>
+          <span class="block text-xs opacity-80 font-normal">+ Sabotage</span>
+        </button>
       </div>
     </section>
 
@@ -133,6 +150,7 @@
         <button data-haz="gulls" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Swooping Seagulls</button>
         <button data-haz="throwables" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Boat Crowd Tosses</button>
         <button data-haz="wakes" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Trawler Boat Wakes</button>
+        <button data-haz="sabotage" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Platform Sabotage</button>
       </div>
       <span class="text-xs text-[var(--muted-foreground)]">Toggle individually to test difficulty stacking</span>
     </section>
@@ -187,16 +205,17 @@
 
         <!-- BIG FIESTA VICTORY CELEBRATION OVERLAY! -->
         <div id="celebration-overlay" class="hidden absolute inset-0 flex items-center justify-center p-4 bg-gradient-to-b from-black/35 via-black/25 to-black/75">
-          <div class="max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-amber-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md">
+          <div id="celebration-card" class="max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-amber-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md">
             <div class="flex items-center justify-center gap-1.5">
               <span class="h-1.5 w-8 rounded bg-emerald-500"></span>
               <span class="h-1.5 w-8 rounded bg-white"></span>
               <span class="h-1.5 w-8 rounded bg-red-500"></span>
             </div>
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Viva San Pietro · Gloucester, MA</div>
-              <h2 class="text-2xl font-black tracking-tight mt-0.5 text-white">CHAMPION OF THE POLE!</h2>
+              <div id="cel-eyebrow" class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Viva San Pietro · Gloucester, MA</div>
+              <h2 id="cel-heading" class="text-2xl font-black tracking-tight mt-0.5 text-white">CHAMPION OF THE POLE!</h2>
               <div id="cel-lunge-badge" class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-red-600 text-xs font-extrabold uppercase tracking-wide">SUPERMAN DIVE GRAB!</div>
+              <p id="cel-note" class="hidden mt-1.5 text-xs text-amber-200/95 leading-snug"></p>
             </div>
 
             <div class="grid grid-cols-3 gap-2 bg-white/10 rounded-xl p-2.5 text-xs font-mono">
@@ -210,7 +229,7 @@
                 Watch Slow-Mo Replay
               </button>
               <button id="btn-cel-next" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-                Next Heat →
+                Next: Fri Heat →
               </button>
               <button id="btn-cel-retry" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
                 Run Again (R)
@@ -227,6 +246,9 @@
               <span id="wipeout-dist" class="text-xs font-mono text-white/85">14.2 ft / 45 ft</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-wipeout-next" class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+                Next: Fri Heat →
+              </button>
               <button id="btn-wipeout-replay" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
                 Watch Slow-Mo Replay
               </button>
@@ -251,6 +273,7 @@
               <button id="btn-replay-speed" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs font-semibold">0.35×</button>
               <button id="btn-replay-crop" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs font-semibold">Frame: 16:9</button>
               <button id="btn-replay-export" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Save Clip</button>
+              <button id="btn-replay-next" class="hidden px-3 py-1 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold">Next: Fri Heat →</button>
               <button id="btn-replay-retry" class="px-3.5 py-1 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">TRY AGAIN (R)</button>
             </div>
           </div>
@@ -270,6 +293,8 @@
           <div><span class="text-[var(--muted-foreground)]">FLAGS:</span> <strong id="stat-flags">0</strong></div>
           <div><span class="text-[var(--muted-foreground)]">STYLE:</span> <strong id="stat-score">0</strong></div>
           <div><span class="text-[var(--muted-foreground)]">GRIP:</span> <strong id="stat-grip">100%</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">GREASE:</span> <strong id="stat-grease">100%</strong></div>
+          <div id="badge-badform" class="hidden text-amber-400 font-bold">BAD FORM!</div>
         </div>
         <div class="text-[var(--muted-foreground)]">
           Keys: <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">A/D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">←/→</kbd> Balance ·
@@ -331,15 +356,15 @@
     <!-- Fall & Lunge Discovery Guide -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-        <h3 class="font-bold text-sm">Context-Sensitive Action / Lunge</h3>
+        <h3 class="font-bold text-sm">Cap'n, Vinny &amp; Sully + Action/Lunge</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          One smart button adapts to the threat: <strong>SWAT!</strong> swooping seagulls with a baseball swing (+200), <strong>BAT!</strong> crumpled aluminum cans or <strong>CATCH!</strong> water balloons right back at the boat (+250), and switches to <strong>LUNGE!</strong> once the flag is in reach!
+          Try <strong>Cap'n</strong> (short yellow-slicker frame dodges overhead gulls &amp; cans more easily, balanced by small steps &amp; shorter lunge reach). Hit <strong>ACTION</strong> to <strong>SWAT!</strong> gulls (+200), <strong>BAT!</strong> aluminum cans or <strong>CATCH!</strong> water balloons (+250), or <strong>LUNGE!</strong> at the flag!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-        <h3 class="font-bold text-sm">Duck / Brace &amp; Readable Grease</h3>
+        <h3 class="font-bold text-sm">Courtesy Round, Grease Wear &amp; Sabotage</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          Hold <strong>DUCK</strong> (or both Lean L+R / pull Left in One-Thumb) to slip under gulls &amp; high thrown cans (+150), brake speed, and halve wind gusts. Watch Vinny's feet visibly splay on Crisco before triggering a <strong>Straddle</strong> or <strong>Sky-Kick</strong>!
+          Round 1 is the <strong>Courtesy Round</strong>: fresh 100% Crisco wears down as you walk and carries into Stage 2. Don't snatch the Round 1 flag unless you want the secret <strong>BAD FORM!</strong> booby prize. In Stage 5, rivals on the left pier stomp &amp; sling slop!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -354,50 +379,82 @@
 
   <script>
     // =========================================================================
-    // 1. WALKERS, HEATS & MODULAR HAZARD CONFIG
+    // 1. WALKERS, 5 FIESTA STAGES & MODULAR HAZARD CONFIG
     // =========================================================================
     const WALKERS = {
       vinny: {
         name: 'Vinny', desc: 'Balanced Local',
         mass: 1.0, stridePower: 1.0, gripBonus: 1.0, windResist: 1.0, lungeReach: 1.0, recoveryTorque: 1.0,
+        heightScale: 1.0, duckGrace: 1.0,
         bodyW: 30, bodyH: 34, headR: 14,
         skin: '#f2a96e', skinDark: '#d88c52', shirt: '#faf5e6', shirtStripe: 'rgba(180,165,140,0.45)',
         shorts: '#d93829', hair: '#291c15', style: 'mustache_bald'
       },
-      joey: {
-        name: 'Joey "The Eel"', desc: 'Light · Fast · Big Lunge',
-        mass: 0.78, stridePower: 1.24, gripBonus: 0.92, windResist: 0.70, lungeReach: 1.26, recoveryTorque: 1.16,
-        bodyW: 24, bodyH: 33, headR: 13,
-        skin: '#eab07e', skinDark: '#cf905c', shirt: '#f6d24c', shirtStripe: '#1c5d99',
-        shorts: '#1c7c8c', hair: '#382214', style: 'headband_curls'
+      capn: {
+        name: "Cap'n", desc: 'Short · Easy Duck · Small Steps',
+        mass: 0.92, stridePower: 0.78, gripBonus: 1.14, windResist: 1.08, lungeReach: 0.80, recoveryTorque: 1.24,
+        heightScale: 0.76, duckGrace: 1.45,
+        bodyW: 26, bodyH: 26, headR: 12.5,
+        skin: '#f4b582', skinDark: '#d69562', shirt: '#facc15', shirtStripe: '#1e1612',
+        shorts: '#eab308', hair: '#261912', style: 'yellow_slicker'
       },
       sully: {
         name: 'Big Sully', desc: 'Heavy · Windproof',
         mass: 1.35, stridePower: 0.85, gripBonus: 1.15, windResist: 1.48, lungeReach: 0.88, recoveryTorque: 0.88,
+        heightScale: 1.10, duckGrace: 0.85,
         bodyW: 38, bodyH: 37, headR: 15,
         skin: '#edb38e', skinDark: '#cf926d', shirt: '#1d3b66', shirtStripe: 'rgba(255,255,255,0.22)',
         shorts: '#b59a6a', hair: '#523420', style: 'beard_cap'
       }
     };
 
+    const HEAT_ORDER = ['courtesy', 'friday', 'saturday', 'sunday', 'champions'];
+
     const HEATS = {
+      courtesy: {
+        short: 'Courtesy',
+        nextLabel: 'Next: Fri Heat (+ Wind) →',
+        label: '1 · Fresh 100% Crisco (Pure Balance)',
+        banner: "ROUND 1 · COURTESY ROUND — Scrub fresh grease & score distance! (Unwritten rule: don't grab the flag yet…)",
+        baseGrease: 1.00, greaseMult: 1.18, windAmp: 0, windFreq: 0.1, hazardScale: 0.5, allowOverlap: false,
+        patches: [[0.18, 0.36], [0.46, 0.66], [0.74, 0.94]],
+        defaultHazards: { gusts: false, gulls: false, throwables: false, wakes: false, sabotage: false }
+      },
       friday: {
-        label: 'Fri · Crisco + Light Gull',
-        greaseMult: 0.94, windAmp: 0.78, windFreq: 0.26, hazardScale: 0.58, allowOverlap: false,
-        patches: [[0.28, 0.40], [0.62, 0.76]],
-        defaultHazards: { gusts: true, gulls: true, throwables: false, wakes: false }
+        short: 'Fri Heat',
+        nextLabel: 'Next: Sat Slop (+ Gulls) →',
+        label: '2 · Worn Grease + Harbor Wind Gusts',
+        banner: 'STAGE 2 · FRIDAY HEAT — NEW: Telegraphed Harbor Wind Gusts (Grease worn down!)',
+        baseGrease: 0.84, greaseMult: 0.96, windAmp: 0.85, windFreq: 0.28, hazardScale: 0.65, allowOverlap: false,
+        patches: [[0.24, 0.39], [0.58, 0.74]],
+        defaultHazards: { gusts: true, gulls: false, throwables: false, wakes: false, sabotage: false }
       },
       saturday: {
-        label: 'Sat · Gulls + Boat Cans',
-        greaseMult: 1.18, windAmp: 1.05, windFreq: 0.34, hazardScale: 0.88, allowOverlap: false,
-        patches: [[0.20, 0.33], [0.48, 0.62], [0.74, 0.87]],
-        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: false }
+        short: 'Sat Slop',
+        nextLabel: 'Next: Sun Chaos (+ Boats & Wakes) →',
+        label: '3 · + Swooping Seagulls (Duck or Swat!)',
+        banner: 'STAGE 3 · SATURDAY SLOP — NEW: Swooping Gloucester Seagulls (Duck or hit Action to Swat!)',
+        baseGrease: 0.74, greaseMult: 0.86, windAmp: 0.98, windFreq: 0.32, hazardScale: 0.82, allowOverlap: false,
+        patches: [[0.22, 0.35], [0.56, 0.70]],
+        defaultHazards: { gusts: true, gulls: true, throwables: false, wakes: false, sabotage: false }
+      },
+      sunday: {
+        short: 'Sun Chaos',
+        nextLabel: 'Next: Champs (+ Sabotage) →',
+        label: '4 · + Boat Crowd Tosses & Trawler Wakes',
+        banner: 'STAGE 4 · SUNDAY CHAOS — NEW: Boat Cans, Water Balloons & Trawler Wakes!',
+        baseGrease: 0.66, greaseMult: 0.78, windAmp: 1.08, windFreq: 0.36, hazardScale: 0.96, allowOverlap: false,
+        patches: [[0.26, 0.40], [0.64, 0.78]],
+        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: true, sabotage: false }
       },
       champions: {
-        label: 'Champs · Full Harbor Chaos',
-        greaseMult: 1.40, windAmp: 1.35, windFreq: 0.44, hazardScale: 1.25, allowOverlap: true,
-        patches: [[0.16, 0.31], [0.42, 0.59], [0.68, 0.88]],
-        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: true }
+        short: 'Champs',
+        nextLabel: 'Play Again: Round 1 Courtesy →',
+        label: '5 · + Platform Rival Sabotage & Combos!',
+        banner: 'STAGE 5 · CHAMPIONS ROUND — NEW: Platform Rival Sabotage (Watch the pier for Stomps & Slop!)',
+        baseGrease: 0.58, greaseMult: 0.72, windAmp: 1.24, windFreq: 0.42, hazardScale: 1.18, allowOverlap: true,
+        patches: [[0.20, 0.34], [0.54, 0.70]],
+        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: true, sabotage: true }
       }
     };
 
@@ -539,6 +596,34 @@
             o.start(c.currentTime + offset); o.stop(c.currentTime + offset + 1.0);
           });
         });
+      },
+      badFormBoo() {
+        const c = this.ensure(); if (!c) return;
+        [233.1, 220.0, 185.0].forEach((freq, idx) => {
+          const offset = idx * 0.24;
+          const dur = idx === 2 ? 0.55 : 0.21;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, c.currentTime + offset);
+          if (idx === 2) o.frequency.exponentialRampToValueAtTime(155, c.currentTime + offset + dur);
+          const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 540;
+          g.gain.setValueAtTime(0.001, c.currentTime + offset);
+          g.gain.linearRampToValueAtTime(0.11, c.currentTime + offset + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + offset + dur);
+          o.connect(f); f.connect(g); g.connect(c.destination);
+          o.start(c.currentTime + offset); o.stop(c.currentTime + offset + dur + 0.02);
+        });
+      },
+      stompThud() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(110, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(38, c.currentTime + 0.22);
+        g.gain.setValueAtTime(0.26, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.24);
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + 0.25);
       }
     };
 
@@ -561,8 +646,10 @@
     const app = {
       controlMode: 'twothumb', // Two-thumb default!
       walkerKey: 'vinny',
-      heatKey: 'friday',       // Smooth progressive ramp starting on Friday Heat!
-      hazardsEnabled: { ...HEATS.friday.defaultHazards },
+      heatKey: 'courtesy',     // Start on Round 1 Courtesy Round!
+      hazardsEnabled: { ...HEATS.courtesy.defaultHazards },
+      poleWear: new Array(20).fill(HEATS.courtesy.baseGrease),
+      badFormUnlocked: false,
       tuningPreset: 'arcade',
       tuning: { ...TUNING_PRESETS.arcade },
       bestDistFt: 0,
@@ -594,6 +681,30 @@
       particles: [],
       fireworks: []
     };
+
+    function initPoleWear(heatKey, carryWear = false) {
+      const base = HEATS[heatKey].baseGrease;
+      for (let i = 0; i < 20; i++) {
+        app.poleWear[i] = carryWear ? Math.max(0.32, Math.min(base, app.poleWear[i])) : base;
+      }
+    }
+    function getPoleGreaseAt(pos) {
+      const idx = Math.max(0, Math.min(19, Math.floor(pos * 20)));
+      return app.poleWear[idx];
+    }
+    function scrubPoleAt(pos, amount) {
+      const idx = Math.max(0, Math.min(19, Math.floor(pos * 20)));
+      const prev = app.poleWear[idx];
+      app.poleWear[idx] = Math.max(0.32, app.poleWear[idx] - amount);
+      if (idx > 0) app.poleWear[idx - 1] = Math.max(0.32, app.poleWear[idx - 1] - amount * 0.45);
+      if (idx < 19) app.poleWear[idx + 1] = Math.max(0.32, app.poleWear[idx + 1] - amount * 0.45);
+      if (prev > app.poleWear[idx] && app.sim) app.sim.greaseScrubbed += (prev - app.poleWear[idx]);
+    }
+    function getAvgPoleGreasePct() {
+      let sum = 0;
+      for (let i = 0; i < 20; i++) sum += app.poleWear[i];
+      return Math.round((sum / 20) * 100);
+    }
 
     function createFreshSim() {
       app.seed = (app.seed + 7919) >>> 0;
@@ -659,8 +770,12 @@
         lungeStyle: '',
         outcome: null,      // WIN | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | DEADPAN_TIMBER | SITTING_PLOP | HAZARD_WIPEOUT | WHIFF
         outcomeTitle: '',
-        impactLabel: '',    // comic word ("BONK!", "OUCH!", "TIMBER.", "WELP.", "SNATCH!")
-        caption: 'TAP STRIDE TO STEP ONTO THE POLE!',
+        impactLabel: '',    // comic word ("BONK!", "OUCH!", "TIMBER.", "WELP.", "BAD FORM!")
+        caption: HEATS[app.heatKey].banner,
+        stageBannerTimer: 3.4,
+        greaseScrubbed: 0,
+        badForm: false,
+        bystanderMood: 'watch',
         impactPulse: 0,
         splashAmt: 0,
         splashAge: 0,
@@ -675,9 +790,14 @@
         nextGullAt: 3.6,
         nextThrowAt: 4.5,
         nextWakeAt: 5.0,
+        nextSabotageAt: 3.2,
         globalHazardCooldown: 0,
         wakeWave: 0,        // 0..1 active trawler wake rippling pole
         wakePhase: 0,
+        stompWave: 0,       // 0..1 active platform stomp shockwave
+        stompPhase: 0,
+        stompBraced: false,
+        sabotage: null,     // { kind:'stomp'|'slop', actorIdx, telegraph, maxTelegraph, fired, slopPos, slopT, slopDur }
         gulls: [],          // { targetPos, progress, dir, hit, dodged, swatted, knockX, knockY, knockVx, knockVy, spin }
         throwables: [],     // { kind:'can'|'balloon', targetPos, t, dur, hit, dodged, countered, returnT, returnDur, dir }
         hornPulse: 0        // celebratory boat horn rings!
@@ -730,7 +850,8 @@
 
     function computeLungeReach(s, w) {
       const offBalance = Math.abs(s.leanAngle) > 0.44;
-      return (0.14 + s.forwardVel * 0.44) * w.lungeReach * app.tuning.lungeForgiveness * (offBalance ? 0.90 : 1.04);
+      const courtesyMult = app.heatKey === 'courtesy' ? 0.86 : 1.0;
+      return (0.14 + s.forwardVel * 0.44) * w.lungeReach * app.tuning.lungeForgiveness * courtesyMult * (offBalance ? 0.90 : 1.04);
     }
 
     function getActionContext(s) {
@@ -784,8 +905,15 @@
       s.poleFlex = Math.min(0.7, s.poleFlex + 0.085 * w.mass);
       s.kneeBend = 0.36;
 
+      // Scrub fresh grease on every stride & compute local slipperiness!
+      const prevScrub = s.greaseScrubbed;
+      scrubPoleAt(s.polePos, 0.055);
+      if (app.heatKey === 'courtesy' && s.greaseScrubbed > prevScrub) s.styleScore += 15;
+      const localGrease = getPoleGreaseAt(s.polePos);
+      const tipExtra = (app.heatKey === 'courtesy' && s.polePos > 0.76) ? 1.38 : 1.0;
+
       // Harder, punchier grease kick impulses!
-      const slipChance = (onGrease ? 0.82 : 0.28) * heat.greaseMult * app.tuning.greaseSlip / w.gripBonus;
+      const slipChance = (onGrease ? 0.82 : 0.28) * heat.greaseMult * localGrease * tipExtra * app.tuning.greaseSlip / w.gripBonus;
       const slipDir = (s.stridePhase % (Math.PI * 2) > Math.PI) ? 1 : -1;
       const slipImpulse = (0.21 + s.rapidStepStreak * 0.14) * slipChance;
       s.leanVel += slipDir * slipImpulse * (0.7 + app.rng() * 0.7);
@@ -793,7 +921,7 @@
       if (onGrease) {
         s.leftFootSlip = slipDir < 0 ? 0.65 : 0;
         s.rightFootSlip = slipDir > 0 ? 0.65 : 0;
-        s.footSpread = Math.min(1.15, s.footSpread + ((0.18 + s.rapidStepStreak * 0.09) * heat.greaseMult * app.tuning.greaseSlip) / w.gripBonus);
+        s.footSpread = Math.min(1.15, s.footSpread + ((0.18 + s.rapidStepStreak * 0.09) * heat.greaseMult * localGrease * tipExtra * app.tuning.greaseSlip) / w.gripBonus);
         spawnParticles('grease', 6, s.polePos, 0.03, s.latOffset);
       } else {
         s.footSpread *= 0.72;
@@ -962,141 +1090,165 @@
         s.shake = 12;
         s.flagGrabbed = true;
         s.impactPulse = 1.0;
-        s.impactLabel = 'GOT IT!!';
-        s.face = 'triumph';
-        s.outcomeTitle = s.lungeStyle || 'FLAG GRABBED!';
-        s.caption = `VIVA SAN PIETRO!! ${s.outcomeTitle}`;
-        s.styleScore += 1000 + s.hazardsDodged * 120;
-        app.flagsWon += 1;
-        app.bestDistFt = 45.0;
-        addPopup(s.outcomeTitle, '#4ade80');
-        spawnParticles('confetti', 38, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
-        spawnFirework(640, 110);
-        spawnFirework(480, 95);
-        s.hornPulse = 1.0;
-        audio.celebrationHorns();
-      } else if (type === 'STRADDLE') {
-        app.settleTimer = 1.95;
-        s.hitstop = 0.12;
-        s.shake = 14;
-        s.forwardVel = 0;
-        s.height = -0.42;
-        s.kneeBend = 0.94;
-        s.poleFlex = 0.78;
-        s.impactPulse = 1.0;
-        s.impactLabel = 'OUCH!!';
-        s.face = 'wince';
-        s.outcomeTitle = 'NUTCRACKER STRADDLE!';
-        s.caption = 'OOOH!! RIGHT ON THE TELEPHONE POLE!!';
-        s.styleScore += 280;
-        addPopup('NUTCRACKER! +280', '#fb923c');
-        audio.straddle();
-      } else if (type === 'LOG_BOUNCE') {
-        app.settleTimer = 1.85;
-        s.hitstop = 0.09;
-        s.shake = 9 + s.fallEnergy * 4;
-        s.vertVel = 0.85 + s.fallEnergy * 0.42;
-        s.pitch = 1.35;
-        s.rollSpinVel = s.fallDir * (5.8 + s.fallEnergy * 3.0);
-        s.impactPulse = 1.0;
-        s.impactLabel = 'BONK!';
-        s.face = 'wince';
-        s.outcomeTitle = 'LOG-BOUNCE CHIN CHECK!';
-        s.caption = 'BOING!! HE BOUNCED RIGHT OFF THE LOG!!';
-        s.styleScore += 320;
-        addPopup('LOG BOUNCE! +320', '#facc15');
-        audio.bonk();
-      } else if (type === 'SKY_KICK') {
-        app.settleTimer = 1.85;
-        s.hitstop = 0.08;
-        s.shake = 8 + s.fallEnergy * 4;
-        s.vertVel = 1.45 + s.fallEnergy * 0.65; // Scaled launch into cartoon backflip!
-        s.rollSpinVel = -(6.8 + s.fallEnergy * 3.8);
-        s.pitch = -1.2;
-        s.impactPulse = 0.9;
-        s.impactLabel = 'WHOA!!';
-        s.face = 'panic';
-        s.outcomeTitle = 'BANANA-PEEL SKY-KICK!';
-        s.caption = 'FEET STRAIGHT OVER HIS HEAD!! FULL BACKFLIP!!';
-        s.styleScore += 350;
-        addPopup('SKY-KICK FLIP! +350', '#c084fc');
-        audio.slideWhistle();
-      } else if (type === 'KOALA_SLIDE') {
-        app.settleTimer = 2.05;
-        s.koalaMode = true;
-        s.forwardVel = Math.max(0.08, s.forwardVel * 0.6);
-        s.height = 0;
-        s.latOffset *= 0.25;
-        s.poleFlex = 0.38;
-        s.impactPulse = 0.6;
-        s.impactLabel = 'HOLD ON!';
-        s.face = 'panic';
-        s.outcomeTitle = 'KOALA POLE-HUGGER!';
-        s.caption = 'HE\'S HANGING UPSIDE DOWN UNDER THE GREASE!!';
-        s.styleScore += 300;
-        addPopup('KOALA SLIDE! +300', '#38bdf8');
-        audio.slideWhistle();
-      } else if (type === 'DEADPAN_TIMBER') {
-        app.settleTimer = 1.80;
-        s.hitstop = 0.04;
-        s.shake = 2;
-        s.forwardVel *= 0.2;
-        s.vertVel = 0;
-        s.pitch = 0;
-        s.kneeBend = 0;
-        s.rollSpin = s.leanAngle * 0.78;
-        s.rollSpinVel = s.fallDir * 1.45;
-        s.impactPulse = 0.48;
-        s.impactLabel = 'TIMBER.';
-        s.face = 'deadpan';
-        s.outcomeTitle = 'THE STATUE TIMBER';
-        s.caption = 'TIMBER... NOT EVEN A FLINCH.';
-        s.styleScore += 180;
-        addPopup('STATUE TIMBER +180', '#94a3b8');
-        audio.deadpanPlop();
-      } else if (type === 'SITTING_PLOP') {
-        app.settleTimer = 1.75;
-        s.hitstop = 0.04;
-        s.shake = 2;
-        s.forwardVel *= 0.2;
-        s.vertVel = 0;
-        s.pitch = 0;
-        s.rollSpin = 0;
-        s.rollSpinVel = s.fallDir * 0.22;
-        s.impactPulse = 0.48;
-        s.impactLabel = 'WELP.';
-        s.face = 'deadpan';
-        s.outcomeTitle = 'THE POLITE SIT-DOWN';
-        s.caption = 'HE JUST SAT DOWN AND ACCEPTED HIS FATE.';
-        s.styleScore += 200;
-        addPopup('POLITE SIT-DOWN +200', '#7dd3fc');
-        audio.deadpanPlop();
-      } else if (type === 'WHIFF') {
-        app.settleTimer = 1.75;
-        s.hitstop = 0.1;
-        s.impactPulse = 0.8;
-        s.impactLabel = 'SO CLOSE!';
-        s.face = 'wince';
-        s.outcomeTitle = 'FINGERTIP WHIFF!';
-        s.caption = 'HIS FINGERTIPS BRUSHED THE FLAG!! HEARTBREAK!!';
-        s.styleScore += 220;
-        addPopup('FINGERTIP WHIFF!', '#f87171');
-        audio.bonk();
+        if (app.heatKey === 'courtesy') {
+          s.badForm = true;
+          app.badFormUnlocked = true;
+          s.bystanderMood = 'boo';
+          s.impactLabel = 'BAD FORM!';
+          s.face = 'panic';
+          s.outcomeTitle = 'ACHIEVEMENT: GREASE HOG (BOOBY PRIZE)';
+          s.caption = "HEY!! BAD FORM!! YOU'RE NOT SUPPOSED TO WIN ROUND 1!!";
+          s.styleScore += 300;
+          app.bestDistFt = 45.0;
+          addPopup('BAD FORM! BOOBY PRIZE!', '#fb923c');
+          spawnParticles('confetti', 22, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
+          audio.badFormBoo();
+        } else {
+          s.bystanderMood = 'cheer';
+          s.impactLabel = 'GOT IT!!';
+          s.face = 'triumph';
+          s.outcomeTitle = s.lungeStyle || 'FLAG GRABBED!';
+          s.caption = `VIVA SAN PIETRO!! ${s.outcomeTitle}`;
+          s.styleScore += 1000 + s.hazardsDodged * 120;
+          app.flagsWon += 1;
+          app.bestDistFt = 45.0;
+          addPopup(s.outcomeTitle, '#4ade80');
+          spawnParticles('confetti', 38, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
+          spawnFirework(640, 110);
+          spawnFirework(480, 95);
+          s.hornPulse = 1.0;
+          audio.celebrationHorns();
+        }
       } else {
-        // HAZARD_WIPEOUT
-        app.settleTimer = 1.8;
-        s.hitstop = 0.1;
-        s.shake = 10 + s.fallEnergy * 3;
-        s.vertVel = 1.15 + s.fallEnergy * 0.42;
-        s.rollSpinVel = s.fallDir * (6.8 + s.fallEnergy * 3.2);
-        s.impactPulse = 1.0;
-        s.impactLabel = 'SPLAT!';
-        s.face = 'panic';
-        s.outcomeTitle = 'HARBOR HAZARD WIPEOUT!';
-        s.caption = customCaption || 'NAILED BY THE FIESTA HARBOR CHAOS!!';
-        s.styleScore += 260;
-        addPopup('WIPEOUT! +260', '#38bdf8');
-        audio.bonk();
+        scrubPoleAt(s.polePos, 0.12);
+        if (app.heatKey === 'courtesy') {
+          const courtesyPts = Math.round(s.polePos * 450 + s.greaseScrubbed * 80);
+          s.styleScore += courtesyPts;
+        }
+        if (type === 'STRADDLE') {
+          app.settleTimer = 1.95;
+          s.hitstop = 0.12;
+          s.shake = 14;
+          s.forwardVel = 0;
+          s.height = -0.42;
+          s.kneeBend = 0.94;
+          s.poleFlex = 0.78;
+          s.bystanderMood = 'wince';
+          s.impactPulse = 1.0;
+          s.impactLabel = 'OUCH!!';
+          s.face = 'wince';
+          s.outcomeTitle = 'NUTCRACKER STRADDLE!';
+          s.caption = 'OOOH!! RIGHT ON THE TELEPHONE POLE!!';
+          s.styleScore += 280;
+          addPopup('NUTCRACKER! +280', '#fb923c');
+          audio.straddle();
+        } else if (type === 'LOG_BOUNCE') {
+          app.settleTimer = 1.85;
+          s.hitstop = 0.09;
+          s.shake = 9 + s.fallEnergy * 4;
+          s.vertVel = 0.85 + s.fallEnergy * 0.42;
+          s.pitch = 1.35;
+          s.rollSpinVel = s.fallDir * (5.8 + s.fallEnergy * 3.0);
+          s.impactPulse = 1.0;
+          s.impactLabel = 'BONK!';
+          s.face = 'wince';
+          s.outcomeTitle = 'LOG-BOUNCE CHIN CHECK!';
+          s.caption = 'BOING!! HE BOUNCED RIGHT OFF THE LOG!!';
+          s.styleScore += 320;
+          addPopup('LOG BOUNCE! +320', '#facc15');
+          audio.bonk();
+        } else if (type === 'SKY_KICK') {
+          app.settleTimer = 1.85;
+          s.hitstop = 0.08;
+          s.shake = 8 + s.fallEnergy * 4;
+          s.vertVel = 1.45 + s.fallEnergy * 0.65; // Scaled launch into cartoon backflip!
+          s.rollSpinVel = -(6.8 + s.fallEnergy * 3.8);
+          s.pitch = -1.2;
+          s.impactPulse = 0.9;
+          s.impactLabel = 'WHOA!!';
+          s.face = 'panic';
+          s.outcomeTitle = 'BANANA-PEEL SKY-KICK!';
+          s.caption = 'FEET STRAIGHT OVER HIS HEAD!! FULL BACKFLIP!!';
+          s.styleScore += 350;
+          addPopup('SKY-KICK FLIP! +350', '#c084fc');
+          audio.slideWhistle();
+        } else if (type === 'KOALA_SLIDE') {
+          app.settleTimer = 2.05;
+          s.koalaMode = true;
+          s.forwardVel = Math.max(0.08, s.forwardVel * 0.6);
+          s.height = 0;
+          s.latOffset *= 0.25;
+          s.poleFlex = 0.38;
+          s.impactPulse = 0.6;
+          s.impactLabel = 'HOLD ON!';
+          s.face = 'panic';
+          s.outcomeTitle = 'KOALA POLE-HUGGER!';
+          s.caption = 'HE\'S HANGING UPSIDE DOWN UNDER THE GREASE!!';
+          s.styleScore += 300;
+          addPopup('KOALA SLIDE! +300', '#38bdf8');
+          audio.slideWhistle();
+        } else if (type === 'DEADPAN_TIMBER') {
+          app.settleTimer = 1.80;
+          s.hitstop = 0.04;
+          s.shake = 2;
+          s.forwardVel *= 0.2;
+          s.vertVel = 0;
+          s.pitch = 0;
+          s.kneeBend = 0;
+          s.rollSpin = s.leanAngle * 0.78;
+          s.rollSpinVel = s.fallDir * 1.45;
+          s.impactPulse = 0.48;
+          s.impactLabel = 'TIMBER.';
+          s.face = 'deadpan';
+          s.outcomeTitle = 'THE STATUE TIMBER';
+          s.caption = 'TIMBER... NOT EVEN A FLINCH.';
+          s.styleScore += 180;
+          addPopup('STATUE TIMBER +180', '#94a3b8');
+          audio.deadpanPlop();
+        } else if (type === 'SITTING_PLOP') {
+          app.settleTimer = 1.75;
+          s.hitstop = 0.04;
+          s.shake = 2;
+          s.forwardVel *= 0.2;
+          s.vertVel = 0;
+          s.pitch = 0;
+          s.rollSpin = 0;
+          s.rollSpinVel = s.fallDir * 0.22;
+          s.impactPulse = 0.48;
+          s.impactLabel = 'WELP.';
+          s.face = 'deadpan';
+          s.outcomeTitle = 'THE POLITE SIT-DOWN';
+          s.caption = 'HE JUST SAT DOWN AND ACCEPTED HIS FATE.';
+          s.styleScore += 200;
+          addPopup('POLITE SIT-DOWN +200', '#7dd3fc');
+          audio.deadpanPlop();
+        } else if (type === 'WHIFF') {
+          app.settleTimer = 1.75;
+          s.hitstop = 0.1;
+          s.impactPulse = 0.8;
+          s.impactLabel = 'SO CLOSE!';
+          s.face = 'wince';
+          s.outcomeTitle = 'FINGERTIP WHIFF!';
+          s.caption = 'HIS FINGERTIPS BRUSHED THE FLAG!! HEARTBREAK!!';
+          s.styleScore += 220;
+          addPopup('FINGERTIP WHIFF!', '#f87171');
+          audio.bonk();
+        } else {
+          // HAZARD_WIPEOUT
+          app.settleTimer = 1.8;
+          s.hitstop = 0.1;
+          s.shake = 10 + s.fallEnergy * 3;
+          s.vertVel = 1.15 + s.fallEnergy * 0.42;
+          s.rollSpinVel = s.fallDir * (6.8 + s.fallEnergy * 3.2);
+          s.impactPulse = 1.0;
+          s.impactLabel = 'SPLAT!';
+          s.face = 'panic';
+          s.outcomeTitle = 'HARBOR HAZARD WIPEOUT!';
+          s.caption = customCaption || 'NAILED BY THE FIESTA HARBOR CHAOS!!';
+          s.styleScore += 260;
+          addPopup('WIPEOUT! +260', '#38bdf8');
+          audio.bonk();
+        }
       }
       updateHUD();
     }
@@ -1105,6 +1257,9 @@
       const s = app.sim;
       const w = WALKERS[app.walkerKey];
       const heat = HEATS[app.heatKey];
+      const clearsOverhead = (sim, walker) => sim.isDucking
+        ? (walker.duckGrace >= 0.9 || sim.kneeBend > 0.52)
+        : (walker.duckGrace > 1.2 && (sim.kneeBend >= 0.28 || Math.abs(sim.leanAngle) >= 0.24));
 
       // Hitstop dramatic freeze!
       if (s.hitstop > 0) {
@@ -1173,7 +1328,8 @@
       s.globalHazardCooldown = Math.max(0, s.globalHazardCooldown - FIXED_DT);
       const effRate = app.tuning.hazardRate * heat.hazardScale;
       const activeThreat = s.gulls.some(g => !g.swatted && !g.hit && g.progress < 0.72)
-                        || s.throwables.some(t => !t.countered && !t.hit && t.t < t.dur * 0.96);
+                        || s.throwables.some(t => !t.countered && !t.hit && t.t < t.dur * 0.96)
+                        || Boolean(s.sabotage);
       const canSpawnThreat = s.globalHazardCooldown <= 0 && (heat.allowOverlap || !activeThreat);
 
       // 1) Harbor Gusts
@@ -1215,9 +1371,9 @@
         if (app.mode === 'playing' && !g.hit && !g.dodged && Math.abs(g.progress - 0.52) < 0.09) {
           const distToGull = Math.abs(s.polePos - g.targetPos);
           if (distToGull < 0.095) {
-            if (s.isDucking) {
+            if (clearsOverhead(s, w)) {
               g.dodged = true; s.hazardsDodged++; s.styleScore += 150;
-              addPopup('DUCKED GULL! +150', '#38bdf8'); audio.saveDing();
+              addPopup(s.isDucking ? 'DUCKED GULL! +150' : 'SHORT DODGE! +150', '#38bdf8'); audio.saveDing();
             } else if (Math.abs(s.leanAngle) < 0.48) {
               g.hit = true;
               spawnParticles('feather', 14, s.polePos, 0.72, s.latOffset);
@@ -1265,9 +1421,9 @@
         if (app.mode === 'playing' && !th.hit && !th.dodged && Math.abs(frac - 0.88) < 0.08) {
           const dist = Math.abs(s.polePos - th.targetPos);
           if (th.kind === 'can' && dist < 0.09) {
-            if (s.isDucking) {
+            if (clearsOverhead(s, w)) {
               th.dodged = true; s.hazardsDodged++; s.styleScore += 150;
-              addPopup('DUCKED CAN! +150', '#38bdf8'); audio.saveDing();
+              addPopup(s.isDucking ? 'DUCKED CAN! +150' : 'SHORT DODGE! +150', '#38bdf8'); audio.saveDing();
             } else {
               th.hit = true;
               spawnParticles('feather', 10, s.polePos, 0.5, s.latOffset);
@@ -1313,13 +1469,80 @@
         s.wakePhase += FIXED_DT * 24;
       }
 
+      // 5) Platform Rival Sabotage (Pole Stomps & Crisco Slop Slings!)
+      if (app.mode === 'playing' && app.hazardsEnabled.sabotage && s.polePos > 0.24 && s.polePos < 0.86 && !s.sabotage) {
+        if (canSpawnThreat && s.time >= s.nextSabotageAt) {
+          s.nextSabotageAt = s.time + (4.2 + app.rng() * 2.2) / effRate;
+          s.globalHazardCooldown = heat.allowOverlap ? 1.25 : 2.1;
+          const kind = app.rng() < 0.58 ? 'stomp' : 'slop';
+          s.sabotage = {
+            kind,
+            actorIdx: 1,
+            telegraph: 0.78,
+            maxTelegraph: 0.78,
+            fired: false,
+            slopPos: Math.min(0.88, s.polePos + 0.16 + s.forwardVel * 0.35),
+            slopT: 0,
+            slopDur: 0.62
+          };
+          s.caption = kind === 'stomp'
+            ? 'PLATFORM RIVAL WINDING UP — DUCK TO BRACE STOMP!'
+            : 'INCOMING FRESH CRISCO SLOP FROM THE PIER!';
+        }
+      }
+      if (s.sabotage) {
+        if (!s.sabotage.fired) {
+          s.sabotage.telegraph -= FIXED_DT;
+          if (s.sabotage.telegraph <= 0) {
+            s.sabotage.fired = true;
+            if (s.sabotage.kind === 'stomp') {
+              s.stompWave = 1.0; s.stompPhase = 0; s.stompBraced = false;
+              s.shake = 7;
+              audio.stompThud();
+              s.caption = 'POLE STOMP!! HOLD DUCK TO RIDE IT OUT!';
+            } else {
+              s.sabotage.slopT = 0;
+              audio.step(true);
+            }
+          }
+        } else if (s.sabotage.kind === 'slop') {
+          s.sabotage.slopT += FIXED_DT;
+          if (s.sabotage.slopT >= s.sabotage.slopDur) {
+            const b = Math.max(0, Math.min(19, Math.floor(s.sabotage.slopPos * 20)));
+            app.poleWear[b] = Math.min(1.0, app.poleWear[b] + 0.38);
+            if (b > 0) app.poleWear[b - 1] = Math.min(1.0, app.poleWear[b - 1] + 0.22);
+            if (b < 19) app.poleWear[b + 1] = Math.min(1.0, app.poleWear[b + 1] + 0.22);
+            spawnParticles('grease', 14, s.sabotage.slopPos, 0.08, 0);
+            addPopup('FRESH SLOP!', '#fde047');
+            s.sabotage = null;
+          }
+        } else {
+          s.sabotage.telegraph -= FIXED_DT;
+          if (s.sabotage.telegraph <= -0.45) s.sabotage = null;
+        }
+      }
+      if (s.stompWave > 0) {
+        s.stompWave = Math.max(0, s.stompWave - FIXED_DT * 0.85);
+        s.stompPhase += FIXED_DT * 28;
+        if (app.mode === 'playing' && s.isDucking && s.stompWave > 0.35 && !s.stompBraced) {
+          s.stompBraced = true;
+          s.hazardsDodged += 1;
+          s.styleScore += 150;
+          addPopup('BRACED STOMP! +150', '#38bdf8');
+          audio.saveDing();
+        }
+      }
+
       // -----------------------------------------------------------------------
       // CORE LIVE POLE PHYSICS (Non-linear balance curve, coyote save & duck!)
       // -----------------------------------------------------------------------
       if (app.mode === 'playing') {
+        s.stageBannerTimer = Math.max(0, s.stageBannerTimer - FIXED_DT);
         const onGrease = isOnGreasePatch(s.polePos, heat);
+        const localGrease = getPoleGreaseAt(s.polePos);
+        const tipBoost = (app.heatKey === 'courtesy' && s.polePos > 0.76) ? 1.38 : 1.0;
         const speedPenalty = Math.min(0.62, s.forwardVel * 1.32);
-        const patchPenalty = onGrease ? 0.36 * heat.greaseMult * app.tuning.greaseSlip : 0.08 * heat.greaseMult;
+        const patchPenalty = (onGrease ? 0.36 : 0.08) * heat.greaseMult * localGrease * tipBoost * (onGrease ? app.tuning.greaseSlip : 1.0);
         const wakePenalty = s.wakeWave > 0.2 ? (s.isDucking ? 0.10 : 0.22) : 0;
         s.grip = Math.max(0.14, Math.min(1.0, (1.0 - speedPenalty - patchPenalty - wakePenalty) * w.gripBonus));
 
@@ -1329,7 +1552,7 @@
         if (s.forwardVel < 0.03) s.idleTime += FIXED_DT;
 
         if (s.isDucking && onGrease && s.duckHoldTime > 0.75) {
-          s.footSpread = Math.min(1.1, s.footSpread + FIXED_DT * 0.45);
+          s.footSpread = Math.min(1.1, s.footSpread + FIXED_DT * 0.45 * localGrease);
         } else {
           s.footSpread = Math.max(0, s.footSpread - FIXED_DT * (onGrease ? 0.22 : 0.62));
         }
@@ -1343,14 +1566,15 @@
         const nonLin = 0.72 + Math.abs(s.leanAngle) * 0.65;
         const braceFactor = s.isDucking ? 0.45 : 1.0;
 
-        const gravityTorque = Math.sin(s.leanAngle) * ((app.tuning.gravity * nonLin) / Math.sqrt(w.mass));
+        const gravityTorque = Math.sin(s.leanAngle) * ((app.tuning.gravity * nonLin * (0.85 + 0.15 * (w.heightScale || 1.0))) / Math.sqrt(w.mass));
         const windTorque = ((s.windForce * 1.65) / w.windResist) * braceFactor;
-        const greaseDrift = Math.sin(s.time * 3.7 + s.polePos * 16) * 0.45 * heat.greaseMult * app.tuning.greaseSlip;
+        const greaseDrift = Math.sin(s.time * 3.7 + s.polePos * 16) * 0.45 * heat.greaseMult * localGrease * tipBoost * app.tuning.greaseSlip;
         const hesitationSlip = (s.idleTime > 0.65 && !s.isDucking) ? (s.leanAngle >= 0 ? 1 : -1) * 0.9 : 0;
         const wakeJolt = (s.wakeWave > 0.15 ? Math.sin(s.wakePhase) * 1.85 * s.wakeWave : 0) * braceFactor;
+        const stompJolt = (s.stompWave > 0.12 ? Math.sin(s.stompPhase) * 2.15 * s.stompWave : 0) * braceFactor;
         const playerTorque = steerInput * (4.35 * counterMult * w.recoveryTorque) * (0.40 + s.grip * 0.60);
 
-        s.leanVel += (gravityTorque + windTorque + greaseDrift + hesitationSlip + wakeJolt + playerTorque) * FIXED_DT;
+        s.leanVel += (gravityTorque + windTorque + greaseDrift + hesitationSlip + wakeJolt + stompJolt + playerTorque) * FIXED_DT;
         s.leanVel *= 0.956;
         s.leanAngle += s.leanVel * FIXED_DT;
         s.recentWhip = Math.max(
@@ -1359,7 +1583,7 @@
         );
         s.latOffset = Math.max(-0.58, Math.min(0.58, s.leanAngle * 0.38));
 
-        const targetFlex = (0.09 + s.polePos * s.polePos * 0.36) * w.mass + Math.sin(s.wakePhase) * 0.14 * s.wakeWave;
+        const targetFlex = (0.09 + s.polePos * s.polePos * 0.36) * w.mass + Math.sin(s.wakePhase) * 0.14 * s.wakeWave + Math.sin(s.stompPhase) * 0.18 * s.stompWave;
         s.poleFlex += (targetFlex - s.poleFlex) * 0.16;
 
         const targetKnee = s.isDucking ? 0.86 : (0.14 + Math.min(0.36, Math.abs(s.leanAngle) * 0.35));
@@ -1369,6 +1593,7 @@
         const mill = Math.abs(s.leanAngle) > 0.45 ? 18 : 6;
         s.armLAngle = -s.leanAngle * 1.65 + Math.sin(s.time * mill) * (0.35 + Math.abs(s.leanAngle) * 0.85);
         s.armRAngle = -s.leanAngle * 1.65 + Math.cos(s.time * mill) * (0.35 + Math.abs(s.leanAngle) * 0.85);
+        s.bystanderMood = Math.abs(s.leanAngle) > 0.55 ? 'panic' : 'watch';
 
         const reachNow = computeLungeReach(s, w);
         s.lungeReady = (s.polePos + reachNow >= 0.96 && Math.abs(s.leanAngle) < 0.80);
@@ -1575,6 +1800,10 @@
           flagWhiffFlutter: s.flagWhiffFlutter, impactPulse: s.impactPulse, impactLabel: s.impactLabel,
           splashAmt: s.splashAmt, splashAge: s.splashAge, splashScale: s.splashScale, windForce: s.windForce,
           windTelegraph: s.windTelegraph, windDir: s.windDir, wakeWave: s.wakeWave, wakePhase: s.wakePhase,
+          stompWave: s.stompWave, stompPhase: s.stompPhase,
+          sabotage: s.sabotage ? { ...s.sabotage } : null,
+          bystanderMood: s.bystanderMood, badForm: s.badForm, stageBannerTimer: s.stageBannerTimer,
+          poleWear: app.poleWear.slice(),
           hornPulse: s.hornPulse, caption: s.caption,
           gulls: s.gulls.map(g => ({ ...g })),
           throwables: s.throwables.map(t => ({ ...t }))
@@ -1586,18 +1815,47 @@
       }
     }
 
+    function advanceToNextStage() {
+      const prevKey = app.heatKey;
+      const nextKey = HEAT_ORDER[(HEAT_ORDER.indexOf(prevKey) + 1) % HEAT_ORDER.length];
+      app.heatKey = nextKey;
+      app.hazardsEnabled = { ...HEATS[nextKey].defaultHazards };
+      initPoleWear(nextKey, prevKey === 'courtesy' && nextKey === 'friday');
+      syncHeaderButtons();
+      createFreshSim();
+    }
+
     function enterCelebrationMode() {
       app.mode = 'celebration';
       app.drag.active = false; app.drag.pointerId = null;
       document.getElementById('overlay-twothumb').classList.add('hidden');
       document.getElementById('overlay-onethumb').classList.add('hidden');
       document.getElementById('wipeout-overlay').classList.add('hidden');
-      document.getElementById('cel-lunge-badge').textContent = app.sim.outcomeTitle;
+      const card = document.getElementById('celebration-card');
+      const eyebrow = document.getElementById('cel-eyebrow');
+      const heading = document.getElementById('cel-heading');
+      const badge = document.getElementById('cel-lunge-badge');
+      const note = document.getElementById('cel-note');
+      if (app.sim.badForm) {
+        card.className = 'max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-red-500 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md';
+        eyebrow.textContent = "UNWRITTEN RULE VIOLATED · ST. PETER'S FIESTA";
+        heading.textContent = 'BAD FORM!! (BOOBY PRIZE)';
+        badge.textContent = 'GREASE HOG · EMPTY CRISCO TUB';
+        note.textContent = 'You took the flag in the Courtesy Round! You win the Empty Crisco Tub achievement — now try Friday Heat!';
+        note.classList.remove('hidden');
+      } else {
+        card.className = 'max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-amber-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md';
+        eyebrow.textContent = 'Viva San Pietro · Gloucester, MA';
+        heading.textContent = 'CHAMPION OF THE POLE!';
+        badge.textContent = app.sim.outcomeTitle;
+        note.classList.add('hidden');
+        spawnFirework(240, 110); spawnFirework(560, 95);
+      }
+      document.getElementById('btn-cel-next').textContent = HEATS[app.heatKey].nextLabel;
       document.getElementById('cel-time').textContent = `${app.sim.runDuration.toFixed(1)}s`;
       document.getElementById('cel-dodged').textContent = String(app.sim.hazardsDodged);
       document.getElementById('cel-score').textContent = app.sim.styleScore.toLocaleString();
       document.getElementById('celebration-overlay').classList.remove('hidden');
-      spawnFirework(240, 110); spawnFirework(560, 95);
     }
 
     function enterWipeoutMode() {
@@ -1609,7 +1867,14 @@
       document.getElementById('celebration-overlay').classList.add('hidden');
       document.getElementById('replay-bar').classList.add('hidden');
       document.getElementById('wipeout-title').textContent = app.sim.outcomeTitle;
-      document.getElementById('wipeout-dist').textContent = `${Math.min(45, app.sim.polePos * 45).toFixed(1)} ft / 45 ft`;
+      const distStr = `${Math.min(45, app.sim.polePos * 45).toFixed(1)} ft / 45 ft`;
+      document.getElementById('wipeout-dist').textContent = app.heatKey === 'courtesy'
+        ? `${distStr} · Pole ${getAvgPoleGreasePct()}% greased`
+        : distStr;
+      const nextBtn = document.getElementById('btn-wipeout-next');
+      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN';
+      nextBtn.textContent = HEATS.courtesy.nextLabel;
+      nextBtn.classList.toggle('hidden', !canAdvanceCourtesy);
       document.getElementById('wipeout-overlay').classList.remove('hidden');
     }
 
@@ -1625,6 +1890,10 @@
       app.replayPlaying = true;
       document.getElementById('replay-bar').classList.remove('hidden');
       document.getElementById('replay-outcome-tag').textContent = app.sim.outcomeTitle;
+      const nextBtn = document.getElementById('btn-replay-next');
+      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN';
+      nextBtn.textContent = HEATS.courtesy.nextLabel;
+      nextBtn.classList.toggle('hidden', !canAdvanceCourtesy);
       const scrub = document.getElementById('replay-scrubber');
       scrub.min = startFrame;
       scrub.max = Math.max(startFrame + 1, app.replayBuf.length - 1);
@@ -1649,10 +1918,13 @@
       const polePoint = (frac) => {
         const c = Math.max(0, Math.min(1.22, frac));
         const flex = f.poleFlex * 32 * Math.min(1, c) * Math.min(1, c);
+        const stompRipple = (f.stompWave || 0) > 0.05
+          ? Math.sin(c * 14 - (f.stompPhase || 0)) * 7 * f.stompWave * (1 - c * 0.35)
+          : 0;
         return {
-          x: 155 + c * 515,
-          y: 282 - c * 54 + flex,
-          s: 1.12 - Math.min(1.05, c) * 0.32
+          x: 175 + c * 505,
+          y: 256 + flex + stompRipple,
+          s: 1.04 - Math.min(1.05, c) * 0.14
         };
       };
 
@@ -1703,14 +1975,57 @@
         ctx.beginPath(); ctx.arc(x, cy, r, 0, Math.PI * 2); ctx.arc(x + r * 0.9, cy + 4, r * 0.78, 0, Math.PI * 2); ctx.arc(x - r * 0.85, cy + 6, r * 0.68, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Distant Gloucester Skyline + Twin Blue Domes + Lighthouse
-      ctx.fillStyle = '#47728c';
+      // 1b. Authentic Pavilion Beach Vista (Rocky Neck, Ten Pound Island & Light, Eastern Point)
+      // Distant Eastern Point / Dog Bar Breakwater on right horizon
+      ctx.fillStyle = '#4e7991';
       ctx.beginPath();
-      ctx.moveTo(-260, 205); ctx.quadraticCurveTo(180, 172, 460, 190); ctx.quadraticCurveTo(740, 176, 1140, 198);
-      ctx.lineTo(1140, 230); ctx.lineTo(-260, 230); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#6f97b0'; ctx.fillRect(270, 150, 12, 35); ctx.fillRect(288, 150, 12, 35);
-      ctx.fillStyle = '#2c7ec4'; ctx.beginPath(); ctx.arc(276, 150, 6, Math.PI, 0); ctx.arc(294, 150, 6, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#f2f5f7'; ctx.fillRect(720, 160, 9, 26); ctx.fillStyle = '#d93829'; ctx.fillRect(719, 155, 11, 5);
+      ctx.moveTo(645, 205); ctx.quadraticCurveTo(735, 190, 835, 199); ctx.lineTo(1140, 202); ctx.lineTo(1140, 214); ctx.lineTo(645, 214); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#5c6b75';
+      ctx.fillRect(830, 200, 120, 6);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(918, 191, 5, 10);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(920.5, 190, 2, 0, Math.PI * 2); ctx.fill();
+
+      // Rocky Neck Waterfront Art Colony (left-center harbor cove)
+      ctx.fillStyle = '#3f6a82';
+      ctx.beginPath();
+      ctx.moveTo(-260, 205); ctx.quadraticCurveTo(35, 178, 220, 188); ctx.quadraticCurveTo(335, 184, 392, 205);
+      ctx.lineTo(392, 212); ctx.lineTo(-260, 212); ctx.closePath(); ctx.fill();
+      // Waterfront cottages & wharf shanties along Rocky Neck
+      [
+        [-20, 189, 26, 15, '#8f3d32'],
+        [14, 185, 30, 19, '#c9a96e'],
+        [52, 191, 24, 13, '#3e6b89'],
+        [86, 187, 28, 17, '#9c4c3e'],
+        [124, 190, 22, 14, '#6b7a80'],
+        [208, 191, 26, 13, '#b8864c'],
+        [244, 192, 22, 12, '#475569']
+      ].forEach(([sx, sy, sw, sh, col]) => {
+        ctx.fillStyle = col; ctx.fillRect(sx, sy, sw, sh);
+        ctx.fillStyle = '#2b2420';
+        ctx.beginPath(); ctx.moveTo(sx - 2, sy); ctx.lineTo(sx + sw * 0.5, sy - 6); ctx.lineTo(sx + sw + 2, sy); ctx.closePath(); ctx.fill();
+      });
+      // Dock pilings & sailboat masts at Rocky Neck
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+      [158, 192, 282, 308].forEach((mx, idx) => {
+        ctx.beginPath(); ctx.moveTo(mx, 204); ctx.lineTo(mx, 168 - (idx % 2) * 8); ctx.stroke();
+      });
+
+      // Ten Pound Island & Ten Pound Island Lighthouse (center-harbor icon!)
+      ctx.fillStyle = '#3d634b';
+      ctx.beginPath();
+      ctx.moveTo(435, 206); ctx.quadraticCurveTo(495, 182, 545, 185); ctx.quadraticCurveTo(585, 188, 606, 206);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(448, 201, 145, 5);
+      // Keepers' cottage
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(500, 178, 20, 12);
+      ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.moveTo(498, 178); ctx.lineTo(510, 171); ctx.lineTo(522, 178); ctx.closePath(); ctx.fill();
+      // White conical Ten Pound Island Lighthouse
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(527, 190); ctx.lineTo(529, 155); ctx.lineTo(537, 155); ctx.lineTo(539, 190); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(528, 150, 10, 5);
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(527, 150); ctx.lineTo(533, 144); ctx.lineTo(539, 150); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(253,224,71,0.55)'; ctx.beginPath(); ctx.arc(533, 152, 7, 0, Math.PI * 2); ctx.fill();
 
       // Harbor Water
       const sea = ctx.createLinearGradient(0, 205, 0, VH + 180);
@@ -1736,15 +2051,23 @@
         ctx.stroke();
       }
 
+      // Distant anchored spectator sailboat
+      ctx.save();
+      ctx.translate(340, 222 + Math.sin(f.time * 2.1 + 1.2) * 2.5);
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(20, 0); ctx.lineTo(13, 8); ctx.lineTo(-12, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke();
+      ctx.restore();
+
       // Spectator Fishing Dory (Throws crumpled cans/water balloons & blasts victory horn!)
-      const boatY = 242 + Math.sin(f.time * 2.5) * 3.5;
+      const boatY = 234 + Math.sin(f.time * 2.5) * 3.5;
       ctx.save();
       ctx.translate(585, boatY); ctx.rotate(Math.sin(f.time * 2.5) * 0.045);
       ctx.fillStyle = '#f5f0e1'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(-44, 0); ctx.lineTo(48, 0); ctx.lineTo(34, 16); ctx.lineTo(-30, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#d93829'; ctx.fillRect(-36, 2, 72, 5);
       for (let c = -20; c <= 20; c += 20) {
-        const hop = Math.abs(Math.sin(f.time * (f.flagGrabbed ? 16 : 5) + c)) * (f.flagGrabbed ? 11 : 3);
+        const hop = Math.abs(Math.sin(f.time * (f.flagGrabbed && !f.badForm ? 16 : 5) + c)) * (f.flagGrabbed && !f.badForm ? 11 : 3);
         ctx.fillStyle = '#24303d'; ctx.beginPath(); ctx.arc(c, -9 - hop, 5.5, 0, Math.PI * 2); ctx.fill();
       }
       // Visual Boat Horn Blast Rings on Victory!
@@ -1756,14 +2079,181 @@
       }
       ctx.restore();
 
-      // 2. 3/4 Fiesta Wooden Pier
-      ctx.fillStyle = '#6e4220'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(-120, 315); ctx.lineTo(154, 254); ctx.lineTo(188, 315); ctx.lineTo(-120, 445); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Foreground Harbor Inner-Tube Floater!
+      ctx.save();
+      ctx.translate(695, 330 + Math.sin(f.time * 2.2) * 3);
+      ctx.fillStyle = '#fb923c'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(0, 6, 17, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f4c6c'; ctx.beginPath(); ctx.ellipse(0, 5, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f2a96e'; ctx.beginPath(); ctx.arc(0, -4, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const waveArm = Math.sin(f.time * (f.flagGrabbed ? 14 : 4)) * 0.4;
+      ctx.beginPath(); ctx.moveTo(-5, 1); ctx.lineTo(-14, -7 + waveArm * 8); ctx.moveTo(5, 1); ctx.lineTo(14, -7 - waveArm * 8); ctx.stroke();
+      ctx.restore();
+
+      // 2. SQUARE-FRONTED 3/4 PAVILION BEACH WOODEN PIER + LEVEL POLE COLLAR
+      // Lower wooden pilings & crossbracing in water
+      ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3;
+      for (const px of [-60, 12, 84, 152]) {
+        ctx.fillStyle = '#4e2e16';
+        ctx.fillRect(px, 266, 14, 155);
+        ctx.strokeRect(px, 266, 14, 155);
+      }
+      ctx.strokeStyle = '#5c361a'; ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-52, 275); ctx.lineTo(19, 365); ctx.moveTo(19, 275); ctx.lineTo(-52, 365);
+      ctx.moveTo(20, 275); ctx.lineTo(91, 365); ctx.moveTo(91, 275); ctx.lineTo(20, 365);
+      ctx.moveTo(92, 275); ctx.lineTo(158, 365); ctx.moveTo(158, 275); ctx.lineTo(92, 365);
+      ctx.stroke();
+
+      // Pier vertical bulkhead
+      ctx.fillStyle = '#6e4220'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3.2;
+      ctx.fillRect(-120, 266, 295, 108);
+      ctx.strokeRect(-120, 266, 295, 108);
+
+      // Level Pier Top Deck
       ctx.fillStyle = '#a66b3c';
-      ctx.beginPath(); ctx.moveTo(-120, 315); ctx.lineTo(154, 254); ctx.lineTo(188, 286); ctx.lineTo(-120, 385); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.save(); ctx.translate(28, 350); ctx.rotate(-0.24);
-      ctx.fillStyle = '#143c75'; ctx.fillRect(0, 0, 118, 28); ctx.strokeStyle = '#f2cf7e'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, 114, 24);
-      ctx.fillStyle = '#fff9e6'; ctx.font = 'bold 13px sans-serif'; ctx.fillText("CAPT. CARLO'S", 10, 19); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(-120, 236); ctx.lineTo(162, 236); ctx.lineTo(175, 266); ctx.lineTo(-120, 266); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#804f28'; ctx.lineWidth = 1.6;
+      for (const py of [244, 252, 260]) {
+        ctx.beginPath(); ctx.moveTo(-120, py); ctx.lineTo(168, py); ctx.stroke();
+      }
+
+      // Level Gloucester Pier Signage
+      ctx.fillStyle = '#143c75'; ctx.fillRect(14, 282, 114, 25);
+      ctx.strokeStyle = '#f2cf7e'; ctx.lineWidth = 2; ctx.strokeRect(16, 284, 110, 21);
+      ctx.fillStyle = '#fff9e6'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAPT. CARLO'S", 23, 299);
+      ctx.fillStyle = '#1b5e46'; ctx.fillRect(14, 313, 114, 23);
+      ctx.strokeStyle = '#e7d7ad'; ctx.lineWidth = 1.8; ctx.strokeRect(16, 315, 110, 19);
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAMERON'S", 30, 329);
+
+      // Waiting Platform Walkers & Stage 5 Rival Sabotage!
+      const drawPlatformBystanders = () => {
+        const others = Object.keys(WALKERS).filter(k => k !== app.walkerKey);
+        const slots = [
+          { x: 56, y: 252, key: others[0], idx: 0 },
+          { x: 114, y: 256, key: others[1], idx: 1 }
+        ];
+        const drawBLimb = (x1, y1, x2, y2, lw, col) => {
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = lw + 4;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+        };
+        for (const slot of slots) {
+          const bw = WALKERS[slot.key];
+          if (!bw) continue;
+          const bScale = 0.84 * (bw.heightScale || 1.0);
+          const sab = f.sabotage && f.sabotage.actorIdx === slot.idx ? f.sabotage : null;
+          const mood = f.bystanderMood || 'watch';
+          const bob = mood === 'cheer'
+            ? -Math.abs(Math.sin(f.time * 12 + slot.idx)) * 9
+            : Math.sin(f.time * 4 + slot.idx) * 1.4;
+          const isSlick = bw.style === 'yellow_slicker';
+          const sleeveCol = isSlick ? '#facc15' : bw.skin;
+          const sleeveDarkCol = isSlick ? '#eab308' : bw.skinDark;
+          const legFootCol = isSlick ? '#eab308' : bw.skin;
+          const legFootDark = isSlick ? '#ca8a04' : bw.skinDark;
+
+          ctx.save();
+          ctx.translate(slot.x, slot.y + bob);
+          ctx.scale(bScale, bScale);
+
+          // Ground shadow on wooden deck
+          ctx.fillStyle = 'rgba(0,0,0,0.32)';
+          ctx.beginPath(); ctx.ellipse(0, 2, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+          // Front stomp leg motion if active saboteur!
+          let rFootY = 2, rKneeY = -17;
+          if (sab && sab.kind === 'stomp') {
+            if (!sab.fired) {
+              const prep = Math.min(1, 1 - sab.telegraph / sab.maxTelegraph);
+              rFootY = -22 * prep;
+              rKneeY = -28 * prep - 8;
+            } else {
+              rFootY = 5;
+              rKneeY = -14;
+            }
+          }
+
+          // Legs
+          drawBLimb(-5, -34, -6, 0, 8, legFootDark);
+          drawBLimb(5, -34, 8, rKneeY, 8, legFootCol);
+          drawBLimb(8, rKneeY, 10, rFootY, 7.5, legFootCol);
+
+          // Back arm
+          const armBoost = mood === 'cheer' ? -24 : (mood === 'panic' || mood === 'wince' ? -20 : 0);
+          drawBLimb(-6, -64, -15, -45 + armBoost, 7.5, sleeveDarkCol);
+
+          // Shorts & Shirt
+          ctx.fillStyle = bw.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.roundRect(-bw.bodyW * 0.48, -42, bw.bodyW * 0.96, 16, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = bw.shirt;
+          ctx.beginPath(); ctx.roundRect(-bw.bodyW * 0.45, -72, bw.bodyW * 0.9, bw.bodyH + 2, 9); ctx.fill(); ctx.stroke();
+          if (isSlick) {
+            ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(4, -70); ctx.lineTo(4, -38); ctx.stroke();
+          }
+
+          // Head
+          ctx.save(); ctx.translate(2, -84);
+          ctx.fillStyle = bw.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(0, 0, bw.headR * 0.92, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (bw.style === 'mustache_bald') {
+            ctx.fillStyle = bw.hair; ctx.beginPath(); ctx.arc(-5, -2, 7.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
+            ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(6, 4, 7, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+          } else if (bw.style === 'beard_cap') {
+            ctx.fillStyle = bw.hair; ctx.beginPath(); ctx.arc(3, 4, 10, -0.1, Math.PI * 1.05); ctx.fill();
+            ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -3, 13, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -6, 14, 3.5);
+          } else if (isSlick) {
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(-1, -1, bw.headR + 3, Math.PI * 0.68, Math.PI * 1.88);
+            ctx.lineTo(bw.headR + 2.5, -4);
+            ctx.lineTo(-2, -4);
+            ctx.lineTo(-4.5, 3);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f59e0b'; ctx.fillRect(-3, -7, 13, 3);
+          }
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4, -2, 1.8, 0, Math.PI * 2); ctx.arc(9.5, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Front arm (reacts or holds Crisco slop!)
+          let fHandX = 14, fHandY = -44 + armBoost;
+          if (mood === 'wince') { fHandX = 8; fHandY = -84; }
+          else if (mood === 'boo') { fHandX = 16; fHandY = -72 + Math.sin(f.time * 18) * 6; }
+          else if (sab && sab.kind === 'slop' && !sab.fired) {
+            fHandX = -10; fHandY = -66;
+          }
+          drawBLimb(7, -64, fHandX, fHandY, 7.5, sleeveCol);
+          if (isSlick) {
+            ctx.fillStyle = bw.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(fHandX, fHandY, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          if (sab && sab.kind === 'slop' && !sab.fired) {
+            ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(fHandX, fHandY - 5, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+
+          // Sabotage Telegraph Pill!
+          if (sab && !sab.fired) {
+            ctx.fillStyle = sab.kind === 'stomp' ? '#dc2626' : '#f59e0b';
+            ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(-28, -122, 56, 20, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = sab.kind === 'stomp' ? '#ffffff' : '#0f172a';
+            ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(sab.kind === 'stomp' ? 'STOMP!' : 'SLOP!', 0, -108);
+            ctx.textAlign = 'left';
+          } else if (mood === 'boo' && slot.idx === 1) {
+            ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(-22, -118, 44, 18, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fef2f2'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('BOO!', 0, -105); ctx.textAlign = 'left';
+          }
+          ctx.restore();
+        }
+      };
+      drawPlatformBystanders();
 
       // Italian Tricolor Fiesta Bunting
       const bCols = ['#1e8f48', '#faf7ed', '#d92b2b'];
@@ -1777,25 +2267,52 @@
         ctx.beginPath(); ctx.moveTo(bx - 9, by); ctx.lineTo(bx + 9, by); ctx.lineTo(bx + sway, by + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
 
-      // 3. 3/4 GREASY POLE + CRISCO SLICK ZONES
-      const p0 = polePoint(0), pM = polePoint(0.5), p1 = polePoint(1);
+      // 3. LEVEL 3/4 GREASY POLE + WEARABLE PER-SEGMENT CRISCO COAT + IRON COLLAR
+      const wear = f.poleWear || app.poleWear;
       ctx.save(); ctx.lineCap = 'round';
       ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 27;
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(pM.x, pM.y, p1.x, p1.y); ctx.stroke();
-      const pg = ctx.createLinearGradient(0, 215, 0, 295);
+      ctx.beginPath();
+      for (let i = 0; i <= 20; i++) {
+        const pt = polePoint(i / 20);
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+      const pg = ctx.createLinearGradient(0, 240, 0, 275);
       pg.addColorStop(0, '#9c6e42'); pg.addColorStop(0.5, '#6b4425'); pg.addColorStop(1, '#3b2312');
       ctx.strokeStyle = pg; ctx.lineWidth = 20; ctx.stroke();
-      for (const [a, b] of heat.patches) {
-        const pa = polePoint(a), pb = polePoint(b);
-        ctx.strokeStyle = 'rgba(245,225,155,0.78)'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(pa.x, pa.y - 2); ctx.lineTo(pb.x, pb.y - 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,253,235,0.92)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(pa.x + 6, pa.y - 6); ctx.lineTo(pb.x - 6, pb.y - 6); ctx.stroke();
+
+      // Dynamic grease coating across all 20 segments (thick Crisco wears down into scuffed wood!)
+      for (let i = 0; i < 20; i++) {
+        const gAmt = wear[i] !== undefined ? wear[i] : 0.7;
+        const pa = polePoint(i / 20), pb = polePoint((i + 1) / 20);
+        const onSlickZone = heat.patches.some(([a, b]) => (i / 20) >= a && (i / 20) <= b);
+        if (gAmt > 0.36) {
+          const alpha = Math.min(0.92, (gAmt - 0.30) * 1.18 * (onSlickZone ? 1.15 : 0.72));
+          ctx.strokeStyle = `rgba(245,225,155,${alpha.toFixed(2)})`;
+          ctx.lineWidth = onSlickZone ? 14 : 10;
+          ctx.beginPath(); ctx.moveTo(pa.x, pa.y - 2); ctx.lineTo(pb.x, pb.y - 2); ctx.stroke();
+        }
+        if (gAmt > 0.68) {
+          ctx.strokeStyle = `rgba(255,253,235,${Math.min(0.95, (gAmt - 0.62) * 2.2).toFixed(2)})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(pa.x + 2, pa.y - 6); ctx.lineTo(pb.x - 2, pb.y - 6); ctx.stroke();
+        }
       }
       const pZone = polePoint(0.84);
       ctx.strokeStyle = 'rgba(255,80,70,0.6)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(pZone.x, pZone.y - 10); ctx.lineTo(pZone.x, pZone.y + 10); ctx.stroke();
       ctx.restore();
 
+      // Bolted iron mounting collar on pier face where level pole attaches!
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 2.6;
+      ctx.fillRect(164, 243, 18, 26); ctx.strokeRect(164, 243, 18, 26);
+      ctx.fillStyle = '#94a3b8';
+      [[169, 248], [177, 248], [169, 264], [177, 264]].forEach(([bx, by]) => {
+        ctx.beginPath(); ctx.arc(bx, by, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+
       // Red Fiesta Flag at Pole Tip (pulses gold when Lunge-Ready; flutters wildly on Fingertip Whiff!)
+      const p1 = polePoint(1);
       if (!f.flagGrabbed) {
         if (f.lungeReady && !isReplay) {
           const pulseR = 26 + Math.sin(f.time * 12) * 5;
@@ -1832,6 +2349,13 @@
         ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
       };
 
+      const isSlicker = w.style === 'yellow_slicker';
+      const armColorFront = isSlicker ? '#facc15' : w.skin;
+      const armColorBack = isSlicker ? '#eab308' : w.skinDark;
+      const shinColorFront = isSlicker ? '#facc15' : w.skin;
+      const shinColorBack = isSlicker ? '#ca8a04' : w.skinDark;
+      const hScale = f.koalaMode ? Math.max(0.86, w.heightScale || 1.0) : (w.heightScale || 1.0);
+
       const drawHead = (hx, hy, rot) => {
         ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot);
         ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
@@ -1840,9 +2364,15 @@
           ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
           ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (w.style === 'headband_curls') {
-          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
-          ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
+        } else if (w.style === 'yellow_slicker') {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(-1, -1, w.headR + 3.5, Math.PI * 0.68, Math.PI * 1.88);
+          ctx.lineTo(w.headR + 3.5, -4.5);
+          ctx.lineTo(-2, -4.5);
+          ctx.lineTo(-5, 3);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.fillRect(-3, -8, 14, 3.5);
         } else if (w.style === 'beard_cap') {
           ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
           ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
@@ -1869,16 +2399,16 @@
       const drawY = f.koalaMode ? vPt.y : vy;
       ctx.save();
       ctx.translate(drawX, drawY);
-      ctx.scale(vPt.s, vPt.s);
+      ctx.scale(vPt.s * hScale, vPt.s * hScale);
 
       if (f.koalaMode) {
         // Dedicated Koala Pole-Hugger Cling: body pressed right against bottom of pole, arms & legs hooked OVER the log!
         const squirm = Math.sin(f.time * 16) * 2.5;
-        ctx.rotate(-0.105 + f.leanAngle * 0.14);
+        ctx.rotate(-0.04 + f.leanAngle * 0.14);
 
         // Back arm & back leg hooking behind/over pole
-        drawLimb(10, 12, 16, -9, 9, w.skinDark);
-        drawLimb(-14, 14, -20, -8, 10, w.skinDark);
+        drawLimb(10, 12, 16, -9, 9, armColorBack);
+        drawLimb(-14, 14, -20, -8, 10, shinColorBack);
 
         // Shorts & torso pressed directly underneath pole shaft (y = +10..+29)
         ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
@@ -1893,8 +2423,14 @@
         ctx.beginPath(); ctx.arc(0, 0, w.headR * 0.94, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         if (w.style === 'mustache_bald') {
           ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(4, 4, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (w.style === 'headband_curls') {
-          ctx.fillStyle = '#e02828'; ctx.fillRect(-11, -7, 22, 4);
+        } else if (w.style === 'yellow_slicker') {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(-1, -1, w.headR * 1.12, Math.PI * 0.68, Math.PI * 1.88);
+          ctx.lineTo(w.headR * 1.15, -4);
+          ctx.lineTo(-2, -4);
+          ctx.lineTo(-4, 2);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
         } else if (w.style === 'beard_cap') {
           ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -3, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
         }
@@ -1903,49 +2439,67 @@
         ctx.restore();
 
         // Front leg & front arm visibly clamped UP and OVER the near side of the pole!
-        drawLimb(-18, 20, -24 + squirm, 4, 10.5, w.skin);
-        drawLimb(-24 + squirm, 4, -15 + squirm, -9, 9.5, w.skin);
-        drawLimb(15, 19, 22, 2, 9.5, w.skin);
-        drawLimb(22, 2, 14, -10, 8.5, w.skin);
+        drawLimb(-18, 20, -24 + squirm, 4, 10.5, w.shorts);
+        drawLimb(-24 + squirm, 4, -15 + squirm, -9, 9.5, shinColorFront);
+        drawLimb(15, 19, 22, 2, 9.5, armColorFront);
+        drawLimb(22, 2, 14, -10, 8.5, armColorFront);
       } else if (f.outcome === 'DEADPAN_TIMBER') {
         // Stiff statue timber tip-over rotating rigidly around his feet!
         ctx.save();
         ctx.rotate(f.rollSpin);
-        drawLimb(-6, -38, -6, 0, 10, w.skinDark);
-        drawLimb(6, -38, 6, 2, 10, w.skin);
-        drawLimb(-13, -72, -15, -42, 8.5, w.skinDark);
+        drawLimb(-6, -38, -6, 0, 10, shinColorBack);
+        drawLimb(6, -38, 6, 2, 10, shinColorFront);
+        drawLimb(-13, -72, -15, -42, 8.5, armColorBack);
         ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
         ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.52, -46, w.bodyW * 1.04, 18, 6); ctx.fill(); ctx.stroke();
         ctx.fillStyle = w.shirt;
         ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -80, w.bodyW, 38, 10); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
-        for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
-          ctx.beginPath(); ctx.moveTo(rx, -74); ctx.lineTo(rx, -47); ctx.stroke();
+        if (isSlicker) {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(4, -77); ctx.lineTo(4, -44); ctx.stroke();
+        } else {
+          ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+          for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
+            ctx.beginPath(); ctx.moveTo(rx, -74); ctx.lineTo(rx, -47); ctx.stroke();
+          }
         }
         drawHead(0, -96, 0);
-        drawLimb(13, -72, 15, -42, 8.5, w.skin);
+        drawLimb(13, -72, 15, -42, 8.5, armColorFront);
+        if (isSlicker) {
+          ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(15, -42, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
         ctx.restore();
       } else if (f.outcome === 'SITTING_PLOP') {
         // Polite seated L-shape slide right off the edge of the pole!
         ctx.save();
         ctx.translate(0, -24); ctx.rotate(f.rollSpin); ctx.translate(0, 24);
-        drawLimb(-8, -46, -12, -31, 8.5, w.skinDark);
-        drawLimb(-12, -31, 4, -25, 8, w.skinDark);
-        drawLimb(-2, -17, 18, -17, 10, w.skinDark);
-        drawLimb(18, -17, 36, -16, 9, w.skinDark);
-        drawLimb(0, -14, 20, -13, 10, w.skin);
-        drawLimb(20, -13, 39, -11, 9, w.skin);
+        drawLimb(-8, -46, -12, -31, 8.5, armColorBack);
+        drawLimb(-12, -31, 4, -25, 8, armColorBack);
+        drawLimb(-2, -17, 18, -17, 10, w.shorts);
+        drawLimb(18, -17, 36, -16, 9, shinColorBack);
+        drawLimb(0, -14, 20, -13, 10, w.shorts);
+        drawLimb(20, -13, 39, -11, 9, shinColorFront);
         ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
         ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.55, -24, w.bodyW * 1.15, 18, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = w.shirt;
         ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.48, -54, w.bodyW * 0.96, 34, 10); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
-        for (let rx = -w.bodyW * 0.26; rx <= w.bodyW * 0.26; rx += 6) {
-          ctx.beginPath(); ctx.moveTo(rx, -49); ctx.lineTo(rx, -25); ctx.stroke();
+        if (isSlicker) {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(4, -52); ctx.lineTo(4, -22); ctx.stroke();
+        } else {
+          ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+          for (let rx = -w.bodyW * 0.26; rx <= w.bodyW * 0.26; rx += 6) {
+            ctx.beginPath(); ctx.moveTo(rx, -49); ctx.lineTo(rx, -25); ctx.stroke();
+          }
         }
         drawHead(0, -68, 0);
-        drawLimb(6, -46, 10, -29, 9, w.skin);
-        drawLimb(10, -29, 22, -23, 8.5, w.skin);
+        drawLimb(6, -46, 10, -29, 9, armColorFront);
+        drawLimb(10, -29, 22, -23, 8.5, armColorFront);
+        if (isSlicker) {
+          ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(22, -23, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
         ctx.restore();
       } else {
         // Dramatic full-body rotation for Sky-Kick backflip or Log-Bounce spin!
@@ -1973,14 +2527,19 @@
         const isCatchAnim = f.actionAnim && f.actionAnim.type === 'catch';
         const aL = isCatchAnim ? -0.45 : (Math.PI + f.armLAngle * 0.72);
         const lElX = shX - 8 + Math.cos(aL) * 20, lElY = shY + 4 + Math.sin(aL) * 20;
-        drawLimb(shX - 7, shY + 4, lElX, lElY, 9.5, w.skinDark);
-        drawLimb(lElX, lElY, lElX + Math.cos(aL - 0.3) * 19, lElY + Math.sin(aL - 0.3) * 19, 8.5, w.skinDark);
+        const lHaX = lElX + Math.cos(aL - 0.3) * 19, lHaY = lElY + Math.sin(aL - 0.3) * 19;
+        drawLimb(shX - 7, shY + 4, lElX, lElY, 9.5, armColorBack);
+        drawLimb(lElX, lElY, lHaX, lHaY, 8.5, armColorBack);
+        if (isSlicker) {
+          ctx.fillStyle = w.skinDark; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(lHaX, lHaY, 4.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
 
         // Legs
-        drawLimb(hipX - 7, hipY + 5, (hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, 10.5, w.skinDark);
-        drawLimb((hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, lFootX, lFootY, 9.5, w.skinDark);
-        drawLimb(hipX + 7, hipY + 5, (hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, 10.5, w.skin);
-        drawLimb((hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, rFootX, rFootY, 9.5, w.skin);
+        drawLimb(hipX - 7, hipY + 5, (hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, 10.5, shinColorBack);
+        drawLimb((hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, lFootX, lFootY, 9.5, shinColorBack);
+        drawLimb(hipX + 7, hipY + 5, (hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, 10.5, shinColorFront);
+        drawLimb((hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, rFootX, rFootY, 9.5, shinColorFront);
 
         // Shorts & Shirt
         ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean * 0.55);
@@ -1990,9 +2549,14 @@
         ctx.save(); ctx.translate((hipX + shX) * 0.5, (hipY + shY) * 0.5); ctx.rotate(lean);
         ctx.fillStyle = w.shirt; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
         ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -w.bodyH * 0.52, w.bodyW, w.bodyH + 4, 11); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
-        for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
-          ctx.beginPath(); ctx.moveTo(rx, -w.bodyH * 0.38); ctx.lineTo(rx, w.bodyH * 0.4); ctx.stroke();
+        if (isSlicker) {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(4, -w.bodyH * 0.45); ctx.lineTo(4, w.bodyH * 0.48); ctx.stroke();
+        } else {
+          ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+          for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
+            ctx.beginPath(); ctx.moveTo(rx, -w.bodyH * 0.38); ctx.lineTo(rx, w.bodyH * 0.4); ctx.stroke();
+          }
         }
         ctx.restore();
 
@@ -2015,8 +2579,12 @@
         }
         const rElX = shX + 8 + Math.cos(aR) * 20, rElY = shY + 4 + Math.sin(aR) * 20;
         const rHaX = rElX + Math.cos(aR + 0.3) * 19, rHaY = rElY + Math.sin(aR + 0.3) * 19;
-        drawLimb(shX + 7, shY + 4, rElX, rElY, 9.5, w.skin);
-        drawLimb(rElX, rElY, rHaX, rHaY, 8.5, w.skin);
+        drawLimb(shX + 7, shY + 4, rElX, rElY, 9.5, armColorFront);
+        drawLimb(rElX, rElY, rHaX, rHaY, 8.5, armColorFront);
+        if (isSlicker) {
+          ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(rHaX, rHaY, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
 
         // Held Red Flag on Victory!
         if (f.flagGrabbed) {
@@ -2103,10 +2671,24 @@
         }
       }
 
+      // Flying Platform Crisco Slop Sabotage Glob!
+      if (f.sabotage && f.sabotage.kind === 'slop' && f.sabotage.fired) {
+        const tp = polePoint(f.sabotage.slopPos);
+        const u = Math.min(1, f.sabotage.slopT / f.sabotage.slopDur);
+        const sx = 124, sy = 212;
+        const ex = tp.x, ey = tp.y - 4;
+        const gx = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * ((sx + ex) * 0.5) + u * u * ex;
+        const gy = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * (Math.min(sy, ey) - 140) + u * u * ey;
+        ctx.save();
+        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(gx, gy, 10, 7, u * 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
       // Boat Crowd Throwables (High Crumpled Aluminum Cans vs Low Water Balloons + Return-to-Boat Counter!)
       for (const th of (f.throwables || [])) {
         const tp = polePoint(th.targetPos);
-        const startX = 585, startY = 232;
+        const startX = 585, startY = 224;
         const endX = tp.x, endY = tp.y - (th.kind === 'can' ? 46 : 12) * tp.s;
         let bx, by, spinAng;
 
@@ -2163,7 +2745,7 @@
 
       // 6. Water Splash, Particles & Celebration Fireworks!
       if (f.splashAmt > 0 && f.splashAge < 0.92) {
-        const sp = f.splashAge, sy = vPt.y + 72;
+        const sp = f.splashAge, sy = vPt.y + 98;
         const sScale = f.splashScale || 1.0;
         const dropSpan = sScale < 0.65 ? 3 : 5;
         ctx.strokeStyle = `rgba(235,252,255,${1 - sp})`; ctx.lineWidth = (4.5 * sScale) * (1 - sp * 0.4);
@@ -2203,6 +2785,11 @@
         ctx.fillStyle = 'rgba(14,22,34,0.8)'; ctx.beginPath(); ctx.roundRect(14, 14, 468, 30, 8); ctx.fill();
         ctx.fillStyle = isReplay ? '#ef4444' : '#fbbf24'; ctx.fillRect(14, 14, 6, 30);
         ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px monospace'; ctx.fillText(f.caption, 28, 33);
+        if (!isReplay && (app.mode === 'ready' || (f.stageBannerTimer || 0) > 0)) {
+          ctx.fillStyle = 'rgba(15,23,38,0.82)'; ctx.beginPath(); ctx.roundRect(14, 48, 340, 22, 6); ctx.fill();
+          ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 12px monospace';
+          ctx.fillText(`STAGE: ${heat.label.toUpperCase()}`, 24, 63);
+        }
       }
 
       if (!isReplay && app.mode !== 'celebration' && app.mode !== 'wipeout') {
@@ -2267,7 +2854,7 @@
 
       document.querySelectorAll('.heat-btn').forEach(b => {
         const active = b.dataset.heat === app.heatKey;
-        b.className = `heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
+        b.className = `heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
       });
       document.getElementById('heat-desc').textContent = HEATS[app.heatKey].label;
 
@@ -2328,6 +2915,8 @@
       document.getElementById('stat-flags').textContent = String(app.flagsWon);
       document.getElementById('stat-score').textContent = String(s.styleScore);
       document.getElementById('stat-grip').textContent = `${Math.round(s.grip * 100)}%`;
+      document.getElementById('stat-grease').textContent = `${getAvgPoleGreasePct()}%`;
+      document.getElementById('badge-badform').classList.toggle('hidden', !app.badFormUnlocked);
       syncActionButtonUI();
     }
 
@@ -2336,6 +2925,7 @@
     document.querySelectorAll('.heat-btn').forEach(b => b.addEventListener('click', () => {
       app.heatKey = b.dataset.heat;
       app.hazardsEnabled = { ...HEATS[app.heatKey].defaultHazards };
+      initPoleWear(app.heatKey, false);
       syncHeaderButtons(); createFreshSim();
     }));
     document.querySelectorAll('.haz-btn').forEach(b => b.addEventListener('click', () => {
@@ -2383,16 +2973,13 @@
     document.getElementById('btn-sound').addEventListener('click', (e) => { audio.enabled = !audio.enabled; e.target.textContent = `Audio Foley: ${audio.enabled ? 'ON' : 'OFF'}`; });
     document.getElementById('btn-retry-top').addEventListener('click', createFreshSim);
     document.getElementById('btn-replay-retry').addEventListener('click', createFreshSim);
+    document.getElementById('btn-replay-next').addEventListener('click', advanceToNextStage);
     document.getElementById('btn-wipeout-retry').addEventListener('click', createFreshSim);
     document.getElementById('btn-wipeout-replay').addEventListener('click', enterReplayMode);
+    document.getElementById('btn-wipeout-next').addEventListener('click', advanceToNextStage);
     document.getElementById('btn-cel-retry').addEventListener('click', createFreshSim);
     document.getElementById('btn-cel-replay').addEventListener('click', enterReplayMode);
-    document.getElementById('btn-cel-next').addEventListener('click', () => {
-      const order = ['friday', 'saturday', 'champions'];
-      app.heatKey = order[(order.indexOf(app.heatKey) + 1) % order.length];
-      app.hazardsEnabled = { ...HEATS[app.heatKey].defaultHazards };
-      syncHeaderButtons(); createFreshSim();
-    });
+    document.getElementById('btn-cel-next').addEventListener('click', advanceToNextStage);
 
     const bindHold = (id, key) => {
       const el = document.getElementById(id), down = (e) => { e.preventDefault(); app.touch[key] = true; }, up = (e) => { e.preventDefault(); app.touch[key] = false; };
