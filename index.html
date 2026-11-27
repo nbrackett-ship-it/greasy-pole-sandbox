@@ -1922,9 +1922,9 @@
           ? Math.sin(c * 14 - (f.stompPhase || 0)) * 7 * f.stompWave * (1 - c * 0.35)
           : 0;
         return {
-          x: 175 + c * 505,
-          y: 256 + flex + stompRipple,
-          s: 1.04 - Math.min(1.05, c) * 0.14
+          x: 168 + c * 504,
+          y: 288 - c * 56 + flex + stompRipple,
+          s: 1.12 - Math.min(1.05, c) * 0.32
         };
       };
 
@@ -2060,7 +2060,7 @@
       ctx.restore();
 
       // Spectator Fishing Dory (Throws crumpled cans/water balloons & blasts victory horn!)
-      const boatY = 234 + Math.sin(f.time * 2.5) * 3.5;
+      const boatY = 224 + Math.sin(f.time * 2.5) * 3.2;
       ctx.save();
       ctx.translate(585, boatY); ctx.rotate(Math.sin(f.time * 2.5) * 0.045);
       ctx.fillStyle = '#f5f0e1'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
@@ -2081,7 +2081,7 @@
 
       // Foreground Harbor Inner-Tube Floater!
       ctx.save();
-      ctx.translate(695, 330 + Math.sin(f.time * 2.2) * 3);
+      ctx.translate(685, 308 + Math.sin(f.time * 2.2) * 3);
       ctx.fillStyle = '#fb923c'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.ellipse(0, 6, 17, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#0f4c6c'; ctx.beginPath(); ctx.ellipse(0, 5, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
@@ -2090,49 +2090,57 @@
       ctx.beginPath(); ctx.moveTo(-5, 1); ctx.lineTo(-14, -7 + waveArm * 8); ctx.moveTo(5, 1); ctx.lineTo(14, -7 - waveArm * 8); ctx.stroke();
       ctx.restore();
 
-      // 2. SQUARE-FRONTED 3/4 PAVILION BEACH WOODEN PIER + LEVEL POLE COLLAR
+      // 2. PERSPECTIVE-ALIGNED 3/4 PAVILION BEACH PIER (Exact -0.111 Vanishing Slope!)
       // Lower wooden pilings & crossbracing in water
       ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3;
-      for (const px of [-60, 12, 84, 152]) {
+      ctx.fillStyle = '#3b210f';
+      ctx.fillRect(138, 268, 12, 145); ctx.strokeRect(138, 268, 12, 145);
+      for (const px of [-52, 22, 96, 170]) {
+        const pyTop = 337 - (px + 52) * 0.111;
         ctx.fillStyle = '#4e2e16';
-        ctx.fillRect(px, 266, 14, 155);
-        ctx.strokeRect(px, 266, 14, 155);
+        ctx.fillRect(px, pyTop, 14, 438 - pyTop);
+        ctx.strokeRect(px, pyTop, 14, 438 - pyTop);
       }
       ctx.strokeStyle = '#5c361a'; ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(-52, 275); ctx.lineTo(19, 365); ctx.moveTo(19, 275); ctx.lineTo(-52, 365);
-      ctx.moveTo(20, 275); ctx.lineTo(91, 365); ctx.moveTo(91, 275); ctx.lineTo(20, 365);
-      ctx.moveTo(92, 275); ctx.lineTo(158, 365); ctx.moveTo(158, 275); ctx.lineTo(92, 365);
+      ctx.moveTo(-45, 344); ctx.lineTo(29, 412); ctx.moveTo(29, 336); ctx.lineTo(-45, 420);
+      ctx.moveTo(29, 336); ctx.lineTo(103, 404); ctx.moveTo(103, 328); ctx.lineTo(29, 412);
+      ctx.moveTo(103, 328); ctx.lineTo(176, 396); ctx.moveTo(176, 320); ctx.lineTo(103, 404);
       ctx.stroke();
 
-      // Pier vertical bulkhead
+      // Near-side 3/4 pier bulkhead (aligned to exact -0.111 slope)
       ctx.fillStyle = '#6e4220'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3.2;
-      ctx.fillRect(-120, 266, 295, 108);
-      ctx.strokeRect(-120, 266, 295, 108);
+      ctx.beginPath();
+      ctx.moveTo(-120, 345); ctx.lineTo(192, 310); ctx.lineTo(192, 405); ctx.lineTo(-120, 440);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // Level Pier Top Deck
+      // 3/4 Perspective Pier Top Deck: A(-120,295) -> B(144,266) -> C(192,310) -> D(-120,345)
       ctx.fillStyle = '#a66b3c';
-      ctx.beginPath(); ctx.moveTo(-120, 236); ctx.lineTo(162, 236); ctx.lineTo(175, 266); ctx.lineTo(-120, 266); ctx.closePath();
-      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-120, 295); ctx.lineTo(144, 266); ctx.lineTo(192, 310); ctx.lineTo(-120, 345);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = '#804f28'; ctx.lineWidth = 1.6;
-      for (const py of [244, 252, 260]) {
-        ctx.beginPath(); ctx.moveTo(-120, py); ctx.lineTo(168, py); ctx.stroke();
+      for (const t of [0.2, 0.4, 0.6, 0.8]) {
+        const sy = 295 + t * 50, ex = 144 + t * 48, ey = 266 + t * 44;
+        ctx.beginPath(); ctx.moveTo(-120, sy); ctx.lineTo(ex, ey); ctx.stroke();
       }
 
-      // Level Gloucester Pier Signage
-      ctx.fillStyle = '#143c75'; ctx.fillRect(14, 282, 114, 25);
-      ctx.strokeStyle = '#f2cf7e'; ctx.lineWidth = 2; ctx.strokeRect(16, 284, 110, 21);
-      ctx.fillStyle = '#fff9e6'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAPT. CARLO'S", 23, 299);
-      ctx.fillStyle = '#1b5e46'; ctx.fillRect(14, 313, 114, 23);
-      ctx.strokeStyle = '#e7d7ad'; ctx.lineWidth = 1.8; ctx.strokeRect(16, 315, 110, 19);
-      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAMERON'S", 30, 329);
+      // Vintage Gloucester Pier Signage (flush with -0.111 pier wall)
+      ctx.save(); ctx.translate(18, 344); ctx.rotate(-0.111);
+      ctx.fillStyle = '#143c75'; ctx.fillRect(0, 0, 114, 25);
+      ctx.strokeStyle = '#f2cf7e'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, 110, 21);
+      ctx.fillStyle = '#fff9e6'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAPT. CARLO'S", 9, 17);
+      ctx.fillStyle = '#1b5e46'; ctx.fillRect(0, 31, 114, 23);
+      ctx.strokeStyle = '#e7d7ad'; ctx.lineWidth = 1.8; ctx.strokeRect(2, 33, 110, 19);
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText("CAMERON'S", 16, 47);
+      ctx.restore();
 
       // Waiting Platform Walkers & Stage 5 Rival Sabotage!
       const drawPlatformBystanders = () => {
         const others = Object.keys(WALKERS).filter(k => k !== app.walkerKey);
         const slots = [
-          { x: 56, y: 252, key: others[0], idx: 0 },
-          { x: 114, y: 256, key: others[1], idx: 1 }
+          { x: 56, y: 298, key: others[0], idx: 0 },
+          { x: 116, y: 294, key: others[1], idx: 1 }
         ];
         const drawBLimb = (x1, y1, x2, y2, lw, col) => {
           ctx.lineCap = 'round';
@@ -2143,7 +2151,7 @@
         for (const slot of slots) {
           const bw = WALKERS[slot.key];
           if (!bw) continue;
-          const bScale = 0.84 * (bw.heightScale || 1.0);
+          const bScale = 0.92 * (bw.heightScale || 1.0);
           const sab = f.sabotage && f.sabotage.actorIdx === slot.idx ? f.sabotage : null;
           const mood = f.bystanderMood || 'watch';
           const bob = mood === 'cheer'
@@ -2267,7 +2275,7 @@
         ctx.beginPath(); ctx.moveTo(bx - 9, by); ctx.lineTo(bx + 9, by); ctx.lineTo(bx + sway, by + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
 
-      // 3. LEVEL 3/4 GREASY POLE + WEARABLE PER-SEGMENT CRISCO COAT + IRON COLLAR
+      // 3. RECEDING 2.5D GREASY POLE + WEARABLE PER-SEGMENT CRISCO COAT + IRON COLLAR
       const wear = f.poleWear || app.poleWear;
       ctx.save(); ctx.lineCap = 'round';
       ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 27;
@@ -2277,7 +2285,7 @@
         if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
       }
       ctx.stroke();
-      const pg = ctx.createLinearGradient(0, 240, 0, 275);
+      const pg = ctx.createLinearGradient(0, 225, 0, 300);
       pg.addColorStop(0, '#9c6e42'); pg.addColorStop(0.5, '#6b4425'); pg.addColorStop(1, '#3b2312');
       ctx.strokeStyle = pg; ctx.lineWidth = 20; ctx.stroke();
 
@@ -2303,13 +2311,16 @@
       ctx.beginPath(); ctx.moveTo(pZone.x, pZone.y - 10); ctx.lineTo(pZone.x, pZone.y + 10); ctx.stroke();
       ctx.restore();
 
-      // Bolted iron mounting collar on pier face where level pole attaches!
+      // 3/4 Bolted iron mounting collar aligned at (168, 288) on pier edge!
+      ctx.save();
+      ctx.translate(168, 288); ctx.rotate(-0.111);
       ctx.fillStyle = '#334155'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 2.6;
-      ctx.fillRect(164, 243, 18, 26); ctx.strokeRect(164, 243, 18, 26);
+      ctx.fillRect(-9, -13, 18, 26); ctx.strokeRect(-9, -13, 18, 26);
       ctx.fillStyle = '#94a3b8';
-      [[169, 248], [177, 248], [169, 264], [177, 264]].forEach(([bx, by]) => {
+      [[-5, -8], [5, -8], [-5, 8], [5, 8]].forEach(([bx, by]) => {
         ctx.beginPath(); ctx.arc(bx, by, 1.8, 0, Math.PI * 2); ctx.fill();
       });
+      ctx.restore();
 
       // Red Fiesta Flag at Pole Tip (pulses gold when Lunge-Ready; flutters wildly on Fingertip Whiff!)
       const p1 = polePoint(1);
@@ -2339,7 +2350,7 @@
       // 4. MODULAR 2.5D ILLUSTRATED RAGDOLL WALKER (With Koala, Sky-Kick, Straddle, Duck & Action Swat!)
       if (f.height > -0.65 && f.polePos <= 1.04 && !f.koalaMode) {
         ctx.fillStyle = 'rgba(0,0,0,0.34)';
-        ctx.beginPath(); ctx.ellipse(vPt.x + vLatX * 0.35, vPt.y + 2, 22 * vPt.s, 7 * vPt.s, -0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(vPt.x + vLatX * 0.35, vPt.y + 2, 22 * vPt.s, 7 * vPt.s, -0.11, 0, Math.PI * 2); ctx.fill();
       }
 
       const drawLimb = (x1, y1, x2, y2, lw, col) => {
@@ -2404,7 +2415,7 @@
       if (f.koalaMode) {
         // Dedicated Koala Pole-Hugger Cling: body pressed right against bottom of pole, arms & legs hooked OVER the log!
         const squirm = Math.sin(f.time * 16) * 2.5;
-        ctx.rotate(-0.04 + f.leanAngle * 0.14);
+        ctx.rotate(-0.111 + f.leanAngle * 0.14);
 
         // Back arm & back leg hooking behind/over pole
         drawLimb(10, 12, 16, -9, 9, armColorBack);
@@ -2675,7 +2686,7 @@
       if (f.sabotage && f.sabotage.kind === 'slop' && f.sabotage.fired) {
         const tp = polePoint(f.sabotage.slopPos);
         const u = Math.min(1, f.sabotage.slopT / f.sabotage.slopDur);
-        const sx = 124, sy = 212;
+        const sx = 126, sy = 248;
         const ex = tp.x, ey = tp.y - 4;
         const gx = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * ((sx + ex) * 0.5) + u * u * ex;
         const gy = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * (Math.min(sy, ey) - 140) + u * u * ey;
@@ -2688,15 +2699,15 @@
       // Boat Crowd Throwables (High Crumpled Aluminum Cans vs Low Water Balloons + Return-to-Boat Counter!)
       for (const th of (f.throwables || [])) {
         const tp = polePoint(th.targetPos);
-        const startX = 585, startY = 224;
+        const startX = 585, startY = 216;
         const endX = tp.x, endY = tp.y - (th.kind === 'can' ? 46 : 12) * tp.s;
         let bx, by, spinAng;
 
         if (th.countered) {
           const ru = Math.min(1, th.returnT / th.returnDur);
-          const peakY = Math.min(endY, 224) - 110;
+          const peakY = Math.min(endY, 216) - 110;
           bx = (1-ru)*(1-ru)*endX + 2*(1-ru)*ru*((endX + startX) * 0.5) + ru*ru*startX;
-          by = (1-ru)*(1-ru)*endY + 2*(1-ru)*ru*peakY + ru*ru*224;
+          by = (1-ru)*(1-ru)*endY + 2*(1-ru)*ru*peakY + ru*ru*216;
           spinAng = -ru * 18;
         } else {
           const u = Math.min(1.05, th.t / th.dur);
@@ -2745,7 +2756,7 @@
 
       // 6. Water Splash, Particles & Celebration Fireworks!
       if (f.splashAmt > 0 && f.splashAge < 0.92) {
-        const sp = f.splashAge, sy = vPt.y + 98;
+        const sp = f.splashAge, sy = vPt.y + 82 * vPt.s;
         const sScale = f.splashScale || 1.0;
         const dropSpan = sScale < 0.65 ? 3 : 5;
         ctx.strokeStyle = `rgba(235,252,255,${1 - sp})`; ctx.lineWidth = (4.5 * sScale) * (1 - sp * 0.4);
