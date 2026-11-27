@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Greasy Pole — Fiesta Playtest (v3)</title>
+  <title>Greasy Pole — Fiesta Playtest (v3.1)</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -115,7 +115,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Fiesta Heat Preset</span>
-          <span id="heat-desc" class="text-xs text-[var(--muted-foreground)]">Sat · Gulls + Tosses</span>
+          <span id="heat-desc" class="text-xs text-[var(--muted-foreground)]">Fri · Crisco + Light Gull</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
           <button data-heat="friday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Fri Heat</button>
@@ -282,16 +282,16 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <label class="space-y-1">
-            <div class="flex justify-between"><span>Gravity Lean</span><span id="val-gravity" class="font-mono text-[var(--primary)]">3.35</span></div>
-            <input id="tune-gravity" type="range" min="2.0" max="4.8" step="0.05" value="3.35" class="w-full cursor-pointer" />
+            <div class="flex justify-between"><span>Gravity Lean</span><span id="val-gravity" class="font-mono text-[var(--primary)]">3.00</span></div>
+            <input id="tune-gravity" type="range" min="2.0" max="4.8" step="0.05" value="3.00" class="w-full cursor-pointer" />
           </label>
           <label class="space-y-1">
-            <div class="flex justify-between"><span>Counter-Steer Snap</span><span id="val-counter" class="font-mono text-[var(--primary)]">1.55</span></div>
-            <input id="tune-counter" type="range" min="1.0" max="2.2" step="0.05" value="1.55" class="w-full cursor-pointer" />
+            <div class="flex justify-between"><span>Counter-Steer Snap</span><span id="val-counter" class="font-mono text-[var(--primary)]">1.65</span></div>
+            <input id="tune-counter" type="range" min="1.0" max="2.2" step="0.05" value="1.65" class="w-full cursor-pointer" />
           </label>
           <label class="space-y-1">
-            <div class="flex justify-between"><span>Grease Foot-Slip</span><span id="val-grease" class="font-mono text-[var(--primary)]">1.00</span></div>
-            <input id="tune-grease" type="range" min="0.5" max="1.8" step="0.05" value="1.0" class="w-full cursor-pointer" />
+            <div class="flex justify-between"><span>Grease Foot-Slip</span><span id="val-grease" class="font-mono text-[var(--primary)]">0.94</span></div>
+            <input id="tune-grease" type="range" min="0.5" max="1.8" step="0.05" value="0.94" class="w-full cursor-pointer" />
           </label>
           <label class="space-y-1">
             <div class="flex justify-between"><span>Stride Momentum</span><span id="val-speed" class="font-mono text-[var(--primary)]">1.00</span></div>
@@ -314,13 +314,13 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
         <h3 class="font-bold text-sm">Context-Sensitive Action / Lunge</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          One smart button adapts to the threat: <strong>SWAT!</strong> swooping seagulls with a baseball swing (+200), <strong>SPIKE!</strong> beach balls or <strong>CATCH!</strong> water balloons right back at the boat (+250), and switches to <strong>LUNGE!</strong> once the flag is in reach!
+          One smart button adapts to the threat: <strong>SWAT!</strong> swooping seagulls with a baseball swing (+200), <strong>BAT!</strong> crumpled aluminum cans or <strong>CATCH!</strong> water balloons right back at the boat (+250), and switches to <strong>LUNGE!</strong> once the flag is in reach!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
         <h3 class="font-bold text-sm">Duck / Brace &amp; Readable Grease</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          Hold <strong>DUCK</strong> (or both Lean L+R / pull Left in One-Thumb) to slip under gulls &amp; high beach balls (+150), brake speed, and halve wind gusts. Watch Vinny's feet visibly splay on Crisco before triggering a <strong>Straddle</strong> or <strong>Sky-Kick</strong>!
+          Hold <strong>DUCK</strong> (or both Lean L+R / pull Left in One-Thumb) to slip under gulls &amp; high thrown cans (+150), brake speed, and halve wind gusts. Watch Vinny's feet visibly splay on Crisco before triggering a <strong>Straddle</strong> or <strong>Sky-Kick</strong>!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -363,29 +363,29 @@
 
     const HEATS = {
       friday: {
-        label: 'Fri · Gusts + Crisco',
-        greaseMult: 1.02, windAmp: 0.85, windFreq: 0.30,
+        label: 'Fri · Crisco + Light Gull',
+        greaseMult: 0.94, windAmp: 0.78, windFreq: 0.26, hazardScale: 0.58, allowOverlap: false,
         patches: [[0.28, 0.40], [0.62, 0.76]],
-        defaultHazards: { gusts: true, gulls: false, throwables: false, wakes: false }
+        defaultHazards: { gusts: true, gulls: true, throwables: false, wakes: false }
       },
       saturday: {
-        label: 'Sat · Gulls + Boat Tosses',
-        greaseMult: 1.26, windAmp: 1.15, windFreq: 0.38,
+        label: 'Sat · Gulls + Boat Cans',
+        greaseMult: 1.18, windAmp: 1.05, windFreq: 0.34, hazardScale: 0.88, allowOverlap: false,
         patches: [[0.20, 0.33], [0.48, 0.62], [0.74, 0.87]],
         defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: false }
       },
       champions: {
         label: 'Champs · Full Harbor Chaos',
-        greaseMult: 1.48, windAmp: 1.45, windFreq: 0.48,
+        greaseMult: 1.40, windAmp: 1.35, windFreq: 0.44, hazardScale: 1.25, allowOverlap: true,
         patches: [[0.16, 0.31], [0.42, 0.59], [0.68, 0.88]],
         defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: true }
       }
     };
 
     const TUNING_PRESETS = {
-      arcade: { gravity: 3.35, counterSteer: 1.55, greaseSlip: 1.00, strideSpeed: 1.00, hazardRate: 1.00, lungeForgiveness: 1.00 },
-      brutal: { gravity: 4.10, counterSteer: 1.30, greaseSlip: 1.40, strideSpeed: 1.08, hazardRate: 1.45, lungeForgiveness: 0.85 },
-      warmup: { gravity: 2.55, counterSteer: 1.80, greaseSlip: 0.72, strideSpeed: 0.95, hazardRate: 0.65, lungeForgiveness: 1.18 }
+      arcade: { gravity: 3.00, counterSteer: 1.65, greaseSlip: 0.94, strideSpeed: 1.00, hazardRate: 1.00, lungeForgiveness: 1.00 },
+      brutal: { gravity: 3.75, counterSteer: 1.38, greaseSlip: 1.32, strideSpeed: 1.08, hazardRate: 1.40, lungeForgiveness: 0.85 },
+      warmup: { gravity: 2.35, counterSteer: 1.85, greaseSlip: 0.68, strideSpeed: 0.95, hazardRate: 0.65, lungeForgiveness: 1.18 }
     };
 
     // =========================================================================
@@ -444,6 +444,18 @@
         o.frequency.exponentialRampToValueAtTime(210, c.currentTime + 0.24);
         g.gain.setValueAtTime(0.22, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
         o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.29);
+      },
+      tinClank() {
+        const c = this.ensure(); if (!c) return;
+        [960, 1480].forEach((freq, i) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, c.currentTime);
+          o.frequency.exponentialRampToValueAtTime(freq * 0.72, c.currentTime + 0.15);
+          g.gain.setValueAtTime(i === 0 ? 0.14 : 0.09, c.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.16);
+          o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.17);
+        });
       },
       slideWhistle() {
         const c = this.ensure(); if (!c) return;
@@ -519,8 +531,8 @@
     const app = {
       controlMode: 'twothumb', // Two-thumb default!
       walkerKey: 'vinny',
-      heatKey: 'saturday',     // Default to Saturday Slop so user immediately feels seagulls & boat tosses!
-      hazardsEnabled: { gusts: true, gulls: true, throwables: true, wakes: false },
+      heatKey: 'friday',       // Smooth progressive ramp starting on Friday Heat!
+      hazardsEnabled: { ...HEATS.friday.defaultHazards },
       tuningPreset: 'arcade',
       tuning: { ...TUNING_PRESETS.arcade },
       bestDistFt: 0,
@@ -622,14 +634,15 @@
         saveCooldown: 0,
 
         // External Hazard State
-        windForce: 0, windTarget: 0, windTelegraph: 0, windDir: 1, nextGustAt: 1.6,
-        nextGullAt: 2.3,
-        nextThrowAt: 1.9,
-        nextWakeAt: 3.1,
+        windForce: 0, windTarget: 0, windTelegraph: 0, windDir: 1, nextGustAt: 2.4,
+        nextGullAt: 3.6,
+        nextThrowAt: 4.5,
+        nextWakeAt: 5.0,
+        globalHazardCooldown: 0,
         wakeWave: 0,        // 0..1 active trawler wake rippling pole
         wakePhase: 0,
         gulls: [],          // { targetPos, progress, dir, hit, dodged, swatted, knockX, knockY, knockVx, knockVy, spin }
-        throwables: [],     // { kind:'ball'|'balloon', targetPos, t, dur, hit, dodged, countered, returnT, returnDur, dir }
+        throwables: [],     // { kind:'can'|'balloon', targetPos, t, dur, hit, dodged, countered, returnT, returnDur, dir }
         hornPulse: 0        // celebratory boat horn rings!
       };
 
@@ -691,10 +704,10 @@
         }
       }
       for (const th of s.throwables) {
-        if (th.kind === 'ball' && !th.hit && !th.countered) {
+        if (th.kind === 'can' && !th.hit && !th.countered) {
           const frac = th.t / th.dur;
           if (frac >= 0.55 && frac <= 0.98 && Math.abs(s.polePos - th.targetPos) < 0.16) {
-            return { mode: 'SPIKE_BALL', target: th };
+            return { mode: 'BAT_CAN', target: th };
           }
         }
       }
@@ -736,7 +749,7 @@
       // Harder, punchier grease kick impulses!
       const slipChance = (onGrease ? 0.82 : 0.28) * heat.greaseMult * app.tuning.greaseSlip / w.gripBonus;
       const slipDir = (s.stridePhase % (Math.PI * 2) > Math.PI) ? 1 : -1;
-      const slipImpulse = (0.24 + s.rapidStepStreak * 0.15) * slipChance;
+      const slipImpulse = (0.21 + s.rapidStepStreak * 0.14) * slipChance;
       s.leanVel += slipDir * slipImpulse * (0.7 + app.rng() * 0.7);
 
       if (onGrease) {
@@ -789,7 +802,7 @@
         return;
       }
 
-      if (ctxAction.mode === 'SPIKE_BALL') {
+      if (ctxAction.mode === 'BAT_CAN') {
         const th = ctxAction.target;
         th.countered = true;
         th.returnT = 0; th.returnDur = 0.55;
@@ -797,13 +810,13 @@
         s.actionAnim = { type: 'spike', timer: 0.28, max: 0.28, dir: 1 };
         s.hitstop = 0.06;
         s.shake = 6;
-        audio.bonk();
+        audio.tinClank();
         audio.saveDing();
         s.leanVel += th.dir * (0.55 / w.mass);
         s.hazardsDodged += 1;
         s.styleScore += 250;
-        addPopup('SPIKED BACK! +250', '#4ade80');
-        s.caption = 'SPIKED RIGHT BACK AT THE BOAT!!';
+        addPopup('BATTED CAN! +250', '#fde047');
+        s.caption = 'CLANK!! BATTED THE CAN RIGHT BACK AT THE BOAT!!';
         return;
       }
 
@@ -955,8 +968,9 @@
         app.settleTimer = 2.05;
         s.koalaMode = true;
         s.forwardVel = Math.max(0.08, s.forwardVel * 0.6);
-        s.height = -0.78;
-        s.poleFlex = 0.45;
+        s.height = 0;
+        s.latOffset *= 0.25;
+        s.poleFlex = 0.38;
         s.impactPulse = 0.6;
         s.impactLabel = 'HOLD ON!';
         s.face = 'panic';
@@ -1062,26 +1076,34 @@
       s.duckHoldTime = s.isDucking ? (s.duckHoldTime + FIXED_DT) : 0;
 
       // -----------------------------------------------------------------------
-      // LAYERED EXTERNAL FIESTA HAZARDS ENGINE
+      // LAYERED EXTERNAL FIESTA HAZARDS ENGINE (Mutual-Exclusion Director!)
       // -----------------------------------------------------------------------
+      s.globalHazardCooldown = Math.max(0, s.globalHazardCooldown - FIXED_DT);
+      const effRate = app.tuning.hazardRate * heat.hazardScale;
+      const activeThreat = s.gulls.some(g => !g.swatted && !g.hit && g.progress < 0.72)
+                        || s.throwables.some(t => !t.countered && !t.hit && t.t < t.dur * 0.96);
+      const canSpawnThreat = s.globalHazardCooldown <= 0 && (heat.allowOverlap || !activeThreat);
+
       // 1) Harbor Gusts
       if (app.mode === 'playing' && app.hazardsEnabled.gusts) {
         if (s.time >= s.nextGustAt) {
           s.windDir = app.rng() < 0.5 ? -1 : 1;
           s.windTelegraph = 0.85;
-          s.nextGustAt = s.time + (2.0 + app.rng() * 1.8) / (heat.windFreq * 2.8 * app.tuning.hazardRate);
+          s.nextGustAt = s.time + (2.3 + app.rng() * 1.9) / (heat.windFreq * 2.6 * effRate);
         }
         if (s.windTelegraph > 0) {
           s.windTelegraph = Math.max(0, s.windTelegraph - FIXED_DT);
-          if (s.windTelegraph === 0) s.windTarget = s.windDir * heat.windAmp * (0.8 + app.rng() * 0.45);
+          if (s.windTelegraph === 0) s.windTarget = s.windDir * heat.windAmp * (0.78 + app.rng() * 0.42);
         } else s.windTarget *= 0.982;
       } else { s.windTarget *= 0.92; s.windTelegraph = 0; }
       s.windForce += (s.windTarget - s.windForce) * 0.09;
 
       // 2) Swooping Gloucester Seagulls!
-      if (app.mode === 'playing' && app.hazardsEnabled.gulls && s.polePos > 0.14 && s.polePos < 0.90) {
-        if (s.time >= s.nextGullAt) {
-          s.nextGullAt = s.time + (2.6 + app.rng() * 1.9) / app.tuning.hazardRate;
+      const gullMinPos = app.heatKey === 'friday' ? 0.30 : 0.20;
+      if (app.mode === 'playing' && app.hazardsEnabled.gulls && s.polePos > gullMinPos && s.polePos < 0.88) {
+        if (canSpawnThreat && s.time >= s.nextGullAt) {
+          s.nextGullAt = s.time + (3.8 + app.rng() * 2.2) / effRate;
+          s.globalHazardCooldown = heat.allowOverlap ? 1.15 : 1.95;
           const targetPos = Math.min(0.92, s.polePos + 0.12 + s.forwardVel * 0.55);
           s.gulls.push({ targetPos, progress: -0.45, hit: false, dodged: false, swatted: false, knockX: 0, knockY: 0, knockVx: 0, knockVy: 0, spin: 0, dir: app.rng() < 0.5 ? -1 : 1 });
           audio.squawk();
@@ -1097,7 +1119,7 @@
           g.progress += FIXED_DT * 0.45;
           continue;
         }
-        g.progress += FIXED_DT * 1.05; // 0..1 swoop pass; 0.52 = apex right over targetPos!
+        g.progress += FIXED_DT * 0.90; // 0..1 swoop pass; 0.52 = apex right over targetPos!
         if (app.mode === 'playing' && !g.hit && !g.dodged && Math.abs(g.progress - 0.52) < 0.09) {
           const distToGull = Math.abs(s.polePos - g.targetPos);
           if (distToGull < 0.095) {
@@ -1107,7 +1129,7 @@
             } else if (Math.abs(s.leanAngle) < 0.48) {
               g.hit = true;
               spawnParticles('feather', 14, s.polePos, 0.72, s.latOffset);
-              s.leanVel += g.dir * (2.6 / w.mass);
+              s.leanVel += g.dir * (2.35 / w.mass);
               s.shake = 9;
               audio.bonk();
               if (Math.abs(s.leanAngle) > 0.35 || app.heatKey === 'champions') {
@@ -1125,13 +1147,14 @@
       }
       s.gulls = s.gulls.filter(g => (!g.swatted && g.progress < 1.35) || (g.swatted && g.knockY < 320 && g.knockX < 480));
 
-      // 3) Boat Crowd Throwables (Beach Balls & Water Balloons!)
-      if (app.mode === 'playing' && app.hazardsEnabled.throwables && s.polePos > 0.16 && s.polePos < 0.90) {
-        if (s.time >= s.nextThrowAt) {
-          s.nextThrowAt = s.time + (2.2 + app.rng() * 1.8) / app.tuning.hazardRate;
-          const kind = app.rng() < 0.5 ? 'balloon' : 'ball';
+      // 3) Boat Crowd Throwables (Crumpled Aluminum Cans & Water Balloons!)
+      if (app.mode === 'playing' && app.hazardsEnabled.throwables && s.polePos > 0.22 && s.polePos < 0.88) {
+        if (canSpawnThreat && s.time >= s.nextThrowAt) {
+          s.nextThrowAt = s.time + (3.4 + app.rng() * 2.2) / effRate;
+          s.globalHazardCooldown = heat.allowOverlap ? 1.15 : 1.95;
+          const kind = app.rng() < 0.45 ? 'balloon' : 'can';
           const targetPos = Math.min(0.92, s.polePos + 0.1 + s.forwardVel * 0.45);
-          s.throwables.push({ kind, targetPos, t: 0, dur: 1.05, hit: false, dodged: false, countered: false, returnT: 0, returnDur: 0.55, boatSplashed: false, dir: app.rng() < 0.5 ? 1 : -1 });
+          s.throwables.push({ kind, targetPos, t: 0, dur: 1.28, hit: false, dodged: false, countered: false, returnT: 0, returnDur: 0.55, boatSplashed: false, dir: app.rng() < 0.5 ? 1 : -1 });
         }
       }
       for (const th of s.throwables) {
@@ -1141,7 +1164,7 @@
             th.boatSplashed = true;
             spawnParticles(th.kind === 'balloon' ? 'balloon' : 'confetti', 14, 0.835, 0.15, 0.4);
             if (th.kind === 'balloon') audio.splash();
-            else audio.bonk();
+            else audio.tinClank();
           }
           continue;
         }
@@ -1149,26 +1172,26 @@
         const frac = th.t / th.dur;
         if (app.mode === 'playing' && !th.hit && !th.dodged && Math.abs(frac - 0.88) < 0.08) {
           const dist = Math.abs(s.polePos - th.targetPos);
-          if (th.kind === 'ball' && dist < 0.09) {
+          if (th.kind === 'can' && dist < 0.09) {
             if (s.isDucking) {
               th.dodged = true; s.hazardsDodged++; s.styleScore += 150;
-              addPopup('DUCKED BALL! +150', '#38bdf8'); audio.saveDing();
+              addPopup('DUCKED CAN! +150', '#38bdf8'); audio.saveDing();
             } else {
               th.hit = true;
-              spawnParticles('splash', 14, s.polePos, 0.5, s.latOffset);
-              s.leanVel += th.dir * (2.8 / w.mass);
+              spawnParticles('feather', 10, s.polePos, 0.5, s.latOffset);
+              s.leanVel += th.dir * (2.35 / w.mass);
               s.shake = 8;
-              audio.bonk();
+              audio.tinClank();
               if (Math.abs(s.leanAngle) > 0.38) {
-                triggerOutcome('HAZARD_WIPEOUT', 'BOUNCED BY A HARBOR BEACH BALL!!');
+                triggerOutcome('HAZARD_WIPEOUT', 'DONKED BY A CRUMPLED ALUMINUM CAN!!');
               } else {
-                addPopup('BEACH BALL BONK!', '#fb923c');
+                addPopup('CAN DONK!', '#fb923c');
               }
             }
           } else if (th.kind === 'balloon' && dist < 0.088) {
             th.hit = true;
             spawnParticles('balloon', 14, s.polePos, 0.35, s.latOffset);
-            s.leanVel += th.dir * (2.8 / w.mass);
+            s.leanVel += th.dir * (2.4 / w.mass);
             s.shake = 8;
             audio.splash();
             if (Math.abs(s.leanAngle) > 0.38) {
@@ -1186,9 +1209,9 @@
       s.throwables = s.throwables.filter(th => (!th.countered && th.t < th.dur * 1.15 && !th.hit) || (th.countered && th.returnT < th.returnDur + 0.05));
 
       // 4) Passing Trawler Boat Wake (shakes the pole vertically!)
-      if (app.mode === 'playing' && app.hazardsEnabled.wakes && s.polePos > 0.18) {
+      if (app.mode === 'playing' && app.hazardsEnabled.wakes && s.polePos > 0.22) {
         if (s.time >= s.nextWakeAt) {
-          s.nextWakeAt = s.time + (3.6 + app.rng() * 2.2) / app.tuning.hazardRate;
+          s.nextWakeAt = s.time + (4.2 + app.rng() * 2.2) / effRate;
           s.wakeWave = 1.0;
           s.caption = 'TRAWLER WAKE!! HOLD DUCK TO BRACE!';
         }
@@ -1230,7 +1253,7 @@
 
         const gravityTorque = Math.sin(s.leanAngle) * ((app.tuning.gravity * nonLin) / Math.sqrt(w.mass));
         const windTorque = ((s.windForce * 1.65) / w.windResist) * braceFactor;
-        const greaseDrift = Math.sin(s.time * 3.7 + s.polePos * 16) * 0.52 * heat.greaseMult * app.tuning.greaseSlip;
+        const greaseDrift = Math.sin(s.time * 3.7 + s.polePos * 16) * 0.45 * heat.greaseMult * app.tuning.greaseSlip;
         const hesitationSlip = (s.idleTime > 0.65 && !s.isDucking) ? (s.leanAngle >= 0 ? 1 : -1) * 0.9 : 0;
         const wakeJolt = (s.wakeWave > 0.15 ? Math.sin(s.wakePhase) * 1.85 * s.wakeWave : 0) * braceFactor;
         const playerTorque = steerInput * (4.35 * counterMult * w.recoveryTorque) * (0.40 + s.grip * 0.60);
@@ -1267,7 +1290,7 @@
           s.face = s.polePos > 0.80 ? 'focused' : (Math.abs(s.leanAngle) > 0.48 ? 'panic' : 'focused');
           if (s.lungeReady) s.caption = 'IN RANGE!! HIT LUNGE FOR THE FLAG!!';
           else if (s.actionContext === 'SWAT') s.caption = 'GULL IN RANGE — HIT ACTION TO SWAT!';
-          else if (s.actionContext === 'SPIKE_BALL') s.caption = 'BEACH BALL — HIT ACTION TO SPIKE BACK!';
+          else if (s.actionContext === 'BAT_CAN') s.caption = 'ALUMINUM CAN — HIT ACTION TO BAT BACK!';
           else if (s.actionContext === 'CATCH_BALLOON') s.caption = 'BALLOON — HIT ACTION TO CATCH & TOSS!';
           else if (s.isDucking) s.caption = 'DUCKED & BRACED — STEADY!';
           else if (s.windTelegraph > 0) s.caption = s.windDir > 0 ? 'HARBOR GUST → BRACE!' : '← HARBOR GUST! BRACE!';
@@ -1318,14 +1341,19 @@
           }
         } else if (s.outcome === 'KOALA_SLIDE') {
           if (app.settleTimer > 1.05) {
-            // Sliding upside down underneath the greased pole!
-            s.polePos = Math.min(0.96, s.polePos + 0.08 * FIXED_DT);
-            s.height = -0.82;
-            s.leanAngle = Math.sin(s.time * 14) * 0.15;
-            s.poleFlex = 0.36;
+            // Sliding upside down clinging directly to the underside of the pole!
+            s.polePos = Math.min(0.95, s.polePos + 0.08 * FIXED_DT);
+            s.latOffset *= 0.85;
+            s.height = 0;
+            s.leanAngle = Math.sin(s.time * 16) * 0.12;
+            s.poleFlex = 0.38;
+            if (s.tick % 8 === 0) spawnParticles('grease', 1, s.polePos, -0.25, 0);
           } else {
             // Grip fails -> peels off belly-up into the harbor!
-            s.koalaMode = false;
+            if (s.koalaMode) {
+              s.koalaMode = false;
+              s.height = -0.38;
+            }
             s.rollSpin += 5.5 * FIXED_DT;
             s.vertVel -= 5.2 * FIXED_DT; s.height += s.vertVel * FIXED_DT;
             s.poleFlex *= 0.92;
@@ -1557,7 +1585,7 @@
         ctx.stroke();
       }
 
-      // Spectator Fishing Dory (Throws beach balls/water balloons & blasts victory horn!)
+      // Spectator Fishing Dory (Throws crumpled cans/water balloons & blasts victory horn!)
       const boatY = 242 + Math.sin(f.time * 2.5) * 3.5;
       ctx.save();
       ctx.translate(585, boatY); ctx.rotate(Math.sin(f.time * 2.5) * 0.045);
@@ -1653,113 +1681,150 @@
         ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
       };
 
+      const drawX = f.koalaMode ? vPt.x : vx;
+      const drawY = f.koalaMode ? vPt.y : vy;
       ctx.save();
-      ctx.translate(vx, vy);
+      ctx.translate(drawX, drawY);
       ctx.scale(vPt.s, vPt.s);
 
-      // Dramatic full-body rotation for Sky-Kick backflip, Log-Bounce spin, or Koala upside-down hug!
       if (f.koalaMode) {
-        ctx.translate(0, -16);
-        ctx.rotate(Math.PI + f.leanAngle * 0.4);
-      } else if (Math.abs(f.rollSpin) > 0.01) {
-        ctx.translate(0, -45);
-        ctx.rotate(f.rollSpin);
-        ctx.translate(0, 45);
-      }
+        // Dedicated Koala Pole-Hugger Cling: body pressed right against bottom of pole, arms & legs hooked OVER the log!
+        const squirm = Math.sin(f.time * 16) * 2.5;
+        ctx.rotate(-0.105 + f.leanAngle * 0.14);
 
-      const lean = f.leanAngle * 0.78 + f.pitch * 0.55;
-      const crouch = f.kneeBend * 22;
-      const hipX = 0, hipY = -40 + crouch;
-      const shX = hipX + Math.sin(lean) * 38, shY = hipY - Math.cos(lean) * 38;
-      const headX = shX + Math.sin(lean * 0.78) * 20, headY = shY - Math.cos(lean * 0.78) * 20;
+        // Back arm & back leg hooking behind/over pole
+        drawLimb(10, 12, 16, -9, 9, w.skinDark);
+        drawLimb(-14, 14, -20, -8, 10, w.skinDark);
 
-      const stride = Math.sin(f.stridePhase) * 16;
-      const split = (f.outcome === 'STRADDLE' ? 28 : 0) + (f.footSpread || 0) * 18;
-      const skyKick = f.outcome === 'SKY_KICK' ? -34 : 0;
-      const lFootX = -11 + stride - f.leftFootSlip * 26 - split;
-      const lFootY = -2 + Math.max(0, -Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
-      const rFootX = 11 - stride + f.rightFootSlip * 26 + split;
-      const rFootY = 5 + Math.max(0, Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
+        // Shorts & torso pressed directly underneath pole shaft (y = +10..+29)
+        ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(-24, 10, 22, 18, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = w.shirt;
+        ctx.beginPath(); ctx.roundRect(-6, 10, 28, 20, 8); ctx.fill(); ctx.stroke();
 
-      // Back Arm (pulls in tight during catch or brace)
-      const isCatchAnim = f.actionAnim && f.actionAnim.type === 'catch';
-      const aL = f.koalaMode ? -1.4 : (isCatchAnim ? -0.45 : (Math.PI + f.armLAngle * 0.72));
-      const lElX = shX - 8 + Math.cos(aL) * 20, lElY = shY + 4 + Math.sin(aL) * 20;
-      drawLimb(shX - 7, shY + 4, lElX, lElY, 9.5, w.skinDark);
-      drawLimb(lElX, lElY, lElX + Math.cos(aL - 0.3) * 19, lElY + Math.sin(aL - 0.3) * 19, 8.5, w.skinDark);
-
-      // Legs
-      drawLimb(hipX - 7, hipY + 5, (hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, 10.5, w.skinDark);
-      drawLimb((hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, lFootX, lFootY, 9.5, w.skinDark);
-      drawLimb(hipX + 7, hipY + 5, (hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, 10.5, w.skin);
-      drawLimb((hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, rFootX, rFootY, 9.5, w.skin);
-
-      // Shorts & Shirt
-      ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean * 0.55);
-      ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.55, -7, w.bodyW * 1.1, 20, 7); ctx.fill(); ctx.stroke(); ctx.restore();
-
-      ctx.save(); ctx.translate((hipX + shX) * 0.5, (hipY + shY) * 0.5); ctx.rotate(lean);
-      ctx.fillStyle = w.shirt; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -w.bodyH * 0.52, w.bodyW, w.bodyH + 4, 11); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
-      for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
-        ctx.beginPath(); ctx.moveTo(rx, -w.bodyH * 0.38); ctx.lineTo(rx, w.bodyH * 0.4); ctx.stroke();
-      }
-      ctx.restore();
-
-      // Head + Character Traits
-      ctx.save(); ctx.translate(headX, headY); ctx.rotate(lean * 0.45);
-      ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.arc(0, 0, w.headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      if (w.style === 'mustache_bald') {
-        ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
-        ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
-      } else if (w.style === 'headband_curls') {
-        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
-        ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
-      } else if (w.style === 'beard_cap') {
-        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
-        ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
-      }
-      if (f.face === 'wince') {
-        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(2, -4); ctx.lineTo(7, -1); ctx.lineTo(2, 1.5); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(12, -4); ctx.lineTo(8, -1); ctx.lineTo(12, 1.5); ctx.stroke();
-      } else if (f.face === 'panic') {
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 4, 0, Math.PI*2); ctx.arc(11, -2, 3.7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.arc(11.5, -2, 1.5, 0, Math.PI*2); ctx.fill();
-      } else {
-        ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -2, 2.2, 0, Math.PI*2); ctx.arc(11, -2, 2.2, 0, Math.PI*2); ctx.fill();
-      }
-      ctx.restore();
-
-      // Front Arm (with Swat / Spike / Catch Comic Smear Arc!)
-      let aR = f.koalaMode ? -1.7 : (f.armRAngle * 0.72);
-      if (f.actionAnim) {
-        const p = 1 - Math.max(0, f.actionAnim.timer / f.actionAnim.max);
-        aR = -2.2 + p * 2.9; // sweeping baseball swat / spike arc!
+        // Panicked head tucked right under pole!
         ctx.save();
-        ctx.strokeStyle = f.actionAnim.type === 'whiff' ? 'rgba(255,255,255,0.45)' : 'rgba(253,224,71,0.85)';
-        ctx.lineWidth = 6 * (1 - p * 0.5);
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(shX + 8, shY + 4, 40, -2.1, -2.1 + p * 2.8);
-        ctx.stroke();
+        ctx.translate(27, 20 + squirm * 0.4);
+        ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(0, 0, w.headR * 0.94, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (w.style === 'mustache_bald') {
+          ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(4, 4, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (w.style === 'headband_curls') {
+          ctx.fillStyle = '#e02828'; ctx.fillRect(-11, -7, 22, 4);
+        } else if (w.style === 'beard_cap') {
+          ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -3, 13, Math.PI, 0); ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-      }
-      const rElX = shX + 8 + Math.cos(aR) * 20, rElY = shY + 4 + Math.sin(aR) * 20;
-      const rHaX = rElX + Math.cos(aR + 0.3) * 19, rHaY = rElY + Math.sin(aR + 0.3) * 19;
-      drawLimb(shX + 7, shY + 4, rElX, rElY, 9.5, w.skin);
-      drawLimb(rElX, rElY, rHaX, rHaY, 8.5, w.skin);
 
-      // Held Red Flag on Victory!
-      if (f.flagGrabbed) {
-        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
-        ctx.beginPath(); ctx.moveTo(rHaX, rHaY); ctx.lineTo(rHaX + 4, rHaY - 44); ctx.stroke();
-        ctx.fillStyle = '#e32626';
-        ctx.beginPath(); ctx.moveTo(rHaX + 4, rHaY - 43); ctx.lineTo(rHaX + 40, rHaY - 35); ctx.lineTo(rHaX + 35, rHaY - 16); ctx.lineTo(rHaX + 4, rHaY - 21); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Front leg & front arm visibly clamped UP and OVER the near side of the pole!
+        drawLimb(-18, 20, -24 + squirm, 4, 10.5, w.skin);
+        drawLimb(-24 + squirm, 4, -15 + squirm, -9, 9.5, w.skin);
+        drawLimb(15, 19, 22, 2, 9.5, w.skin);
+        drawLimb(22, 2, 14, -10, 8.5, w.skin);
+      } else {
+        // Dramatic full-body rotation for Sky-Kick backflip or Log-Bounce spin!
+        if (Math.abs(f.rollSpin) > 0.01) {
+          ctx.translate(0, -45);
+          ctx.rotate(f.rollSpin);
+          ctx.translate(0, 45);
+        }
+
+        const lean = f.leanAngle * 0.78 + f.pitch * 0.55;
+        const crouch = f.kneeBend * 22;
+        const hipX = 0, hipY = -40 + crouch;
+        const shX = hipX + Math.sin(lean) * 38, shY = hipY - Math.cos(lean) * 38;
+        const headX = shX + Math.sin(lean * 0.78) * 20, headY = shY - Math.cos(lean * 0.78) * 20;
+
+        const stride = Math.sin(f.stridePhase) * 16;
+        const split = (f.outcome === 'STRADDLE' ? 28 : 0) + (f.footSpread || 0) * 18;
+        const skyKick = f.outcome === 'SKY_KICK' ? -34 : 0;
+        const lFootX = -11 + stride - f.leftFootSlip * 26 - split;
+        const lFootY = -2 + Math.max(0, -Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
+        const rFootX = 11 - stride + f.rightFootSlip * 26 + split;
+        const rFootY = 5 + Math.max(0, Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
+
+        // Back Arm (pulls in tight during catch or brace)
+        const isCatchAnim = f.actionAnim && f.actionAnim.type === 'catch';
+        const aL = isCatchAnim ? -0.45 : (Math.PI + f.armLAngle * 0.72);
+        const lElX = shX - 8 + Math.cos(aL) * 20, lElY = shY + 4 + Math.sin(aL) * 20;
+        drawLimb(shX - 7, shY + 4, lElX, lElY, 9.5, w.skinDark);
+        drawLimb(lElX, lElY, lElX + Math.cos(aL - 0.3) * 19, lElY + Math.sin(aL - 0.3) * 19, 8.5, w.skinDark);
+
+        // Legs
+        drawLimb(hipX - 7, hipY + 5, (hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, 10.5, w.skinDark);
+        drawLimb((hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, lFootX, lFootY, 9.5, w.skinDark);
+        drawLimb(hipX + 7, hipY + 5, (hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, 10.5, w.skin);
+        drawLimb((hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, rFootX, rFootY, 9.5, w.skin);
+
+        // Shorts & Shirt
+        ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean * 0.55);
+        ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.55, -7, w.bodyW * 1.1, 20, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+
+        ctx.save(); ctx.translate((hipX + shX) * 0.5, (hipY + shY) * 0.5); ctx.rotate(lean);
+        ctx.fillStyle = w.shirt; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -w.bodyH * 0.52, w.bodyW, w.bodyH + 4, 11); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+        for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
+          ctx.beginPath(); ctx.moveTo(rx, -w.bodyH * 0.38); ctx.lineTo(rx, w.bodyH * 0.4); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Head + Character Traits
+        ctx.save(); ctx.translate(headX, headY); ctx.rotate(lean * 0.45);
+        ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(0, 0, w.headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (w.style === 'mustache_bald') {
+          ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
+          ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (w.style === 'headband_curls') {
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
+          ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
+        } else if (w.style === 'beard_cap') {
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
+          ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
+        }
+        if (f.face === 'wince') {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(2, -4); ctx.lineTo(7, -1); ctx.lineTo(2, 1.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, -4); ctx.lineTo(8, -1); ctx.lineTo(12, 1.5); ctx.stroke();
+        } else if (f.face === 'panic') {
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 4, 0, Math.PI*2); ctx.arc(11, -2, 3.7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.arc(11.5, -2, 1.5, 0, Math.PI*2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -2, 2.2, 0, Math.PI*2); ctx.arc(11, -2, 2.2, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Front Arm (with Swat / Bat / Catch Comic Smear Arc!)
+        let aR = f.armRAngle * 0.72;
+        if (f.actionAnim) {
+          const p = 1 - Math.max(0, f.actionAnim.timer / f.actionAnim.max);
+          aR = -2.2 + p * 2.9;
+          ctx.save();
+          ctx.strokeStyle = f.actionAnim.type === 'whiff' ? 'rgba(255,255,255,0.45)' : 'rgba(253,224,71,0.85)';
+          ctx.lineWidth = 6 * (1 - p * 0.5);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(shX + 8, shY + 4, 40, -2.1, -2.1 + p * 2.8);
+          ctx.stroke();
+          ctx.restore();
+        }
+        const rElX = shX + 8 + Math.cos(aR) * 20, rElY = shY + 4 + Math.sin(aR) * 20;
+        const rHaX = rElX + Math.cos(aR + 0.3) * 19, rHaY = rElY + Math.sin(aR + 0.3) * 19;
+        drawLimb(shX + 7, shY + 4, rElX, rElY, 9.5, w.skin);
+        drawLimb(rElX, rElY, rHaX, rHaY, 8.5, w.skin);
+
+        // Held Red Flag on Victory!
+        if (f.flagGrabbed) {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.moveTo(rHaX, rHaY); ctx.lineTo(rHaX + 4, rHaY - 44); ctx.stroke();
+          ctx.fillStyle = '#e32626';
+          ctx.beginPath(); ctx.moveTo(rHaX + 4, rHaY - 43); ctx.lineTo(rHaX + 40, rHaY - 35); ctx.lineTo(rHaX + 35, rHaY - 16); ctx.lineTo(rHaX + 4, rHaY - 21); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
       }
 
       // Dramatic Comic Impact Burst + Word ("BONK!", "OUCH!", "GOT IT!!")
@@ -1770,13 +1835,13 @@
         for (let k = 0; k < 12; k++) {
           const a = (k / 12) * Math.PI * 2 + f.time * 4;
           const r = (k % 2 === 0 ? 44 : 22) * (0.6 + f.impactPulse * 0.5);
-          const px = Math.cos(a) * r, py = -52 + Math.sin(a) * r;
+          const px = Math.cos(a) * r, py = (f.koalaMode ? 18 : -52) + Math.sin(a) * r;
           if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         }
         ctx.closePath(); ctx.fill(); ctx.stroke();
         if (f.impactLabel) {
           ctx.fillStyle = '#b91c1c'; ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(f.impactLabel, 0, -47); ctx.textAlign = 'left';
+          ctx.fillText(f.impactLabel, 0, f.koalaMode ? 23 : -47); ctx.textAlign = 'left';
         }
         ctx.restore();
       }
@@ -1826,11 +1891,11 @@
         }
       }
 
-      // Boat Crowd Throwables (High Beach Balls vs Low Water Balloons + Return-to-Boat Counter!)
+      // Boat Crowd Throwables (High Crumpled Aluminum Cans vs Low Water Balloons + Return-to-Boat Counter!)
       for (const th of (f.throwables || [])) {
         const tp = polePoint(th.targetPos);
         const startX = 585, startY = 232;
-        const endX = tp.x, endY = tp.y - (th.kind === 'ball' ? 46 : 12) * tp.s;
+        const endX = tp.x, endY = tp.y - (th.kind === 'can' ? 46 : 12) * tp.s;
         let bx, by, spinAng;
 
         if (th.countered) {
@@ -1843,16 +1908,16 @@
           const u = Math.min(1.05, th.t / th.dur);
           if (u < 0.88) {
             const ringScale = Math.max(0.35, 1 - u / 0.88);
-            const col = th.kind === 'ball' ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.9)';
+            const col = th.kind === 'can' ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.9)';
             ctx.save();
             ctx.strokeStyle = col; ctx.lineWidth = 2.4;
             ctx.beginPath(); ctx.ellipse(tp.x, tp.y, 24 * ringScale, 8 * ringScale, 0, 0, Math.PI * 2); ctx.stroke();
             ctx.setLineDash([5, 5]);
             ctx.beginPath(); ctx.moveTo(startX, startY); ctx.quadraticCurveTo((startX + endX) * 0.5, Math.min(startY, endY) - 135, endX, endY); ctx.stroke();
             ctx.setLineDash([]);
-            ctx.fillStyle = th.kind === 'ball' ? '#fde047' : '#7dd3fc';
+            ctx.fillStyle = th.kind === 'can' ? '#fde047' : '#7dd3fc';
             ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
-            ctx.fillText(th.kind === 'ball' ? 'SPIKE / DUCK!' : 'CATCH / MOVE!', tp.x, tp.y + 22);
+            ctx.fillText(th.kind === 'can' ? 'BAT / DUCK!' : 'CATCH / MOVE!', tp.x, tp.y + 22);
             ctx.textAlign = 'left';
             ctx.restore();
           }
@@ -1863,10 +1928,20 @@
 
         ctx.save(); ctx.translate(bx, by); ctx.rotate(spinAng);
         ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.2;
-        if (th.kind === 'ball') {
-          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0, 0, 12, 0, 1.5); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0, 0, 12, 3.1, 4.6); ctx.closePath(); ctx.fill();
+        if (th.kind === 'can') {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.moveTo(-9, -11); ctx.lineTo(9, -10);
+          ctx.lineTo(5, -2); ctx.lineTo(8, 10);
+          ctx.lineTo(-9, 11); ctx.lineTo(-6, 1);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#dc2626'; ctx.fillRect(-6, -4, 12, 6);
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(3, 3); ctx.stroke();
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-6, -8); ctx.lineTo(-4, -4); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(0, -10.5, 8.5, 2.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         } else {
           ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(0, 0, 10, 8, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(-3, -2, 2.5, 0, Math.PI * 2); ctx.fill();
@@ -2011,7 +2086,7 @@
 
     const ACTION_STYLES = {
       SWAT:          { label: 'SWAT!',  sub: 'Bat Gull',   clsA: 'bg-cyan-400/95 border-white text-slate-950 ring-2 ring-cyan-200', clsB: 'bg-cyan-400/95 border-white text-slate-950' },
-      SPIKE_BALL:    { label: 'SPIKE!', sub: 'Hit Ball',   clsA: 'bg-emerald-400/95 border-white text-slate-950 ring-2 ring-emerald-200', clsB: 'bg-emerald-400/95 border-white text-slate-950' },
+      BAT_CAN:       { label: 'BAT!',   sub: 'Swat Can',   clsA: 'bg-amber-300/95 border-white text-slate-950 ring-2 ring-amber-100', clsB: 'bg-amber-300/95 border-white text-slate-950' },
       CATCH_BALLOON: { label: 'CATCH!', sub: 'Toss Back',  clsA: 'bg-sky-400/95 border-white text-slate-950 ring-2 ring-sky-200', clsB: 'bg-sky-400/95 border-white text-slate-950' },
       LUNGE:         { label: 'LUNGE!', sub: 'Grab Flag',  clsA: 'bg-red-600/90 border-red-200/90 text-white', clsB: 'bg-red-600/90 border-red-200/90 text-white' },
       WHIFF:         { label: 'ACTION', sub: 'Swat/Catch', clsA: 'bg-slate-700/85 border-white/40 text-white', clsB: 'bg-slate-700/85 border-white/40 text-white' }
