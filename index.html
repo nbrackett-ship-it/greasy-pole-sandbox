@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Greasy Pole — Fiesta Playtest (v3)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Greasy Pole" />
+  <meta name="theme-color" content="#0d1520" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1520;
+      --card: #152132;
+      --border: #25374f;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #f59e0b;
+      --primary-foreground: #0f172a;
+    }
+    body {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    #game-stage button {
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    #rotate-banner {
+      display: none;
+    }
+    @media (orientation: portrait) and (max-width: 640px) {
+      #rotate-banner {
+        display: flex;
+      }
+    }
+    .game-stage {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .game-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 md:p-5">
+  <div class="max-w-6xl mx-auto space-y-3.5">
+
+    <div id="rotate-banner" class="items-center justify-between gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-3.5 py-2 text-xs text-amber-200">
+      <span><strong>Tip:</strong> Rotate your iPhone sideways (Landscape) for the full Gloucester Harbor view &amp; thumb controls.</span>
+    </div>
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          <span>Phase 1 Sandbox v2</span>
+          <span>•</span>
+          <span>Layered Fiesta Hazards · Dynamic Follow-Cam · 5 Comedic Falls</span>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight mt-0.5">Greasy Pole — Difficulty, Falls &amp; Celebration Lab</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-sound" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition">
+          Audio Foley: ON
+        </button>
+        <button id="btn-retry-top" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          Try Again (R)
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Controls, Walker & Fiesta Heat Bar -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <!-- Control Scheme -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Controls (Both Supported)</span>
+          <span id="control-hint-badge" class="text-xs font-mono text-[var(--primary)]">Two-Thumb</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-ctrl="twothumb" class="ctrl-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">A · Two-Thumb</button>
+          <button data-ctrl="onethumb" class="ctrl-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition">B · One-Thumb</button>
+        </div>
+      </div>
+
+      <!-- Walker Switcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Modular Rig Walker</span>
+          <span id="walker-stat-label" class="text-xs text-[var(--muted-foreground)]">Balanced</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-walker="vinny" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Vinny</button>
+          <button data-walker="joey" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Joey</button>
+          <button data-walker="sully" class="walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Sully</button>
+        </div>
+      </div>
+
+      <!-- Fiesta Heat Difficulty -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Fiesta Heat Preset</span>
+          <span id="heat-desc" class="text-xs text-[var(--muted-foreground)]">Sat · Gulls + Tosses</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-heat="friday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Fri Heat</button>
+          <button data-heat="saturday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Sat Slop</button>
+          <button data-heat="champions" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition">Champs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Composable External Hazards Layering Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mr-1">Active Hazard Layers:</span>
+        <button data-haz="gusts" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Harbor Gusts</button>
+        <button data-haz="gulls" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Swooping Seagulls</button>
+        <button data-haz="throwables" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Boat Crowd Tosses</button>
+        <button data-haz="wakes" class="haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition">Trawler Boat Wakes</button>
+      </div>
+      <span class="text-xs text-[var(--muted-foreground)]">Toggle individually to test difficulty stacking</span>
+    </section>
+
+    <!-- Main Playable Stage -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-md">
+      <div id="game-stage" class="game-stage bg-black">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Scheme A: Two-Thumb On-Screen Touch Controls -->
+        <div id="overlay-twothumb" class="absolute inset-0 pointer-events-none flex flex-col justify-end p-2.5 md:p-4">
+          <div class="flex items-end justify-between w-full gap-2">
+            <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+              <button id="touch-left" class="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-16 rounded-2xl bg-black/45 border-2 border-white/35 text-white font-bold text-xs active:scale-95 active:bg-white/25 backdrop-blur-sm flex flex-col items-center justify-center">
+                <span class="text-base leading-none">←</span>
+                <span class="text-xs mt-0.5">LEAN L</span>
+              </button>
+              <button id="touch-right" class="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-16 rounded-2xl bg-black/45 border-2 border-white/35 text-white font-bold text-xs active:scale-95 active:bg-white/25 backdrop-blur-sm flex flex-col items-center justify-center">
+                <span class="text-base leading-none">→</span>
+                <span class="text-xs mt-0.5">LEAN R</span>
+              </button>
+            </div>
+            <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+              <button id="touch-duck" class="w-16 h-14 sm:w-20 sm:h-16 rounded-2xl bg-sky-500/80 border-2 border-sky-200/85 text-slate-950 font-extrabold text-xs active:scale-95 active:bg-sky-400 backdrop-blur-sm flex flex-col items-center justify-center shadow-lg">
+                <span class="text-xs sm:text-sm">DUCK</span>
+                <span class="text-xs opacity-80">Brace</span>
+              </button>
+              <button id="touch-stride" class="w-16 h-14 sm:w-20 md:w-24 sm:h-16 rounded-2xl bg-amber-500/85 border-2 border-amber-200/85 text-slate-950 font-extrabold text-xs active:scale-95 active:bg-amber-400 backdrop-blur-sm flex flex-col items-center justify-center shadow-lg">
+                <span class="text-xs sm:text-sm">STRIDE</span>
+                <span class="text-xs opacity-80">Tap Fast</span>
+              </button>
+              <button id="touch-lunge" class="w-20 h-14 sm:w-24 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg">
+                <span id="lunge-label-a" class="text-xs sm:text-sm">ACTION</span>
+                <span id="lunge-sub-a" class="text-xs opacity-90">Swat/Catch</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scheme B: One-Thumb Drag Helper -->
+        <div id="overlay-onethumb" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-end p-3 md:p-4">
+          <div class="flex items-end justify-between w-full gap-2">
+            <div class="px-3 py-1.5 rounded-lg bg-black/55 border border-white/25 text-white text-xs backdrop-blur-sm">
+              Drag: <strong>Right</strong> Stride · <strong>Left</strong> Duck/Brake · <strong>Up/Down</strong> Balance · <strong>Flick Right</strong> Action
+            </div>
+            <button id="touch-lunge-b" class="pointer-events-auto px-4 py-3 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 shadow-lg transition">
+              <span id="lunge-label-b">ACTION</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BIG FIESTA VICTORY CELEBRATION OVERLAY! -->
+        <div id="celebration-overlay" class="hidden absolute inset-0 flex items-center justify-center p-4 bg-gradient-to-b from-black/35 via-black/25 to-black/75">
+          <div class="max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-amber-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md">
+            <div class="flex items-center justify-center gap-1.5">
+              <span class="h-1.5 w-8 rounded bg-emerald-500"></span>
+              <span class="h-1.5 w-8 rounded bg-white"></span>
+              <span class="h-1.5 w-8 rounded bg-red-500"></span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Viva San Pietro · Gloucester, MA</div>
+              <h2 class="text-2xl font-black tracking-tight mt-0.5 text-white">CHAMPION OF THE POLE!</h2>
+              <div id="cel-lunge-badge" class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-red-600 text-xs font-extrabold uppercase tracking-wide">SUPERMAN DIVE GRAB!</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 bg-white/10 rounded-xl p-2.5 text-xs font-mono">
+              <div><div class="text-white/65">TIME</div><div id="cel-time" class="text-base font-bold text-amber-300">6.4s</div></div>
+              <div><div class="text-white/65">DODGED</div><div id="cel-dodged" class="text-base font-bold text-sky-300">3</div></div>
+              <div><div class="text-white/65">STYLE</div><div id="cel-score" class="text-base font-bold text-emerald-300">1,650</div></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button id="btn-cel-replay" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+                Watch Slow-Mo Replay
+              </button>
+              <button id="btn-cel-next" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+                Next Heat →
+              </button>
+              <button id="btn-cel-retry" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+                Run Again (R)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Slow-Mo Replay Overlay Bar -->
+        <div id="replay-bar" class="hidden absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/92 via-black/75 to-transparent text-white space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+              <span id="replay-title" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">INSTANT REPLAY · 0.35× SLOW-MO</span>
+              <span id="replay-outcome-tag" class="px-2 py-0.5 rounded bg-red-600/85 text-xs font-extrabold">STRADDLE!</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-replay-play" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs font-semibold">Pause</button>
+              <button id="btn-replay-speed" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs font-semibold">0.35×</button>
+              <button id="btn-replay-crop" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs font-semibold">Frame: 16:9</button>
+              <button id="btn-replay-export" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Save Clip</button>
+              <button id="btn-replay-retry" class="px-3.5 py-1 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">TRY AGAIN (R)</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono text-white/75">SCRUB</span>
+            <input id="replay-scrubber" type="range" min="0" max="100" value="0" class="w-full cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry & Keys Footer -->
+      <div class="px-4 py-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4 font-mono">
+          <div><span class="text-[var(--muted-foreground)]">DIST:</span> <strong id="stat-dist">0.0 ft</strong> / 45 ft</div>
+          <div><span class="text-[var(--muted-foreground)]">BEST:</span> <strong id="stat-best">0.0 ft</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">FLAGS:</span> <strong id="stat-flags">0</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">STYLE:</span> <strong id="stat-score">0</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">GRIP:</span> <strong id="stat-grip">100%</strong></div>
+        </div>
+        <div class="text-[var(--muted-foreground)]">
+          Keys: <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">A/D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">←/→</kbd> Balance ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">S/↓</kbd> Duck ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Space/W</kbd> Stride ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Shift/Enter</kbd> Action·Lunge ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">R</kbd> Retry
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Live Physics & Feel Tuning Lab Drawer -->
+    <details id="tuning-drawer" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 text-xs">
+      <summary class="cursor-pointer font-bold text-sm flex items-center justify-between gap-2 select-none">
+        <span>Physics &amp; Feel Tuning Lab <span class="text-xs font-normal text-[var(--muted-foreground)] ml-1">(Live Balance Curve, Grease Slip &amp; Hazard Cadence)</span></span>
+        <span class="text-xs font-mono text-[var(--primary)]">Click to expand</span>
+      </summary>
+      <div class="pt-3 mt-3 border-t border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-semibold text-[var(--muted-foreground)] mr-1">Feel Presets:</span>
+            <button data-preset="arcade" class="preset-btn px-3 py-1 rounded-lg font-semibold border transition">Arcade Balance</button>
+            <button data-preset="brutal" class="preset-btn px-3 py-1 rounded-lg font-semibold border transition">Brutal Fiesta</button>
+            <button data-preset="warmup" class="preset-btn px-3 py-1 rounded-lg font-semibold border transition">Warm-Up Pole</button>
+          </div>
+          <button id="btn-copy-tuning" class="px-3 py-1 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
+            Copy Tuning JSON
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Gravity Lean</span><span id="val-gravity" class="font-mono text-[var(--primary)]">3.35</span></div>
+            <input id="tune-gravity" type="range" min="2.0" max="4.8" step="0.05" value="3.35" class="w-full cursor-pointer" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Counter-Steer Snap</span><span id="val-counter" class="font-mono text-[var(--primary)]">1.55</span></div>
+            <input id="tune-counter" type="range" min="1.0" max="2.2" step="0.05" value="1.55" class="w-full cursor-pointer" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Grease Foot-Slip</span><span id="val-grease" class="font-mono text-[var(--primary)]">1.00</span></div>
+            <input id="tune-grease" type="range" min="0.5" max="1.8" step="0.05" value="1.0" class="w-full cursor-pointer" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Stride Momentum</span><span id="val-speed" class="font-mono text-[var(--primary)]">1.00</span></div>
+            <input id="tune-speed" type="range" min="0.6" max="1.5" step="0.05" value="1.0" class="w-full cursor-pointer" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Hazard Cadence</span><span id="val-hazard" class="font-mono text-[var(--primary)]">1.00</span></div>
+            <input id="tune-hazard" type="range" min="0.4" max="1.8" step="0.05" value="1.0" class="w-full cursor-pointer" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Lunge Forgiveness</span><span id="val-lunge" class="font-mono text-[var(--primary)]">1.00</span></div>
+            <input id="tune-lunge" type="range" min="0.75" max="1.35" step="0.05" value="1.0" class="w-full cursor-pointer" />
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <!-- Fall & Lunge Discovery Guide -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <h3 class="font-bold text-sm">Context-Sensitive Action / Lunge</h3>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          One smart button adapts to the threat: <strong>SWAT!</strong> swooping seagulls with a baseball swing (+200), <strong>SPIKE!</strong> beach balls or <strong>CATCH!</strong> water balloons right back at the boat (+250), and switches to <strong>LUNGE!</strong> once the flag is in reach!
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <h3 class="font-bold text-sm">Duck / Brace &amp; Readable Grease</h3>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          Hold <strong>DUCK</strong> (or both Lean L+R / pull Left in One-Thumb) to slip under gulls &amp; high beach balls (+150), brake speed, and halve wind gusts. Watch Vinny's feet visibly splay on Crisco before triggering a <strong>Straddle</strong> or <strong>Sky-Kick</strong>!
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <h3 class="font-bold text-sm">5 Comedic Falls &amp; 4 Lunges</h3>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          <strong>Nutcracker Straddle</strong>, <strong>Log-Bounce Chin Check</strong>, <strong>Banana-Peel Sky-Kick</strong>, <strong>Koala Pole-Hugger</strong>, and <strong>Hazard Wipeout</strong> — plus Superman Dives, One-Hand Snatches, Belly Grabs, and Fingertip Whiffs in <code>0.35×</code> slow-mo!
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WALKERS, HEATS & MODULAR HAZARD CONFIG
+    // =========================================================================
+    const WALKERS = {
+      vinny: {
+        name: 'Vinny', desc: 'Balanced Local',
+        mass: 1.0, stridePower: 1.0, gripBonus: 1.0, windResist: 1.0, lungeReach: 1.0, recoveryTorque: 1.0,
+        bodyW: 30, bodyH: 34, headR: 14,
+        skin: '#f2a96e', skinDark: '#d88c52', shirt: '#faf5e6', shirtStripe: 'rgba(180,165,140,0.45)',
+        shorts: '#d93829', hair: '#291c15', style: 'mustache_bald'
+      },
+      joey: {
+        name: 'Joey "The Eel"', desc: 'Light · Fast · Big Lunge',
+        mass: 0.78, stridePower: 1.24, gripBonus: 0.92, windResist: 0.70, lungeReach: 1.26, recoveryTorque: 1.16,
+        bodyW: 24, bodyH: 33, headR: 13,
+        skin: '#eab07e', skinDark: '#cf905c', shirt: '#f6d24c', shirtStripe: '#1c5d99',
+        shorts: '#1c7c8c', hair: '#382214', style: 'headband_curls'
+      },
+      sully: {
+        name: 'Big Sully', desc: 'Heavy · Windproof',
+        mass: 1.35, stridePower: 0.85, gripBonus: 1.15, windResist: 1.48, lungeReach: 0.88, recoveryTorque: 0.88,
+        bodyW: 38, bodyH: 37, headR: 15,
+        skin: '#edb38e', skinDark: '#cf926d', shirt: '#1d3b66', shirtStripe: 'rgba(255,255,255,0.22)',
+        shorts: '#b59a6a', hair: '#523420', style: 'beard_cap'
+      }
+    };
+
+    const HEATS = {
+      friday: {
+        label: 'Fri · Gusts + Crisco',
+        greaseMult: 1.02, windAmp: 0.85, windFreq: 0.30,
+        patches: [[0.28, 0.40], [0.62, 0.76]],
+        defaultHazards: { gusts: true, gulls: false, throwables: false, wakes: false }
+      },
+      saturday: {
+        label: 'Sat · Gulls + Boat Tosses',
+        greaseMult: 1.26, windAmp: 1.15, windFreq: 0.38,
+        patches: [[0.20, 0.33], [0.48, 0.62], [0.74, 0.87]],
+        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: false }
+      },
+      champions: {
+        label: 'Champs · Full Harbor Chaos',
+        greaseMult: 1.48, windAmp: 1.45, windFreq: 0.48,
+        patches: [[0.16, 0.31], [0.42, 0.59], [0.68, 0.88]],
+        defaultHazards: { gusts: true, gulls: true, throwables: true, wakes: true }
+      }
+    };
+
+    const TUNING_PRESETS = {
+      arcade: { gravity: 3.35, counterSteer: 1.55, greaseSlip: 1.00, strideSpeed: 1.00, hazardRate: 1.00, lungeForgiveness: 1.00 },
+      brutal: { gravity: 4.10, counterSteer: 1.30, greaseSlip: 1.40, strideSpeed: 1.08, hazardRate: 1.45, lungeForgiveness: 0.85 },
+      warmup: { gravity: 2.55, counterSteer: 1.80, greaseSlip: 0.72, strideSpeed: 0.95, hazardRate: 0.65, lungeForgiveness: 1.18 }
+    };
+
+    // =========================================================================
+    // 2. SYNTHESIZED WEB AUDIO FOLEY (Extra Comedy Sounds!)
+    // =========================================================================
+    const audio = {
+      enabled: true, ctx: null,
+      ensure() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      },
+      step(slick) {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = slick ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(slick ? 310 : 155, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(slick ? 95 : 62, c.currentTime + 0.09);
+        g.gain.setValueAtTime(0.11, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.1);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.1);
+      },
+      squawk() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(1180, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(640, c.currentTime + 0.22);
+        g.gain.setValueAtTime(0.06, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.24);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.25);
+      },
+      swatHit() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(480, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(140, c.currentTime + 0.09);
+        g.gain.setValueAtTime(0.18, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.1);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.11);
+        const sq = c.createOscillator(), sg = c.createGain();
+        sq.type = 'sawtooth';
+        sq.frequency.setValueAtTime(1320, c.currentTime + 0.03);
+        sq.frequency.exponentialRampToValueAtTime(420, c.currentTime + 0.25);
+        sg.gain.setValueAtTime(0.08, c.currentTime + 0.03); sg.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.27);
+        sq.connect(sg); sg.connect(c.destination); sq.start(c.currentTime + 0.03); sq.stop(c.currentTime + 0.28);
+      },
+      bonk() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(280, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(90, c.currentTime + 0.14);
+        o.frequency.exponentialRampToValueAtTime(210, c.currentTime + 0.24);
+        g.gain.setValueAtTime(0.22, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.29);
+      },
+      slideWhistle() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(340, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1150, c.currentTime + 0.25);
+        o.frequency.exponentialRampToValueAtTime(220, c.currentTime + 0.58);
+        g.gain.setValueAtTime(0.11, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.6);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.62);
+      },
+      straddle() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(155, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(48, c.currentTime + 0.36);
+        g.gain.setValueAtTime(0.2, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.38);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4);
+      },
+      splash() {
+        const c = this.ensure(); if (!c) return;
+        const bufSize = c.sampleRate * 0.5, buf = c.createBuffer(1, bufSize, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.16));
+        const src = c.createBufferSource(); src.buffer = buf;
+        const filt = c.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 580;
+        const g = c.createGain(); g.gain.value = 0.32;
+        src.connect(filt); filt.connect(g); g.connect(c.destination); src.start();
+      },
+      saveDing() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(520, c.currentTime); o.frequency.setValueAtTime(810, c.currentTime + 0.06);
+        g.gain.setValueAtTime(0.13, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.22);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.24);
+      },
+      celebrationHorns() {
+        const c = this.ensure(); if (!c) return;
+        // Double Cape Ann fishing boat horn fanfare!
+        [0, 0.34].forEach((offset, idx) => {
+          const freqs = idx === 0 ? [146.8, 185.0, 220.0] : [174.6, 220.0, 261.6];
+          freqs.forEach((freq) => {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sawtooth'; o.frequency.setValueAtTime(freq, c.currentTime + offset);
+            const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 720;
+            g.gain.setValueAtTime(0.001, c.currentTime + offset);
+            g.gain.linearRampToValueAtTime(0.08, c.currentTime + offset + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + offset + (idx === 0 ? 0.28 : 0.95));
+            o.connect(f); f.connect(g); g.connect(c.destination);
+            o.start(c.currentTime + offset); o.stop(c.currentTime + offset + 1.0);
+          });
+        });
+      }
+    };
+
+    // =========================================================================
+    // 3. DETERMINISTIC 60HZ SIMULATION + LAYERED HAZARDS + 5 FALLS + 4 LUNGES
+    // =========================================================================
+    const FIXED_DT = 1 / 60;
+    const MAX_REPLAY_FRAMES = 420; // 7 seconds at 60Hz
+
+    function makeRng(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const app = {
+      controlMode: 'twothumb', // Two-thumb default!
+      walkerKey: 'vinny',
+      heatKey: 'saturday',     // Default to Saturday Slop so user immediately feels seagulls & boat tosses!
+      hazardsEnabled: { gusts: true, gulls: true, throwables: true, wakes: false },
+      tuningPreset: 'arcade',
+      tuning: { ...TUNING_PRESETS.arcade },
+      bestDistFt: 0,
+      flagsWon: 0,
+      seed: 1989,
+
+      keys: { left: false, right: false, duck: false },
+      touch: { left: false, right: false, duck: false },
+      drag: { active: false, startX: 0, startY: 0, curX: 0, curY: 0, vx: 0, strideAccum: 0 },
+      queuedStride: false,
+      queuedLunge: false,
+
+      sim: null,
+      rng: makeRng(1989),
+      replayBuf: [],
+      mode: 'ready', // ready | playing | settle | celebration | replay
+      settleTimer: 0,
+
+      // Dynamic Live Camera state (fixes lunge framing!)
+      cam: { x: 400, y: 225, zoom: 1.0 },
+
+      replayIdx: 0,
+      replayPlaying: true,
+      replaySpeed: 0.35,
+      replayVerticalCrop: false,
+      climaxIdx: 0,
+
+      popups: [],
+      particles: [],
+      fireworks: []
+    };
+
+    function createFreshSim() {
+      app.seed = (app.seed + 7919) >>> 0;
+      app.rng = makeRng(app.seed);
+      app.replayBuf = [];
+      app.popups = [];
+      app.particles = [];
+      app.fireworks = [];
+      app.queuedStride = false;
+      app.queuedLunge = false;
+      app.mode = 'ready';
+      app.settleTimer = 0;
+      app.cam = { x: 400, y: 225, zoom: 1.0 };
+
+      app.sim = {
+        tick: 0,
+        time: 0,
+        runDuration: 0,
+        hitstop: 0,
+        shake: 0,
+        polePos: 0.05,
+        forwardVel: 0,
+        latOffset: 0,
+        leanAngle: 0,
+        leanVel: 0,
+        pitch: 0,
+        pitchVel: 0,
+        rollSpin: 0,        // dramatic 360 cartwheel / ricochet spin!
+        rollSpinVel: 0,
+        height: 0,
+        vertVel: 0,
+        koalaMode: false,   // upside-down pole hugger!
+        bounceDone: false,  // log-bounce chin-check second hop!
+        isDucking: false,
+        duckHoldTime: 0,
+        footSpread: 0,      // 0..1 visible warning buildup before Straddle/Sky-Kick
+        edgeGraceTimer: 0,  // 0.09s coyote save grace right at fall edge
+        lungeReady: false,  // live sweet-spot indicator
+        actionAnim: null,   // { type: 'swat'|'spike'|'catch'|'whiff', timer, max, dir }
+        actionContext: 'WHIFF',
+        stridePhase: 0,
+        strideTimer: 0,
+        rapidStepStreak: 0,
+        lastStrideTime: -2,
+        idleTime: 0,
+        grip: 1.0,
+        poleFlex: 0.04,
+        armLAngle: -0.5,
+        armRAngle: 0.5,
+        kneeBend: 0.14,
+        leftFootSlip: 0,
+        rightFootSlip: 0,
+        face: 'focused',
+        flagGrabbed: false,
+        flagWhiffFlutter: 0,
+        lungeStyle: '',
+        outcome: null,      // WIN | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | HAZARD_WIPEOUT | WHIFF
+        outcomeTitle: '',
+        impactLabel: '',    // comic word ("BONK!", "OUCH!", "WHOOPS!", "SNATCH!")
+        caption: 'TAP STRIDE TO STEP ONTO THE POLE!',
+        impactPulse: 0,
+        splashAmt: 0,
+        splashAge: 0,
+        resurfaced: false,
+        styleScore: 0,
+        hazardsDodged: 0,
+        inDangerZone: false,
+        saveCooldown: 0,
+
+        // External Hazard State
+        windForce: 0, windTarget: 0, windTelegraph: 0, windDir: 1, nextGustAt: 1.6,
+        nextGullAt: 2.3,
+        nextThrowAt: 1.9,
+        nextWakeAt: 3.1,
+        wakeWave: 0,        // 0..1 active trawler wake rippling pole
+        wakePhase: 0,
+        gulls: [],          // { targetPos, progress, dir, hit, dodged, swatted, knockX, knockY, knockVx, knockVy, spin }
+        throwables: [],     // { kind:'ball'|'balloon', targetPos, t, dur, hit, dodged, countered, returnT, returnDur, dir }
+        hornPulse: 0        // celebratory boat horn rings!
+      };
+
+      document.getElementById('replay-bar').classList.add('hidden');
+      document.getElementById('celebration-overlay').classList.add('hidden');
+      syncControlOverlays();
+      updateHUD();
+    }
+
+    function addPopup(text, color = '#fde047') {
+      app.popups.push({ text, color, life: 1.15, yOff: 0 });
+    }
+
+    function spawnParticles(type, count, polePos, height, latOffset) {
+      for (let i = 0; i < count; i++) {
+        app.particles.push({
+          type, // grease | splash | confetti | feather | balloon
+          polePos: polePos + (Math.random() - 0.5) * 0.05,
+          height: height + Math.random() * 0.25,
+          latOffset: latOffset + (Math.random() - 0.5) * 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: 0.7 + Math.random() * 1.7,
+          vlat: (Math.random() - 0.5) * 1.6,
+          life: 1.0 + Math.random() * 0.3,
+          color: type === 'confetti' ? ['#1e8f48', '#ffffff', '#e02828', '#fde047'][i % 4]
+               : type === 'feather' ? (i % 3 === 0 ? '#cbd5e1' : '#ffffff')
+               : type === 'balloon' ? '#38bdf8'
+               : type === 'grease' ? '#e8c468' : '#e6faff'
+        });
+      }
+    }
+
+    function spawnFirework(x, y) {
+      const cols = ['#22c55e', '#ffffff', '#ef4444', '#fde047', '#38bdf8'];
+      const col = cols[Math.floor(Math.random() * cols.length)];
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + Math.random() * 0.2;
+        const spd = 45 + Math.random() * 85;
+        app.fireworks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1.0, color: col });
+      }
+    }
+
+    function isOnGreasePatch(pos, heat) {
+      for (const [a, b] of heat.patches) if (pos >= a && pos <= b) return true;
+      return false;
+    }
+
+    function computeLungeReach(s, w) {
+      const offBalance = Math.abs(s.leanAngle) > 0.44;
+      return (0.14 + s.forwardVel * 0.44) * w.lungeReach * app.tuning.lungeForgiveness * (offBalance ? 0.90 : 1.04);
+    }
+
+    function getActionContext(s) {
+      if (!s || s.outcome) return { mode: 'LUNGE', target: null };
+      if (s.lungeReady && s.polePos >= 0.86) return { mode: 'LUNGE', target: null };
+      for (const g of s.gulls) {
+        if (!g.hit && !g.swatted && g.progress >= 0.22 && g.progress <= 0.64 && Math.abs(s.polePos - g.targetPos) < 0.17) {
+          return { mode: 'SWAT', target: g };
+        }
+      }
+      for (const th of s.throwables) {
+        if (th.kind === 'ball' && !th.hit && !th.countered) {
+          const frac = th.t / th.dur;
+          if (frac >= 0.55 && frac <= 0.98 && Math.abs(s.polePos - th.targetPos) < 0.16) {
+            return { mode: 'SPIKE_BALL', target: th };
+          }
+        }
+      }
+      for (const th of s.throwables) {
+        if (th.kind === 'balloon' && !th.hit && !th.countered) {
+          const frac = th.t / th.dur;
+          if (frac >= 0.55 && frac <= 0.99 && Math.abs(s.polePos - th.targetPos) < 0.16) {
+            return { mode: 'CATCH_BALLOON', target: th };
+          }
+        }
+      }
+      if (s.polePos >= 0.72 || s.lungeReady) return { mode: 'LUNGE', target: null };
+      return { mode: 'WHIFF', target: null };
+    }
+
+    function triggerStride() {
+      const s = app.sim;
+      if (app.mode === 'ready') app.mode = 'playing';
+      if (app.mode !== 'playing' || s.outcome || s.strideTimer > 0) return;
+
+      const w = WALKERS[app.walkerKey];
+      const heat = HEATS[app.heatKey];
+      const onGrease = isOnGreasePatch(s.polePos, heat);
+
+      const dtSince = s.time - s.lastStrideTime;
+      s.lastStrideTime = s.time;
+      s.idleTime = 0;
+      s.strideTimer = 0.12;
+      s.stridePhase += Math.PI * 0.94;
+
+      if (dtSince < 0.36) s.rapidStepStreak = Math.min(5, s.rapidStepStreak + 1);
+      else s.rapidStepStreak = Math.max(0, s.rapidStepStreak - 1);
+
+      const boost = 0.11 * w.stridePower * app.tuning.strideSpeed * (1 + s.rapidStepStreak * 0.14);
+      s.forwardVel = Math.min(0.47 * w.stridePower * app.tuning.strideSpeed, s.forwardVel + boost);
+      s.poleFlex = Math.min(0.7, s.poleFlex + 0.085 * w.mass);
+      s.kneeBend = 0.36;
+
+      // Harder, punchier grease kick impulses!
+      const slipChance = (onGrease ? 0.82 : 0.28) * heat.greaseMult * app.tuning.greaseSlip / w.gripBonus;
+      const slipDir = (s.stridePhase % (Math.PI * 2) > Math.PI) ? 1 : -1;
+      const slipImpulse = (0.24 + s.rapidStepStreak * 0.15) * slipChance;
+      s.leanVel += slipDir * slipImpulse * (0.7 + app.rng() * 0.7);
+
+      if (onGrease) {
+        s.leftFootSlip = slipDir < 0 ? 0.65 : 0;
+        s.rightFootSlip = slipDir > 0 ? 0.65 : 0;
+        s.footSpread = Math.min(1.15, s.footSpread + ((0.18 + s.rapidStepStreak * 0.09) * heat.greaseMult * app.tuning.greaseSlip) / w.gripBonus);
+        spawnParticles('grease', 6, s.polePos, 0.03, s.latOffset);
+      } else {
+        s.footSpread *= 0.72;
+      }
+      audio.step(onGrease);
+
+      if (s.footSpread >= 0.62 && s.footSpread < 1.0) {
+        s.caption = 'FEET SPLAYING!! EASE UP ON STRIDE!';
+      }
+
+      // Emergent Grease Wipeouts (Straddle vs Banana-Peel Sky-Kick!)
+      if (s.footSpread >= 1.0 && s.polePos > 0.20) {
+        if (Math.abs(s.leanAngle) < 0.46) {
+          triggerOutcome('STRADDLE');
+        } else {
+          triggerOutcome('SKY_KICK');
+        }
+      }
+    }
+
+    function triggerActionOrLunge() {
+      const s = app.sim;
+      if (app.mode === 'ready') app.mode = 'playing';
+      if (app.mode !== 'playing' || s.outcome) return;
+      const w = WALKERS[app.walkerKey];
+      const ctxAction = getActionContext(s);
+
+      if (ctxAction.mode === 'SWAT') {
+        const g = ctxAction.target;
+        g.swatted = true;
+        g.knockX = 0; g.knockY = 0;
+        g.knockVx = 320; g.knockVy = -260;
+        g.spin = 0;
+        s.actionAnim = { type: 'swat', timer: 0.28, max: 0.28, dir: g.dir };
+        s.hitstop = 0.06;
+        s.shake = 7;
+        spawnParticles('feather', 14, s.polePos, 0.75, s.latOffset);
+        audio.swatHit();
+        s.leanVel -= g.dir * (0.65 / w.mass);
+        s.hazardsDodged += 1;
+        s.styleScore += 200;
+        addPopup('SWATTED GULL! +200', '#38bdf8');
+        s.caption = 'BASEBALL SWING!! SEAGULL SENT PACKING!!';
+        return;
+      }
+
+      if (ctxAction.mode === 'SPIKE_BALL') {
+        const th = ctxAction.target;
+        th.countered = true;
+        th.returnT = 0; th.returnDur = 0.55;
+        th.startReturnX = null; th.startReturnY = null;
+        s.actionAnim = { type: 'spike', timer: 0.28, max: 0.28, dir: 1 };
+        s.hitstop = 0.06;
+        s.shake = 6;
+        audio.bonk();
+        audio.saveDing();
+        s.leanVel += th.dir * (0.55 / w.mass);
+        s.hazardsDodged += 1;
+        s.styleScore += 250;
+        addPopup('SPIKED BACK! +250', '#4ade80');
+        s.caption = 'SPIKED RIGHT BACK AT THE BOAT!!';
+        return;
+      }
+
+      if (ctxAction.mode === 'CATCH_BALLOON') {
+        const th = ctxAction.target;
+        const frac = th.t / th.dur;
+        if (frac <= 0.93) {
+          th.countered = true;
+          th.returnT = 0; th.returnDur = 0.58;
+          s.actionAnim = { type: 'catch', timer: 0.30, max: 0.30, dir: 1 };
+          s.hitstop = 0.05;
+          audio.saveDing();
+          s.hazardsDodged += 1;
+          s.styleScore += 250;
+          addPopup('CAUGHT & TOSSED! +250', '#7dd3fc');
+          s.caption = 'CLEAN CATCH — RIGHT BACK AT THE CROWD!!';
+        } else {
+          th.hit = true;
+          spawnParticles('balloon', 12, s.polePos, 0.52, s.latOffset);
+          s.leanVel += th.dir * (1.05 / w.mass);
+          addPopup('POPPED IN HAND!', '#fbbf24');
+          s.caption = 'OOPS — WATER BALLOON POPPED IN HIS HANDS!';
+          audio.splash();
+        }
+        return;
+      }
+
+      if (ctxAction.mode === 'WHIFF') {
+        s.actionAnim = { type: 'whiff', timer: 0.24, max: 0.24, dir: 1 };
+        audio.step(false);
+        s.leanVel += (s.leanAngle >= 0 ? 1 : -1) * 0.78;
+        addPopup('SWING & A MISS!', '#fbbf24');
+        s.caption = 'WHIFFED THE AIR — WATCH YOUR BALANCE!';
+        return;
+      }
+
+      // Priority 4: Flag Lunge!
+      const highMomentum = s.forwardVel >= 0.21;
+      const offBalance = Math.abs(s.leanAngle) > 0.44;
+      const reachBoost = computeLungeReach(s, w);
+      const projected = s.polePos + reachBoost;
+
+      s.forwardVel = Math.max(0.30, s.forwardVel + reachBoost * 1.45);
+      s.armLAngle = 1.65;
+      s.armRAngle = 1.75;
+      audio.step(false);
+
+      if (projected >= 0.96 && Math.abs(s.leanAngle) < 0.80) {
+        if (offBalance) {
+          s.lungeStyle = 'DESPERATE ONE-HAND SNATCH!';
+          s.vertVel = 1.15; s.pitch = 0.75;
+          s.styleScore += 350;
+        } else if (highMomentum) {
+          s.lungeStyle = 'SUPERMAN DIVE GRAB!';
+          s.vertVel = 1.65; s.pitch = 1.25;
+          s.styleScore += 450;
+        } else {
+          s.lungeStyle = 'CHAOTIC BELLY-FLOP GRAB!';
+          s.vertVel = 0.95; s.pitch = 1.05;
+          s.styleScore += 250;
+        }
+        triggerOutcome('WIN');
+      } else if (projected >= 0.83) {
+        // HEARTBREAKING FINGERTIP WHIFF!! Brushes the flag cloth!
+        s.vertVel = 1.45; s.pitch = 1.15;
+        s.flagWhiffFlutter = 1.0;
+        triggerOutcome('WHIFF');
+      } else {
+        // Way too early -> belly flop dive!
+        s.vertVel = 1.2; s.pitch = 1.1;
+        triggerOutcome('LOG_BOUNCE');
+      }
+    }
+
+    function triggerOutcome(type, customCaption) {
+      const s = app.sim;
+      if (s.outcome) return;
+      s.outcome = type;
+      s.runDuration = s.time;
+      app.mode = 'settle';
+      app.climaxIdx = Math.max(0, app.replayBuf.length - 1);
+
+      if (type === 'WIN') {
+        app.settleTimer = 2.15;
+        s.hitstop = 0.18; // Dramatic flag-rip freeze frame!
+        s.shake = 12;
+        s.flagGrabbed = true;
+        s.impactPulse = 1.0;
+        s.impactLabel = 'GOT IT!!';
+        s.face = 'triumph';
+        s.outcomeTitle = s.lungeStyle || 'FLAG GRABBED!';
+        s.caption = `VIVA SAN PIETRO!! ${s.outcomeTitle}`;
+        s.styleScore += 1000 + s.hazardsDodged * 120;
+        app.flagsWon += 1;
+        app.bestDistFt = 45.0;
+        addPopup(s.outcomeTitle, '#4ade80');
+        spawnParticles('confetti', 38, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
+        spawnFirework(640, 110);
+        spawnFirework(480, 95);
+        s.hornPulse = 1.0;
+        audio.celebrationHorns();
+      } else if (type === 'STRADDLE') {
+        app.settleTimer = 1.95;
+        s.hitstop = 0.12;
+        s.shake = 14;
+        s.forwardVel = 0;
+        s.height = -0.42;
+        s.kneeBend = 0.94;
+        s.poleFlex = 0.78;
+        s.impactPulse = 1.0;
+        s.impactLabel = 'OUCH!!';
+        s.face = 'wince';
+        s.outcomeTitle = 'NUTCRACKER STRADDLE!';
+        s.caption = 'OOOH!! RIGHT ON THE TELEPHONE POLE!!';
+        s.styleScore += 280;
+        addPopup('NUTCRACKER! +280', '#fb923c');
+        audio.straddle();
+      } else if (type === 'LOG_BOUNCE') {
+        app.settleTimer = 1.85;
+        s.hitstop = 0.09;
+        s.shake = 13;
+        s.vertVel = 1.25;
+        s.pitch = 1.35;
+        s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 7.8;
+        s.impactPulse = 1.0;
+        s.impactLabel = 'BONK!';
+        s.face = 'wince';
+        s.outcomeTitle = 'LOG-BOUNCE CHIN CHECK!';
+        s.caption = 'BOING!! HE BOUNCED RIGHT OFF THE LOG!!';
+        s.styleScore += 320;
+        addPopup('LOG BOUNCE! +320', '#facc15');
+        audio.bonk();
+      } else if (type === 'SKY_KICK') {
+        app.settleTimer = 1.85;
+        s.hitstop = 0.08;
+        s.shake = 10;
+        s.vertVel = 2.05; // Launches high into cartoon backflip!
+        s.rollSpinVel = -9.5;
+        s.pitch = -1.2;
+        s.impactPulse = 0.9;
+        s.impactLabel = 'WHOA!!';
+        s.face = 'panic';
+        s.outcomeTitle = 'BANANA-PEEL SKY-KICK!';
+        s.caption = 'FEET STRAIGHT OVER HIS HEAD!! FULL BACKFLIP!!';
+        s.styleScore += 350;
+        addPopup('SKY-KICK FLIP! +350', '#c084fc');
+        audio.slideWhistle();
+      } else if (type === 'KOALA_SLIDE') {
+        app.settleTimer = 2.05;
+        s.koalaMode = true;
+        s.forwardVel = Math.max(0.08, s.forwardVel * 0.6);
+        s.height = -0.78;
+        s.poleFlex = 0.45;
+        s.impactPulse = 0.6;
+        s.impactLabel = 'HOLD ON!';
+        s.face = 'panic';
+        s.outcomeTitle = 'KOALA POLE-HUGGER!';
+        s.caption = 'HE\'S HANGING UPSIDE DOWN UNDER THE GREASE!!';
+        s.styleScore += 300;
+        addPopup('KOALA SLIDE! +300', '#38bdf8');
+        audio.slideWhistle();
+      } else if (type === 'WHIFF') {
+        app.settleTimer = 1.75;
+        s.hitstop = 0.1;
+        s.impactPulse = 0.8;
+        s.impactLabel = 'SO CLOSE!';
+        s.face = 'wince';
+        s.outcomeTitle = 'FINGERTIP WHIFF!';
+        s.caption = 'HIS FINGERTIPS BRUSHED THE FLAG!! HEARTBREAK!!';
+        s.styleScore += 220;
+        addPopup('FINGERTIP WHIFF!', '#f87171');
+        audio.bonk();
+      } else {
+        // HAZARD_WIPEOUT
+        app.settleTimer = 1.8;
+        s.hitstop = 0.1;
+        s.shake = 12;
+        s.vertVel = 1.35;
+        s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 8.4;
+        s.impactPulse = 1.0;
+        s.impactLabel = 'SPLAT!';
+        s.face = 'panic';
+        s.outcomeTitle = 'HARBOR HAZARD WIPEOUT!';
+        s.caption = customCaption || 'NAILED BY THE FIESTA HARBOR CHAOS!!';
+        s.styleScore += 260;
+        addPopup('WIPEOUT! +260', '#38bdf8');
+        audio.bonk();
+      }
+      updateHUD();
+    }
+
+    function stepSimulation() {
+      const s = app.sim;
+      const w = WALKERS[app.walkerKey];
+      const heat = HEATS[app.heatKey];
+
+      // Hitstop dramatic freeze!
+      if (s.hitstop > 0) {
+        s.hitstop = Math.max(0, s.hitstop - FIXED_DT);
+        s.shake *= 0.88;
+        return;
+      }
+
+      s.tick += 1;
+      s.time += FIXED_DT;
+      s.shake *= 0.85;
+      s.strideTimer = Math.max(0, s.strideTimer - FIXED_DT);
+      s.saveCooldown = Math.max(0, s.saveCooldown - FIXED_DT);
+      s.impactPulse = Math.max(0, s.impactPulse - FIXED_DT * 2.1);
+      s.flagWhiffFlutter = Math.max(0, s.flagWhiffFlutter - FIXED_DT * 1.4);
+      s.hornPulse = Math.max(0, s.hornPulse - FIXED_DT * 0.7);
+      s.leftFootSlip *= 0.87;
+      s.rightFootSlip *= 0.87;
+      if (s.actionAnim) {
+        s.actionAnim.timer -= FIXED_DT;
+        if (s.actionAnim.timer <= 0) s.actionAnim = null;
+      }
+
+      for (const p of app.popups) { p.life -= FIXED_DT * 0.85; p.yOff += FIXED_DT * 36; }
+      app.popups = app.popups.filter(p => p.life > 0);
+      for (const pt of app.particles) {
+        pt.polePos += pt.vx * FIXED_DT; pt.height += pt.vy * FIXED_DT;
+        pt.vy -= (pt.type === 'feather' ? 0.9 : 3.6) * FIXED_DT;
+        pt.latOffset += pt.vlat * FIXED_DT; pt.life -= FIXED_DT * 0.85;
+      }
+      app.particles = app.particles.filter(pt => pt.life > 0);
+      for (const fw of app.fireworks) {
+        fw.x += fw.vx * FIXED_DT; fw.y += fw.vy * FIXED_DT; fw.vy += 90 * FIXED_DT; fw.life -= FIXED_DT * 0.95;
+      }
+      app.fireworks = app.fireworks.filter(fw => fw.life > 0);
+
+      if (app.queuedStride) { app.queuedStride = false; triggerStride(); }
+      if (app.queuedLunge)  { app.queuedLunge = false;  triggerActionOrLunge(); }
+
+      const leftHeld = app.keys.left || app.touch.left;
+      const rightHeld = app.keys.right || app.touch.right;
+      const bothSteerHeld = leftHeld && rightHeld;
+      let wantDuck = app.keys.duck || app.touch.duck || bothSteerHeld;
+      let steerInput = bothSteerHeld ? 0 : ((rightHeld ? 1 : 0) - (leftHeld ? 1 : 0));
+
+      if (app.controlMode === 'onethumb' && app.drag.active) {
+        const dx = app.drag.curX - app.drag.startX, dy = app.drag.curY - app.drag.startY;
+        const dragDist = Math.hypot(dx, dy);
+        if (dragDist > 10) {
+          const effY = Math.abs(dy) > 10 ? dy - Math.sign(dy) * 10 : 0;
+          steerInput = Math.max(-1, Math.min(1, effY / 46));
+          if (dx < -22) {
+            wantDuck = true;
+          } else if (dx > 14) {
+            app.drag.strideAccum += FIXED_DT * (1.8 + Math.min(1, (dx - 14) / 72) * 4.5);
+            if (app.drag.strideAccum >= 1) { app.drag.strideAccum -= 1; triggerStride(); }
+          }
+        }
+      }
+      s.isDucking = wantDuck && app.mode === 'playing';
+      s.duckHoldTime = s.isDucking ? (s.duckHoldTime + FIXED_DT) : 0;
+
+      // -----------------------------------------------------------------------
+      // LAYERED EXTERNAL FIESTA HAZARDS ENGINE
+      // -----------------------------------------------------------------------
+      // 1) Harbor Gusts
+      if (app.mode === 'playing' && app.hazardsEnabled.gusts) {
+        if (s.time >= s.nextGustAt) {
+          s.windDir = app.rng() < 0.5 ? -1 : 1;
+          s.windTelegraph = 0.85;
+          s.nextGustAt = s.time + (2.0 + app.rng() * 1.8) / (heat.windFreq * 2.8 * app.tuning.hazardRate);
+        }
+        if (s.windTelegraph > 0) {
+          s.windTelegraph = Math.max(0, s.windTelegraph - FIXED_DT);
+          if (s.windTelegraph === 0) s.windTarget = s.windDir * heat.windAmp * (0.8 + app.rng() * 0.45);
+        } else s.windTarget *= 0.982;
+      } else { s.windTarget *= 0.92; s.windTelegraph = 0; }
+      s.windForce += (s.windTarget - s.windForce) * 0.09;
+
+      // 2) Swooping Gloucester Seagulls!
+      if (app.mode === 'playing' && app.hazardsEnabled.gulls && s.polePos > 0.14 && s.polePos < 0.90) {
+        if (s.time >= s.nextGullAt) {
+          s.nextGullAt = s.time + (2.6 + app.rng() * 1.9) / app.tuning.hazardRate;
+          const targetPos = Math.min(0.92, s.polePos + 0.12 + s.forwardVel * 0.55);
+          s.gulls.push({ targetPos, progress: -0.45, hit: false, dodged: false, swatted: false, knockX: 0, knockY: 0, knockVx: 0, knockVy: 0, spin: 0, dir: app.rng() < 0.5 ? -1 : 1 });
+          audio.squawk();
+          s.caption = 'HEADS UP!! SEAGULL SWOOPING — SWAT OR DUCK!';
+        }
+      }
+      for (const g of s.gulls) {
+        if (g.swatted) {
+          g.knockX += g.knockVx * FIXED_DT;
+          g.knockY += g.knockVy * FIXED_DT;
+          g.knockVy += 540 * FIXED_DT;
+          g.spin += 14 * FIXED_DT;
+          g.progress += FIXED_DT * 0.45;
+          continue;
+        }
+        g.progress += FIXED_DT * 1.05; // 0..1 swoop pass; 0.52 = apex right over targetPos!
+        if (app.mode === 'playing' && !g.hit && !g.dodged && Math.abs(g.progress - 0.52) < 0.09) {
+          const distToGull = Math.abs(s.polePos - g.targetPos);
+          if (distToGull < 0.095) {
+            if (s.isDucking) {
+              g.dodged = true; s.hazardsDodged++; s.styleScore += 150;
+              addPopup('DUCKED GULL! +150', '#38bdf8'); audio.saveDing();
+            } else if (Math.abs(s.leanAngle) < 0.48) {
+              g.hit = true;
+              spawnParticles('feather', 14, s.polePos, 0.72, s.latOffset);
+              s.leanVel += g.dir * (2.6 / w.mass);
+              s.shake = 9;
+              audio.bonk();
+              if (Math.abs(s.leanAngle) > 0.35 || app.heatKey === 'champions') {
+                triggerOutcome('HAZARD_WIPEOUT', 'BONKED BY A GLOUCESTER SEAGULL!!');
+              } else {
+                addPopup('GULL BONK!', '#fca5a5');
+              }
+            }
+          }
+        }
+        if (app.mode === 'playing' && !g.hit && !g.dodged && g.progress > 0.65) {
+          g.dodged = true; s.hazardsDodged++; s.styleScore += 120;
+          addPopup('DODGED GULL! +120', '#7dd3fc');
+        }
+      }
+      s.gulls = s.gulls.filter(g => (!g.swatted && g.progress < 1.35) || (g.swatted && g.knockY < 320 && g.knockX < 480));
+
+      // 3) Boat Crowd Throwables (Beach Balls & Water Balloons!)
+      if (app.mode === 'playing' && app.hazardsEnabled.throwables && s.polePos > 0.16 && s.polePos < 0.90) {
+        if (s.time >= s.nextThrowAt) {
+          s.nextThrowAt = s.time + (2.2 + app.rng() * 1.8) / app.tuning.hazardRate;
+          const kind = app.rng() < 0.5 ? 'balloon' : 'ball';
+          const targetPos = Math.min(0.92, s.polePos + 0.1 + s.forwardVel * 0.45);
+          s.throwables.push({ kind, targetPos, t: 0, dur: 1.05, hit: false, dodged: false, countered: false, returnT: 0, returnDur: 0.55, boatSplashed: false, dir: app.rng() < 0.5 ? 1 : -1 });
+        }
+      }
+      for (const th of s.throwables) {
+        if (th.countered) {
+          th.returnT += FIXED_DT;
+          if (th.returnT >= th.returnDur && !th.boatSplashed) {
+            th.boatSplashed = true;
+            spawnParticles(th.kind === 'balloon' ? 'balloon' : 'confetti', 14, 0.835, 0.15, 0.4);
+            if (th.kind === 'balloon') audio.splash();
+            else audio.bonk();
+          }
+          continue;
+        }
+        th.t += FIXED_DT;
+        const frac = th.t / th.dur;
+        if (app.mode === 'playing' && !th.hit && !th.dodged && Math.abs(frac - 0.88) < 0.08) {
+          const dist = Math.abs(s.polePos - th.targetPos);
+          if (th.kind === 'ball' && dist < 0.09) {
+            if (s.isDucking) {
+              th.dodged = true; s.hazardsDodged++; s.styleScore += 150;
+              addPopup('DUCKED BALL! +150', '#38bdf8'); audio.saveDing();
+            } else {
+              th.hit = true;
+              spawnParticles('splash', 14, s.polePos, 0.5, s.latOffset);
+              s.leanVel += th.dir * (2.8 / w.mass);
+              s.shake = 8;
+              audio.bonk();
+              if (Math.abs(s.leanAngle) > 0.38) {
+                triggerOutcome('HAZARD_WIPEOUT', 'BOUNCED BY A HARBOR BEACH BALL!!');
+              } else {
+                addPopup('BEACH BALL BONK!', '#fb923c');
+              }
+            }
+          } else if (th.kind === 'balloon' && dist < 0.088) {
+            th.hit = true;
+            spawnParticles('balloon', 14, s.polePos, 0.35, s.latOffset);
+            s.leanVel += th.dir * (2.8 / w.mass);
+            s.shake = 8;
+            audio.splash();
+            if (Math.abs(s.leanAngle) > 0.38) {
+              triggerOutcome('HAZARD_WIPEOUT', 'NAILED BY A BOAT WATER BALLOON!!');
+            } else {
+              addPopup('SPLASH HIT!', '#fb923c');
+            }
+          }
+        }
+        if (app.mode === 'playing' && !th.hit && !th.dodged && frac > 1.0) {
+          th.dodged = true; s.hazardsDodged++; s.styleScore += 120;
+          addPopup('DODGED TOSS! +120', '#7dd3fc');
+        }
+      }
+      s.throwables = s.throwables.filter(th => (!th.countered && th.t < th.dur * 1.15 && !th.hit) || (th.countered && th.returnT < th.returnDur + 0.05));
+
+      // 4) Passing Trawler Boat Wake (shakes the pole vertically!)
+      if (app.mode === 'playing' && app.hazardsEnabled.wakes && s.polePos > 0.18) {
+        if (s.time >= s.nextWakeAt) {
+          s.nextWakeAt = s.time + (3.6 + app.rng() * 2.2) / app.tuning.hazardRate;
+          s.wakeWave = 1.0;
+          s.caption = 'TRAWLER WAKE!! HOLD DUCK TO BRACE!';
+        }
+      }
+      if (s.wakeWave > 0) {
+        s.wakeWave = Math.max(0, s.wakeWave - FIXED_DT * 0.72);
+        s.wakePhase += FIXED_DT * 24;
+      }
+
+      // -----------------------------------------------------------------------
+      // CORE LIVE POLE PHYSICS (Non-linear balance curve, coyote save & duck!)
+      // -----------------------------------------------------------------------
+      if (app.mode === 'playing') {
+        const onGrease = isOnGreasePatch(s.polePos, heat);
+        const speedPenalty = Math.min(0.62, s.forwardVel * 1.32);
+        const patchPenalty = onGrease ? 0.36 * heat.greaseMult * app.tuning.greaseSlip : 0.08 * heat.greaseMult;
+        const wakePenalty = s.wakeWave > 0.2 ? (s.isDucking ? 0.10 : 0.22) : 0;
+        s.grip = Math.max(0.14, Math.min(1.0, (1.0 - speedPenalty - patchPenalty - wakePenalty) * w.gripBonus));
+
+        s.polePos += s.forwardVel * FIXED_DT;
+        s.forwardVel *= (s.isDucking ? 0.86 : (onGrease ? 0.985 : 0.935));
+        s.stridePhase += s.forwardVel * 19 * FIXED_DT;
+        if (s.forwardVel < 0.03) s.idleTime += FIXED_DT;
+
+        if (s.isDucking && onGrease && s.duckHoldTime > 0.75) {
+          s.footSpread = Math.min(1.1, s.footSpread + FIXED_DT * 0.45);
+        } else {
+          s.footSpread = Math.max(0, s.footSpread - FIXED_DT * (onGrease ? 0.22 : 0.62));
+        }
+
+        const distFt = Math.min(45, s.polePos * 45);
+        if (distFt > app.bestDistFt) app.bestDistFt = distFt;
+
+        // Non-linear inverted pendulum + snappy counter-steer + duck brace!
+        const opposingVel = steerInput !== 0 && Math.sign(steerInput) !== Math.sign(s.leanVel);
+        const counterMult = opposingVel ? app.tuning.counterSteer : 0.88;
+        const nonLin = 0.72 + Math.abs(s.leanAngle) * 0.65;
+        const braceFactor = s.isDucking ? 0.45 : 1.0;
+
+        const gravityTorque = Math.sin(s.leanAngle) * ((app.tuning.gravity * nonLin) / Math.sqrt(w.mass));
+        const windTorque = ((s.windForce * 1.65) / w.windResist) * braceFactor;
+        const greaseDrift = Math.sin(s.time * 3.7 + s.polePos * 16) * 0.52 * heat.greaseMult * app.tuning.greaseSlip;
+        const hesitationSlip = (s.idleTime > 0.65 && !s.isDucking) ? (s.leanAngle >= 0 ? 1 : -1) * 0.9 : 0;
+        const wakeJolt = (s.wakeWave > 0.15 ? Math.sin(s.wakePhase) * 1.85 * s.wakeWave : 0) * braceFactor;
+        const playerTorque = steerInput * (4.35 * counterMult * w.recoveryTorque) * (0.40 + s.grip * 0.60);
+
+        s.leanVel += (gravityTorque + windTorque + greaseDrift + hesitationSlip + wakeJolt + playerTorque) * FIXED_DT;
+        s.leanVel *= 0.956;
+        s.leanAngle += s.leanVel * FIXED_DT;
+        s.latOffset = Math.max(-0.58, Math.min(0.58, s.leanAngle * 0.38));
+
+        const targetFlex = (0.09 + s.polePos * s.polePos * 0.36) * w.mass + Math.sin(s.wakePhase) * 0.14 * s.wakeWave;
+        s.poleFlex += (targetFlex - s.poleFlex) * 0.16;
+
+        const targetKnee = s.isDucking ? 0.86 : (0.14 + Math.min(0.36, Math.abs(s.leanAngle) * 0.35));
+        const targetPitch = s.isDucking ? 0.28 : (s.forwardVel * 0.6);
+        s.kneeBend += (targetKnee - s.kneeBend) * (s.isDucking ? 0.32 : 0.18);
+        s.pitch += (targetPitch - s.pitch) * 0.18;
+        const mill = Math.abs(s.leanAngle) > 0.45 ? 18 : 6;
+        s.armLAngle = -s.leanAngle * 1.65 + Math.sin(s.time * mill) * (0.35 + Math.abs(s.leanAngle) * 0.85);
+        s.armRAngle = -s.leanAngle * 1.65 + Math.cos(s.time * mill) * (0.35 + Math.abs(s.leanAngle) * 0.85);
+
+        const reachNow = computeLungeReach(s, w);
+        s.lungeReady = (s.polePos + reachNow >= 0.96 && Math.abs(s.leanAngle) < 0.80);
+        s.actionContext = getActionContext(s).mode;
+
+        // Heroic Recovery ("Nice Save!")
+        if (Math.abs(s.leanAngle) < 0.88) s.edgeGraceTimer = 0;
+        if (Math.abs(s.leanAngle) > 0.68) {
+          s.inDangerZone = true; s.face = 'panic'; s.caption = 'WHOA!! COUNTER-LEAN TO SAVE IT!!';
+        } else if (s.inDangerZone && Math.abs(s.leanAngle) < 0.24 && s.saveCooldown <= 0) {
+          s.inDangerZone = false; s.saveCooldown = 1.2; s.styleScore += 150; s.face = 'triumph';
+          s.caption = 'UNBELIEVABLE SAVE BY ' + w.name.toUpperCase() + '!!';
+          addPopup('NICE SAVE! +150', '#fde047'); audio.saveDing();
+        } else {
+          s.face = s.polePos > 0.80 ? 'focused' : (Math.abs(s.leanAngle) > 0.48 ? 'panic' : 'focused');
+          if (s.lungeReady) s.caption = 'IN RANGE!! HIT LUNGE FOR THE FLAG!!';
+          else if (s.actionContext === 'SWAT') s.caption = 'GULL IN RANGE — HIT ACTION TO SWAT!';
+          else if (s.actionContext === 'SPIKE_BALL') s.caption = 'BEACH BALL — HIT ACTION TO SPIKE BACK!';
+          else if (s.actionContext === 'CATCH_BALLOON') s.caption = 'BALLOON — HIT ACTION TO CATCH & TOSS!';
+          else if (s.isDucking) s.caption = 'DUCKED & BRACED — STEADY!';
+          else if (s.windTelegraph > 0) s.caption = s.windDir > 0 ? 'HARBOR GUST → BRACE!' : '← HARBOR GUST! BRACE!';
+          else if (s.footSpread >= 0.62) s.caption = 'FEET SPLAYING!! EASE UP ON STRIDE!';
+          else if (onGrease) s.caption = 'THICK CRISCO PATCH — STEADY STEPS!';
+        }
+
+        // Check Walk-All-The-Way Win, Grease Split, OR Coyote-Graced Lean Fall!
+        const counterEdge = steerInput !== 0 && Math.sign(steerInput) !== Math.sign(s.leanAngle);
+        let fellFromLean = false;
+        if (Math.abs(s.leanAngle) >= 0.96) {
+          if (counterEdge && s.edgeGraceTimer < 0.09) {
+            s.edgeGraceTimer += FIXED_DT;
+            s.leanAngle = Math.sign(s.leanAngle) * 0.96;
+          } else if (Math.abs(s.leanAngle) >= 0.99 || !counterEdge || s.edgeGraceTimer >= 0.09) {
+            fellFromLean = true;
+          }
+        }
+
+        if (s.polePos >= 0.985) {
+          s.lungeStyle = 'CLEAN WALK-OFF GRAB!';
+          triggerOutcome('WIN');
+        } else if (s.footSpread >= 1.0 && s.polePos > 0.20) {
+          triggerOutcome(Math.abs(s.leanAngle) < 0.46 ? 'STRADDLE' : 'SKY_KICK');
+        } else if (fellFromLean) {
+          if (s.forwardVel < 0.095) {
+            triggerOutcome('KOALA_SLIDE');
+          } else if (s.forwardVel > 0.26 && onGrease) {
+            triggerOutcome('SKY_KICK');
+          } else if (s.pitch > 0.14 || Math.abs(s.leanVel) > 2.4) {
+            triggerOutcome('LOG_BOUNCE');
+          } else {
+            triggerOutcome('SKY_KICK');
+          }
+        }
+      }
+      else if (app.mode === 'settle' || app.mode === 'celebration') {
+        if (app.mode === 'settle') app.settleTimer -= FIXED_DT;
+
+        if (s.outcome === 'STRADDLE') {
+          if (app.settleTimer > 1.0) {
+            s.poleFlex = 0.65 + Math.sin(s.time * 34) * 0.16;
+            s.leanAngle = Math.sin(s.time * 28) * 0.1;
+            s.pitch = 0.38;
+          } else {
+            s.leanAngle += 2.8 * FIXED_DT; s.latOffset += 1.35 * FIXED_DT;
+            s.vertVel -= 5.0 * FIXED_DT; s.height += s.vertVel * FIXED_DT; s.poleFlex *= 0.92;
+          }
+        } else if (s.outcome === 'KOALA_SLIDE') {
+          if (app.settleTimer > 1.05) {
+            // Sliding upside down underneath the greased pole!
+            s.polePos = Math.min(0.96, s.polePos + 0.08 * FIXED_DT);
+            s.height = -0.82;
+            s.leanAngle = Math.sin(s.time * 14) * 0.15;
+            s.poleFlex = 0.36;
+          } else {
+            // Grip fails -> peels off belly-up into the harbor!
+            s.koalaMode = false;
+            s.rollSpin += 5.5 * FIXED_DT;
+            s.vertVel -= 5.2 * FIXED_DT; s.height += s.vertVel * FIXED_DT;
+            s.poleFlex *= 0.92;
+          }
+        } else if (s.outcome === 'LOG_BOUNCE') {
+          // Ricochets off the log on first drop!
+          s.polePos = Math.min(1.12, s.polePos + s.forwardVel * FIXED_DT * 0.5);
+          s.vertVel -= 5.2 * FIXED_DT;
+          s.height += s.vertVel * FIXED_DT;
+          if (!s.bounceDone && s.height <= -0.12 && s.vertVel < 0) {
+            s.bounceDone = true;
+            s.vertVel = 1.45; // Cartoon BOING off the log!
+            s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 10.5;
+            s.poleFlex = 0.55;
+            s.shake = 10;
+            s.impactPulse = 0.9;
+            audio.bonk();
+          }
+          s.rollSpin += s.rollSpinVel * FIXED_DT;
+          const dir = s.leanAngle >= 0 ? 1 : -1;
+          s.latOffset += dir * 1.05 * FIXED_DT;
+          s.poleFlex *= 0.93;
+        } else if (s.outcome === 'WIN') {
+          s.polePos = Math.min(1.09, s.polePos + s.forwardVel * FIXED_DT * 0.65);
+          s.forwardVel *= 0.94;
+          if (!s.resurfaced) {
+            s.vertVel -= 4.6 * FIXED_DT;
+            s.height += s.vertVel * FIXED_DT;
+          } else {
+            // Bobbing proudly in the harbor holding the red flag aloft!
+            s.height = -1.32 + Math.sin(s.time * 6) * 0.08;
+            s.pitch *= 0.9;
+            s.leanAngle = Math.sin(s.time * 5) * 0.12;
+            if (Math.random() < 0.06) spawnFirework(180 + Math.random() * 520, 60 + Math.random() * 90);
+          }
+          s.armLAngle = -2.35 + Math.sin(s.time * 12) * 0.2;
+          s.armRAngle = -2.55 + Math.cos(s.time * 12) * 0.2;
+          s.poleFlex *= 0.92;
+        } else {
+          // SKY_KICK, HAZARD_WIPEOUT, or WHIFF
+          s.polePos = Math.min(1.14, s.polePos + s.forwardVel * FIXED_DT * 0.65);
+          s.forwardVel *= 0.96;
+          s.vertVel -= 5.0 * FIXED_DT;
+          s.height += s.vertVel * FIXED_DT;
+          s.rollSpin += s.rollSpinVel * FIXED_DT;
+          const dir = s.leanAngle >= 0 ? 1 : -1;
+          s.latOffset += dir * 1.1 * FIXED_DT;
+          s.armLAngle += 14 * FIXED_DT; s.armRAngle -= 14 * FIXED_DT;
+          s.poleFlex *= 0.92;
+        }
+
+        // Harbor Water Splash!
+        if (s.height <= -1.42 && s.splashAmt === 0) {
+          s.splashAmt = 1; s.splashAge = 0; s.vertVel = 0; s.height = -1.48;
+          s.rollSpin = 0; s.rollSpinVel = 0;
+          if (s.outcome === 'WIN') s.resurfaced = true;
+          else s.face = 'splash';
+          spawnParticles('splash', 22, s.polePos, -1.25, s.latOffset);
+          audio.splash();
+        }
+        if (s.splashAmt > 0) {
+          s.splashAge = Math.min(1, s.splashAge + FIXED_DT * 1.0);
+          if (!s.resurfaced) s.height = -1.48 + Math.sin(s.splashAge * Math.PI) * 0.22;
+        }
+
+        if (app.mode === 'settle' && app.settleTimer <= 0) {
+          if (s.outcome === 'WIN') {
+            enterCelebrationMode();
+          } else {
+            enterReplayMode();
+          }
+        }
+      }
+
+      // Record deterministic pose + active hazards into Ring Buffer!
+      if (app.mode === 'playing' || app.mode === 'settle') {
+        app.replayBuf.push({
+          time: s.time, polePos: s.polePos, latOffset: s.latOffset, leanAngle: s.leanAngle,
+          pitch: s.pitch, rollSpin: s.rollSpin, koalaMode: s.koalaMode, height: s.height,
+          outcome: s.outcome, isDucking: s.isDucking, footSpread: s.footSpread, lungeReady: s.lungeReady,
+          actionAnim: s.actionAnim ? { ...s.actionAnim } : null,
+          stridePhase: s.stridePhase, armLAngle: s.armLAngle, armRAngle: s.armRAngle,
+          kneeBend: s.kneeBend, leftFootSlip: s.leftFootSlip, rightFootSlip: s.rightFootSlip,
+          poleFlex: s.poleFlex, face: s.face, flagGrabbed: s.flagGrabbed,
+          flagWhiffFlutter: s.flagWhiffFlutter, impactPulse: s.impactPulse, impactLabel: s.impactLabel,
+          splashAmt: s.splashAmt, splashAge: s.splashAge, windForce: s.windForce,
+          windTelegraph: s.windTelegraph, windDir: s.windDir, wakeWave: s.wakeWave, wakePhase: s.wakePhase,
+          hornPulse: s.hornPulse, caption: s.caption,
+          gulls: s.gulls.map(g => ({ ...g })),
+          throwables: s.throwables.map(t => ({ ...t }))
+        });
+        if (app.replayBuf.length > MAX_REPLAY_FRAMES) {
+          app.replayBuf.shift();
+          app.climaxIdx = Math.max(0, app.climaxIdx - 1);
+        }
+      }
+    }
+
+    function enterCelebrationMode() {
+      app.mode = 'celebration';
+      document.getElementById('overlay-twothumb').classList.add('hidden');
+      document.getElementById('overlay-onethumb').classList.add('hidden');
+      document.getElementById('cel-lunge-badge').textContent = app.sim.outcomeTitle;
+      document.getElementById('cel-time').textContent = `${app.sim.runDuration.toFixed(1)}s`;
+      document.getElementById('cel-dodged').textContent = String(app.sim.hazardsDodged);
+      document.getElementById('cel-score').textContent = app.sim.styleScore.toLocaleString();
+      document.getElementById('celebration-overlay').classList.remove('hidden');
+      spawnFirework(240, 110); spawnFirework(560, 95);
+    }
+
+    function enterReplayMode() {
+      app.mode = 'replay';
+      document.getElementById('celebration-overlay').classList.add('hidden');
+      document.getElementById('overlay-twothumb').classList.add('hidden');
+      document.getElementById('overlay-onethumb').classList.add('hidden');
+      const startFrame = Math.max(0, app.climaxIdx - 125);
+      app.replayIdx = startFrame;
+      app.replayPlaying = true;
+      document.getElementById('replay-bar').classList.remove('hidden');
+      document.getElementById('replay-outcome-tag').textContent = app.sim.outcomeTitle;
+      const scrub = document.getElementById('replay-scrubber');
+      scrub.min = startFrame;
+      scrub.max = Math.max(startFrame + 1, app.replayBuf.length - 1);
+      scrub.value = startFrame;
+      document.getElementById('btn-replay-play').textContent = 'Pause';
+    }
+
+    // =========================================================================
+    // 4. OPTION B RENDERER + DYNAMIC 16:9 FOLLOW-CAM (NEVER CLIPS LUNGES!)
+    // =========================================================================
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function renderFrame(f, isReplay) {
+      const W = canvas.width, H = canvas.height;
+      if (!W || !H) return;
+      const scale = W / 800;
+      const VW = 800, VH = 450;
+      const w = WALKERS[app.walkerKey];
+      const heat = HEATS[app.heatKey];
+
+      const polePoint = (frac) => {
+        const c = Math.max(0, Math.min(1.22, frac));
+        const flex = f.poleFlex * 32 * Math.min(1, c) * Math.min(1, c);
+        return {
+          x: 155 + c * 515,
+          y: 282 - c * 54 + flex,
+          s: 1.12 - Math.min(1.05, c) * 0.32
+        };
+      };
+
+      const vPt = polePoint(f.polePos);
+      const vLatX = f.latOffset * 22 * vPt.s;
+      const vLatY = f.latOffset * 34 * vPt.s;
+      const vx = vPt.x + vLatX;
+      const vy = vPt.y + vLatY - f.height * 82 * vPt.s;
+
+      // DYNAMIC FOLLOW-CAM (Solves the 16:9 lunge framing bug!)
+      let targetZoom = 1.0;
+      let targetX = 400;
+      let targetY = 225;
+      if (isReplay) {
+        targetZoom = app.replayVerticalCrop ? 1.38 : 1.16;
+        targetX = Math.max(240, Math.min(640, vx));
+        targetY = Math.max(150, Math.min(315, vy - 28));
+      } else {
+        // Live camera smoothly pans right & zooms out when Vinny nears tip or launches airborne!
+        const lungeOrAir = f.polePos > 0.72 || f.height > 0.25 || f.height < -0.5;
+        targetZoom = lungeOrAir ? 0.88 : 0.98;
+        targetX = 400 + Math.max(0, (vx - 460) * 0.58);
+        targetY = 225 + Math.max(-55, Math.min(65, (vy - 240) * 0.35));
+      }
+      app.cam.x += (targetX - app.cam.x) * 0.14;
+      app.cam.y += (targetY - app.cam.y) * 0.14;
+      app.cam.zoom += (targetZoom - app.cam.zoom) * 0.12;
+
+      const shakeX = !isReplay && app.sim.shake > 0.3 ? (Math.sin(f.time * 90) * app.sim.shake) : 0;
+      const shakeY = !isReplay && app.sim.shake > 0.3 ? (Math.cos(f.time * 75) * app.sim.shake) : 0;
+
+      ctx.save();
+      ctx.scale(scale, scale);
+      ctx.translate(VW * 0.5 + shakeX, VH * 0.5 + shakeY);
+      ctx.scale(app.cam.zoom, app.cam.zoom);
+      ctx.translate(-app.cam.x, -app.cam.y);
+
+      // 1. Wide Cape Ann Sky & Harbor (oversized bounds so zooming out never exposes edges!)
+      const sky = ctx.createLinearGradient(0, -140, 0, 215);
+      sky.addColorStop(0, '#1e64a8'); sky.addColorStop(0.55, '#5caad8'); sky.addColorStop(1, '#f5e1bc');
+      ctx.fillStyle = sky; ctx.fillRect(-260, -180, VW + 600, 410);
+
+      // Clouds
+      ctx.fillStyle = 'rgba(255,251,242,0.84)';
+      const drift = (f.time * (10 + f.windForce * 22)) % 1100;
+      [[120, 58, 28], [410, 40, 34], [720, 68, 26], [960, 48, 30]].forEach(([cx, cy, r]) => {
+        const x = ((cx - drift + 1100) % 1100) - 140;
+        ctx.beginPath(); ctx.arc(x, cy, r, 0, Math.PI * 2); ctx.arc(x + r * 0.9, cy + 4, r * 0.78, 0, Math.PI * 2); ctx.arc(x - r * 0.85, cy + 6, r * 0.68, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Distant Gloucester Skyline + Twin Blue Domes + Lighthouse
+      ctx.fillStyle = '#47728c';
+      ctx.beginPath();
+      ctx.moveTo(-260, 205); ctx.quadraticCurveTo(180, 172, 460, 190); ctx.quadraticCurveTo(740, 176, 1140, 198);
+      ctx.lineTo(1140, 230); ctx.lineTo(-260, 230); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6f97b0'; ctx.fillRect(270, 150, 12, 35); ctx.fillRect(288, 150, 12, 35);
+      ctx.fillStyle = '#2c7ec4'; ctx.beginPath(); ctx.arc(276, 150, 6, Math.PI, 0); ctx.arc(294, 150, 6, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#f2f5f7'; ctx.fillRect(720, 160, 9, 26); ctx.fillStyle = '#d93829'; ctx.fillRect(719, 155, 11, 5);
+
+      // Harbor Water
+      const sea = ctx.createLinearGradient(0, 205, 0, VH + 180);
+      sea.addColorStop(0, '#1d6c8c'); sea.addColorStop(0.5, '#124e6e'); sea.addColorStop(1, '#08293d');
+      ctx.fillStyle = sea; ctx.fillRect(-260, 205, VW + 600, VH + 120);
+
+      // Wind streaks & Trawler Wake Rolling Wave!
+      const gustActive = f.windTelegraph > 0 || Math.abs(f.windForce) > 0.25;
+      ctx.strokeStyle = gustActive ? 'rgba(220,248,255,0.48)' : 'rgba(170,232,245,0.22)';
+      ctx.lineWidth = gustActive ? 3 : 2;
+      const windSpeed = 18 + (f.windTelegraph > 0 ? f.windDir * 60 : f.windForce * 60);
+      for (let i = 0; i < 18; i++) {
+        const wy = 220 + i * 16;
+        const wx = (((i * 113 + f.time * windSpeed) % 1160) + 1160) % 1160 - 180;
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 28, wy - 3, wx + 60, wy); ctx.stroke();
+      }
+      if (f.wakeWave > 0.05) {
+        ctx.strokeStyle = `rgba(240, 252, 255, ${f.wakeWave * 0.85})`;
+        ctx.lineWidth = 6 * f.wakeWave;
+        const wakeY = 235 + (1 - f.wakeWave) * 165;
+        ctx.beginPath(); ctx.moveTo(-120, wakeY);
+        for (let wx = -120; wx <= 960; wx += 40) ctx.lineTo(wx, wakeY + Math.sin(wx * 0.05 + f.wakePhase) * 8);
+        ctx.stroke();
+      }
+
+      // Spectator Fishing Dory (Throws beach balls/water balloons & blasts victory horn!)
+      const boatY = 242 + Math.sin(f.time * 2.5) * 3.5;
+      ctx.save();
+      ctx.translate(585, boatY); ctx.rotate(Math.sin(f.time * 2.5) * 0.045);
+      ctx.fillStyle = '#f5f0e1'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-44, 0); ctx.lineTo(48, 0); ctx.lineTo(34, 16); ctx.lineTo(-30, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d93829'; ctx.fillRect(-36, 2, 72, 5);
+      for (let c = -20; c <= 20; c += 20) {
+        const hop = Math.abs(Math.sin(f.time * (f.flagGrabbed ? 16 : 5) + c)) * (f.flagGrabbed ? 11 : 3);
+        ctx.fillStyle = '#24303d'; ctx.beginPath(); ctx.arc(c, -9 - hop, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Visual Boat Horn Blast Rings on Victory!
+      if (f.hornPulse > 0.05) {
+        ctx.strokeStyle = `rgba(253, 224, 71, ${f.hornPulse})`; ctx.lineWidth = 3.5;
+        const r = 18 + (1 - f.hornPulse) * 65;
+        ctx.beginPath(); ctx.arc(38, -14, r, -1.2, 0.3); ctx.stroke();
+        ctx.beginPath(); ctx.arc(38, -14, r * 0.65, -1.2, 0.3); ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2. 3/4 Fiesta Wooden Pier
+      ctx.fillStyle = '#6e4220'; ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(-120, 315); ctx.lineTo(154, 254); ctx.lineTo(188, 315); ctx.lineTo(-120, 445); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#a66b3c';
+      ctx.beginPath(); ctx.moveTo(-120, 315); ctx.lineTo(154, 254); ctx.lineTo(188, 286); ctx.lineTo(-120, 385); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(28, 350); ctx.rotate(-0.24);
+      ctx.fillStyle = '#143c75'; ctx.fillRect(0, 0, 118, 28); ctx.strokeStyle = '#f2cf7e'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, 114, 24);
+      ctx.fillStyle = '#fff9e6'; ctx.font = 'bold 13px sans-serif'; ctx.fillText("CAPT. CARLO'S", 10, 19); ctx.restore();
+
+      // Italian Tricolor Fiesta Bunting
+      const bCols = ['#1e8f48', '#faf7ed', '#d92b2b'];
+      const whip = f.windTelegraph > 0 ? f.windDir * 15 : f.windForce * 15;
+      ctx.strokeStyle = '#241c17'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-60, 24); ctx.quadraticCurveTo(170, 84, 390, 18); ctx.stroke();
+      for (let i = 0; i < 16; i++) {
+        const t = i / 15, bx = -60 + t * 450, by = (1-t)*(1-t)*24 + 2*(1-t)*t*84 + t*t*18;
+        const sway = whip + Math.sin(f.time * 7.5 + i) * 4;
+        ctx.fillStyle = bCols[i % 3];
+        ctx.beginPath(); ctx.moveTo(bx - 9, by); ctx.lineTo(bx + 9, by); ctx.lineTo(bx + sway, by + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // 3. 3/4 GREASY POLE + CRISCO SLICK ZONES
+      const p0 = polePoint(0), pM = polePoint(0.5), p1 = polePoint(1);
+      ctx.save(); ctx.lineCap = 'round';
+      ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 27;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(pM.x, pM.y, p1.x, p1.y); ctx.stroke();
+      const pg = ctx.createLinearGradient(0, 215, 0, 295);
+      pg.addColorStop(0, '#9c6e42'); pg.addColorStop(0.5, '#6b4425'); pg.addColorStop(1, '#3b2312');
+      ctx.strokeStyle = pg; ctx.lineWidth = 20; ctx.stroke();
+      for (const [a, b] of heat.patches) {
+        const pa = polePoint(a), pb = polePoint(b);
+        ctx.strokeStyle = 'rgba(245,225,155,0.78)'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(pa.x, pa.y - 2); ctx.lineTo(pb.x, pb.y - 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,253,235,0.92)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(pa.x + 6, pa.y - 6); ctx.lineTo(pb.x - 6, pb.y - 6); ctx.stroke();
+      }
+      const pZone = polePoint(0.84);
+      ctx.strokeStyle = 'rgba(255,80,70,0.6)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(pZone.x, pZone.y - 10); ctx.lineTo(pZone.x, pZone.y + 10); ctx.stroke();
+      ctx.restore();
+
+      // Red Fiesta Flag at Pole Tip (pulses gold when Lunge-Ready; flutters wildly on Fingertip Whiff!)
+      if (!f.flagGrabbed) {
+        if (f.lungeReady && !isReplay) {
+          const pulseR = 26 + Math.sin(f.time * 12) * 5;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(p1.x + 18, p1.y - 36, pulseR, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('LUNGE!', p1.x + 18, p1.y - 66); ctx.textAlign = 'left';
+          ctx.restore();
+        }
+        const whiff = f.flagWhiffFlutter * Math.sin(f.time * 42) * 18;
+        const fw = (f.windTelegraph > 0 ? f.windDir * 10 : f.windForce * 10) + Math.sin(f.time * 10) * 5 + whiff;
+        ctx.strokeStyle = '#1c140e'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y - 6); ctx.lineTo(p1.x + 2, p1.y - 54); ctx.stroke();
+        ctx.fillStyle = '#e32626';
+        ctx.beginPath();
+        ctx.moveTo(p1.x + 2, p1.y - 52);
+        ctx.quadraticCurveTo(p1.x + 22, p1.y - 56 + fw, p1.x + 42, p1.y - 46 - fw * 0.4);
+        ctx.lineTo(p1.x + 39, p1.y - 25 - fw * 0.4);
+        ctx.quadraticCurveTo(p1.x + 20, p1.y - 31 + fw, p1.x + 2, p1.y - 29);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // 4. MODULAR 2.5D ILLUSTRATED RAGDOLL WALKER (With Koala, Sky-Kick, Straddle, Duck & Action Swat!)
+      if (f.height > -0.65 && f.polePos <= 1.04 && !f.koalaMode) {
+        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        ctx.beginPath(); ctx.ellipse(vPt.x + vLatX * 0.35, vPt.y + 2, 22 * vPt.s, 7 * vPt.s, -0.1, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const drawLimb = (x1, y1, x2, y2, lw, col) => {
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = lw + 5.5;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+      };
+
+      ctx.save();
+      ctx.translate(vx, vy);
+      ctx.scale(vPt.s, vPt.s);
+
+      // Dramatic full-body rotation for Sky-Kick backflip, Log-Bounce spin, or Koala upside-down hug!
+      if (f.koalaMode) {
+        ctx.translate(0, -16);
+        ctx.rotate(Math.PI + f.leanAngle * 0.4);
+      } else if (Math.abs(f.rollSpin) > 0.01) {
+        ctx.translate(0, -45);
+        ctx.rotate(f.rollSpin);
+        ctx.translate(0, 45);
+      }
+
+      const lean = f.leanAngle * 0.78 + f.pitch * 0.55;
+      const crouch = f.kneeBend * 22;
+      const hipX = 0, hipY = -40 + crouch;
+      const shX = hipX + Math.sin(lean) * 38, shY = hipY - Math.cos(lean) * 38;
+      const headX = shX + Math.sin(lean * 0.78) * 20, headY = shY - Math.cos(lean * 0.78) * 20;
+
+      const stride = Math.sin(f.stridePhase) * 16;
+      const split = (f.outcome === 'STRADDLE' ? 28 : 0) + (f.footSpread || 0) * 18;
+      const skyKick = f.outcome === 'SKY_KICK' ? -34 : 0;
+      const lFootX = -11 + stride - f.leftFootSlip * 26 - split;
+      const lFootY = -2 + Math.max(0, -Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
+      const rFootX = 11 - stride + f.rightFootSlip * 26 + split;
+      const rFootY = 5 + Math.max(0, Math.cos(f.stridePhase)) * -9 + split * 0.65 + skyKick;
+
+      // Back Arm (pulls in tight during catch or brace)
+      const isCatchAnim = f.actionAnim && f.actionAnim.type === 'catch';
+      const aL = f.koalaMode ? -1.4 : (isCatchAnim ? -0.45 : (Math.PI + f.armLAngle * 0.72));
+      const lElX = shX - 8 + Math.cos(aL) * 20, lElY = shY + 4 + Math.sin(aL) * 20;
+      drawLimb(shX - 7, shY + 4, lElX, lElY, 9.5, w.skinDark);
+      drawLimb(lElX, lElY, lElX + Math.cos(aL - 0.3) * 19, lElY + Math.sin(aL - 0.3) * 19, 8.5, w.skinDark);
+
+      // Legs
+      drawLimb(hipX - 7, hipY + 5, (hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, 10.5, w.skinDark);
+      drawLimb((hipX - 6 + lFootX) * 0.5 + 7, (hipY + lFootY) * 0.5 - 5, lFootX, lFootY, 9.5, w.skinDark);
+      drawLimb(hipX + 7, hipY + 5, (hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, 10.5, w.skin);
+      drawLimb((hipX + 6 + rFootX) * 0.5 + 9, (hipY + rFootY) * 0.5 - 5, rFootX, rFootY, 9.5, w.skin);
+
+      // Shorts & Shirt
+      ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean * 0.55);
+      ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.55, -7, w.bodyW * 1.1, 20, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+
+      ctx.save(); ctx.translate((hipX + shX) * 0.5, (hipY + shY) * 0.5); ctx.rotate(lean);
+      ctx.fillStyle = w.shirt; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -w.bodyH * 0.52, w.bodyW, w.bodyH + 4, 11); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+      for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
+        ctx.beginPath(); ctx.moveTo(rx, -w.bodyH * 0.38); ctx.lineTo(rx, w.bodyH * 0.4); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Head + Character Traits
+      ctx.save(); ctx.translate(headX, headY); ctx.rotate(lean * 0.45);
+      ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(0, 0, w.headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (w.style === 'mustache_bald') {
+        ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
+        ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (w.style === 'headband_curls') {
+        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
+        ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
+      } else if (w.style === 'beard_cap') {
+        ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
+        ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
+      }
+      if (f.face === 'wince') {
+        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(2, -4); ctx.lineTo(7, -1); ctx.lineTo(2, 1.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, -4); ctx.lineTo(8, -1); ctx.lineTo(12, 1.5); ctx.stroke();
+      } else if (f.face === 'panic') {
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 4, 0, Math.PI*2); ctx.arc(11, -2, 3.7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.arc(11.5, -2, 1.5, 0, Math.PI*2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -2, 2.2, 0, Math.PI*2); ctx.arc(11, -2, 2.2, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+
+      // Front Arm (with Swat / Spike / Catch Comic Smear Arc!)
+      let aR = f.koalaMode ? -1.7 : (f.armRAngle * 0.72);
+      if (f.actionAnim) {
+        const p = 1 - Math.max(0, f.actionAnim.timer / f.actionAnim.max);
+        aR = -2.2 + p * 2.9; // sweeping baseball swat / spike arc!
+        ctx.save();
+        ctx.strokeStyle = f.actionAnim.type === 'whiff' ? 'rgba(255,255,255,0.45)' : 'rgba(253,224,71,0.85)';
+        ctx.lineWidth = 6 * (1 - p * 0.5);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(shX + 8, shY + 4, 40, -2.1, -2.1 + p * 2.8);
+        ctx.stroke();
+        ctx.restore();
+      }
+      const rElX = shX + 8 + Math.cos(aR) * 20, rElY = shY + 4 + Math.sin(aR) * 20;
+      const rHaX = rElX + Math.cos(aR + 0.3) * 19, rHaY = rElY + Math.sin(aR + 0.3) * 19;
+      drawLimb(shX + 7, shY + 4, rElX, rElY, 9.5, w.skin);
+      drawLimb(rElX, rElY, rHaX, rHaY, 8.5, w.skin);
+
+      // Held Red Flag on Victory!
+      if (f.flagGrabbed) {
+        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(rHaX, rHaY); ctx.lineTo(rHaX + 4, rHaY - 44); ctx.stroke();
+        ctx.fillStyle = '#e32626';
+        ctx.beginPath(); ctx.moveTo(rHaX + 4, rHaY - 43); ctx.lineTo(rHaX + 40, rHaY - 35); ctx.lineTo(rHaX + 35, rHaY - 16); ctx.lineTo(rHaX + 4, rHaY - 21); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // Dramatic Comic Impact Burst + Word ("BONK!", "OUCH!", "GOT IT!!")
+      if (f.impactPulse > 0.08) {
+        ctx.save();
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * Math.PI * 2 + f.time * 4;
+          const r = (k % 2 === 0 ? 44 : 22) * (0.6 + f.impactPulse * 0.5);
+          const px = Math.cos(a) * r, py = -52 + Math.sin(a) * r;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (f.impactLabel) {
+          ctx.fillStyle = '#b91c1c'; ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(f.impactLabel, 0, -47); ctx.textAlign = 'left';
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // 5. EXTERNAL HAZARDS RENDERING (SEAGULLS & BOAT CROWD THROWABLES!)
+      // Swooping Seagulls (with Pole Landing Reticle + Swatted Knockback!)
+      for (const g of (f.gulls || [])) {
+        const tp = polePoint(g.targetPos);
+        const apexX = tp.x, apexY = tp.y - 54 * tp.s;
+        if (g.swatted) {
+          const flap = Math.sin(f.time * 36) * 14;
+          ctx.save();
+          ctx.translate(apexX + g.knockX, apexY + g.knockY);
+          ctx.rotate(g.spin);
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(-24, -flap); ctx.quadraticCurveTo(-8, -14, 0, 0); ctx.quadraticCurveTo(10, -14, 24, -flap); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(0, 0, 15, 7, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(-14, -1); ctx.lineTo(-23, 2); ctx.lineTo(-14, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        // Telegraph dashed swoop curve + pole reticle before gull arrives!
+        if (g.progress < 0.54) {
+          const ringScale = Math.max(0.35, 1 - Math.max(0, g.progress) / 0.54);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(tp.x, tp.y, 26 * ringScale, 8 * ringScale, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(apexX + 220, apexY - 150); ctx.quadraticCurveTo(apexX, apexY + 12, apexX - 210, apexY - 110); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#fecaca'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('SWAT / DUCK!', tp.x, apexY - 22); ctx.textAlign = 'left';
+          ctx.restore();
+        }
+        if (g.progress >= 0) {
+          const u = Math.min(1.2, g.progress);
+          const gx = (1-u)*(1-u)*(apexX + 240) + 2*(1-u)*u*apexX + u*u*(apexX - 240);
+          const gy = (1-u)*(1-u)*(apexY - 160) + 2*(1-u)*u*(apexY + 10) + u*u*(apexY - 120);
+          const flap = Math.sin(f.time * 24) * 14;
+          ctx.save(); ctx.translate(gx, gy);
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(-24, -flap); ctx.quadraticCurveTo(-8, -14, 0, 0); ctx.quadraticCurveTo(10, -14, 24, -flap); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(0, 0, 15, 7, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(-14, -1); ctx.lineTo(-23, 2); ctx.lineTo(-14, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Boat Crowd Throwables (High Beach Balls vs Low Water Balloons + Return-to-Boat Counter!)
+      for (const th of (f.throwables || [])) {
+        const tp = polePoint(th.targetPos);
+        const startX = 585, startY = 232;
+        const endX = tp.x, endY = tp.y - (th.kind === 'ball' ? 46 : 12) * tp.s;
+        let bx, by, spinAng;
+
+        if (th.countered) {
+          const ru = Math.min(1, th.returnT / th.returnDur);
+          const peakY = Math.min(endY, 224) - 110;
+          bx = (1-ru)*(1-ru)*endX + 2*(1-ru)*ru*((endX + startX) * 0.5) + ru*ru*startX;
+          by = (1-ru)*(1-ru)*endY + 2*(1-ru)*ru*peakY + ru*ru*224;
+          spinAng = -ru * 18;
+        } else {
+          const u = Math.min(1.05, th.t / th.dur);
+          if (u < 0.88) {
+            const ringScale = Math.max(0.35, 1 - u / 0.88);
+            const col = th.kind === 'ball' ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.9)';
+            ctx.save();
+            ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(tp.x, tp.y, 24 * ringScale, 8 * ringScale, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.moveTo(startX, startY); ctx.quadraticCurveTo((startX + endX) * 0.5, Math.min(startY, endY) - 135, endX, endY); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = th.kind === 'ball' ? '#fde047' : '#7dd3fc';
+            ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(th.kind === 'ball' ? 'SPIKE / DUCK!' : 'CATCH / MOVE!', tp.x, tp.y + 22);
+            ctx.textAlign = 'left';
+            ctx.restore();
+          }
+          bx = (1-u)*(1-u)*startX + 2*(1-u)*u*((startX + endX) * 0.5) + u*u*endX;
+          by = (1-u)*(1-u)*startY + 2*(1-u)*u*(Math.min(startY, endY) - 135) + u*u*endY;
+          spinAng = u * 9;
+        }
+
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(spinAng);
+        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.2;
+        if (th.kind === 'ball') {
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0, 0, 12, 0, 1.5); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0, 0, 12, 3.1, 4.6); ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(0, 0, 10, 8, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(-3, -2, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 6. Water Splash, Particles & Celebration Fireworks!
+      if (f.splashAmt > 0 && f.splashAge < 0.92) {
+        const sp = f.splashAge, sy = vPt.y + 72;
+        ctx.strokeStyle = `rgba(235,252,255,${1 - sp})`; ctx.lineWidth = 5 * (1 - sp * 0.4);
+        ctx.beginPath(); ctx.ellipse(vx, sy, 26 + sp * 95, 10 + sp * 32, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,${1 - sp})`;
+        for (let d = -5; d <= 5; d++) {
+          const dx = vx + d * (12 + sp * 26);
+          const dy = sy - Math.sin(sp * Math.PI) * (76 - Math.abs(d) * 9);
+          ctx.beginPath(); ctx.arc(dx, dy, 6 * (1 - sp * 0.45), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      for (const pt of app.particles) {
+        const pp = polePoint(pt.polePos);
+        ctx.globalAlpha = Math.max(0, pt.life); ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(pp.x + pt.latOffset * 26, pp.y + pt.latOffset * 30 - pt.height * 75, pt.type === 'confetti' ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const fw of app.fireworks) {
+        ctx.globalAlpha = Math.max(0, fw.life); ctx.fillStyle = fw.color;
+        ctx.beginPath(); ctx.arc(fw.x, fw.y, 4 * fw.life + 1, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore(); // end world camera
+
+      // 7. SCREEN-SPACE HUD, VERTICAL CROP PREVIEW & POPUPS
+      ctx.save();
+      ctx.scale(scale, scale);
+      if (isReplay && app.replayVerticalCrop) {
+        const cropW = VH * (9 / 16), leftEdge = (VW - cropW) * 0.5;
+        ctx.fillStyle = 'rgba(0,0,0,0.74)'; ctx.fillRect(0, 0, leftEdge, VH); ctx.fillRect(leftEdge + cropW, 0, leftEdge, VH);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.strokeRect(leftEdge, 4, cropW, VH - 8);
+        ctx.fillStyle = 'rgba(15,23,38,0.86)'; ctx.fillRect(leftEdge + 8, 12, cropW - 16, 26);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+        ctx.fillText("ST. PETER'S FIESTA '89", VW * 0.5, 29); ctx.textAlign = 'left';
+      }
+
+      if (app.mode !== 'celebration' && (!isReplay || !app.replayVerticalCrop)) {
+        ctx.fillStyle = 'rgba(14,22,34,0.8)'; ctx.beginPath(); ctx.roundRect(14, 14, 468, 30, 8); ctx.fill();
+        ctx.fillStyle = isReplay ? '#ef4444' : '#fbbf24'; ctx.fillRect(14, 14, 6, 30);
+        ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px monospace'; ctx.fillText(f.caption, 28, 33);
+      }
+
+      if (!isReplay && app.mode !== 'celebration') {
+        const gx = VW - 188, gy = 14;
+        ctx.fillStyle = 'rgba(14,22,34,0.8)'; ctx.beginPath(); ctx.roundRect(gx, gy, 174, 48, 8); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px monospace'; ctx.fillText('BALANCE', gx + 10, gy + 16);
+        const windTxt = f.windTelegraph > 0 ? (f.windDir > 0 ? 'GUST →!' : '← GUST!') : (Math.abs(f.windForce) > 0.2 ? (f.windForce > 0 ? 'WIND →' : '← WIND') : 'CALM');
+        ctx.fillStyle = f.windTelegraph > 0 ? '#f87171' : '#7dd3fc'; ctx.fillText(windTxt, gx + 102, gy + 16);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(gx + 10, gy + 24, 154, 10);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(gx + 72, gy + 24, 30, 10);
+        const pip = gx + 87 + Math.max(-72, Math.min(72, f.leanAngle * 72));
+        ctx.fillStyle = Math.abs(f.leanAngle) > 0.65 ? '#ef4444' : '#fde047';
+        ctx.fillRect(pip - 3, gy + 21, 6, 16);
+      }
+
+      for (const p of app.popups) {
+        ctx.globalAlpha = Math.min(1, p.life * 1.4); ctx.font = '900 18px sans-serif';
+        ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 4;
+        const px = Math.max(90, Math.min(600, VW * 0.5 + (vx - app.cam.x) * app.cam.zoom - 50));
+        const py = Math.max(85, VH * 0.5 + (vy - app.cam.y) * app.cam.zoom - 90 - p.yOff);
+        ctx.strokeText(p.text, px, py); ctx.fillStyle = p.color; ctx.fillText(p.text, px, py);
+      }
+      ctx.globalAlpha = 1;
+
+      if (!isReplay && app.mode !== 'celebration' && app.controlMode === 'onethumb' && app.drag.active) {
+        const sx = app.drag.startX, sy = app.drag.startY, cx = app.drag.curX, cy = app.drag.curY;
+        const duckPull = (cx - sx) < -22;
+        ctx.strokeStyle = duckPull ? 'rgba(56,189,248,0.85)' : 'rgba(255,255,255,0.45)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(sx, sy, 36, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx, cy); ctx.stroke();
+        ctx.fillStyle = duckPull ? 'rgba(56,189,248,0.9)' : 'rgba(251,191,36,0.85)';
+        ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+        if (duckPull) {
+          ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('DUCK', sx, sy - 42); ctx.textAlign = 'left';
+        }
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. UI BINDING & LOOP
+    // =========================================================================
+    function syncControlOverlays() {
+      const two = document.getElementById('overlay-twothumb'), one = document.getElementById('overlay-onethumb');
+      if (app.mode === 'replay' || app.mode === 'celebration') { two.classList.add('hidden'); one.classList.add('hidden'); }
+      else { two.classList.toggle('hidden', app.controlMode !== 'twothumb'); one.classList.toggle('hidden', app.controlMode !== 'onethumb'); }
+    }
+
+    function syncHeaderButtons() {
+      document.querySelectorAll('.ctrl-btn').forEach(b => {
+        const active = b.dataset.ctrl === app.controlMode;
+        b.className = `ctrl-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
+      });
+      document.getElementById('control-hint-badge').textContent = app.controlMode === 'twothumb' ? 'Two-Thumb' : 'One-Thumb';
+
+      document.querySelectorAll('.walker-btn').forEach(b => {
+        const active = b.dataset.walker === app.walkerKey;
+        b.className = `walker-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
+      });
+      document.getElementById('walker-stat-label').textContent = WALKERS[app.walkerKey].desc;
+
+      document.querySelectorAll('.heat-btn').forEach(b => {
+        const active = b.dataset.heat === app.heatKey;
+        b.className = `heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
+      });
+      document.getElementById('heat-desc').textContent = HEATS[app.heatKey].label;
+
+      document.querySelectorAll('.haz-btn').forEach(b => {
+        const on = app.hazardsEnabled[b.dataset.haz];
+        b.className = `haz-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'}`;
+      });
+      syncControlOverlays();
+    }
+
+    function syncTuningUI() {
+      const map = [
+        ['gravity', 'tune-gravity', 'val-gravity'],
+        ['counterSteer', 'tune-counter', 'val-counter'],
+        ['greaseSlip', 'tune-grease', 'val-grease'],
+        ['strideSpeed', 'tune-speed', 'val-speed'],
+        ['hazardRate', 'tune-hazard', 'val-hazard'],
+        ['lungeForgiveness', 'tune-lunge', 'val-lunge']
+      ];
+      for (const [k, inputId, valId] of map) {
+        const v = app.tuning[k];
+        document.getElementById(inputId).value = v;
+        document.getElementById(valId).textContent = v.toFixed(2);
+      }
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const active = b.dataset.preset === app.tuningPreset;
+        b.className = `preset-btn px-3 py-1 rounded-lg font-semibold border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}`;
+      });
+    }
+
+    const ACTION_STYLES = {
+      SWAT:          { label: 'SWAT!',  sub: 'Bat Gull',   clsA: 'bg-cyan-400/95 border-white text-slate-950 ring-2 ring-cyan-200', clsB: 'bg-cyan-400/95 border-white text-slate-950' },
+      SPIKE_BALL:    { label: 'SPIKE!', sub: 'Hit Ball',   clsA: 'bg-emerald-400/95 border-white text-slate-950 ring-2 ring-emerald-200', clsB: 'bg-emerald-400/95 border-white text-slate-950' },
+      CATCH_BALLOON: { label: 'CATCH!', sub: 'Toss Back',  clsA: 'bg-sky-400/95 border-white text-slate-950 ring-2 ring-sky-200', clsB: 'bg-sky-400/95 border-white text-slate-950' },
+      LUNGE:         { label: 'LUNGE!', sub: 'Grab Flag',  clsA: 'bg-red-600/90 border-red-200/90 text-white', clsB: 'bg-red-600/90 border-red-200/90 text-white' },
+      WHIFF:         { label: 'ACTION', sub: 'Swat/Catch', clsA: 'bg-slate-700/85 border-white/40 text-white', clsB: 'bg-slate-700/85 border-white/40 text-white' }
+    };
+
+    function syncActionButtonUI() {
+      const s = app.sim;
+      const mode = s.actionContext || 'WHIFF';
+      const st = ACTION_STYLES[mode] || ACTION_STYLES.WHIFF;
+      const ringPulse = (mode === 'LUNGE' && s.lungeReady) ? ' ring-4 ring-amber-300 animate-pulse' : '';
+      const btnA = document.getElementById('touch-lunge');
+      const btnB = document.getElementById('touch-lunge-b');
+      btnA.className = `w-20 h-14 sm:w-24 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg ${st.clsA}${ringPulse}`;
+      btnB.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 font-extrabold text-xs active:scale-95 shadow-lg transition ${st.clsB}${ringPulse}`;
+      document.getElementById('lunge-label-a').textContent = st.label;
+      document.getElementById('lunge-sub-a').textContent = st.sub;
+      document.getElementById('lunge-label-b').textContent = st.label;
+    }
+
+    function updateHUD() {
+      const s = app.sim;
+      document.getElementById('stat-dist').textContent = `${Math.min(45, s.polePos * 45).toFixed(1)} ft`;
+      document.getElementById('stat-best').textContent = `${app.bestDistFt.toFixed(1)} ft`;
+      document.getElementById('stat-flags').textContent = String(app.flagsWon);
+      document.getElementById('stat-score').textContent = String(s.styleScore);
+      document.getElementById('stat-grip').textContent = `${Math.round(s.grip * 100)}%`;
+      syncActionButtonUI();
+    }
+
+    document.querySelectorAll('.ctrl-btn').forEach(b => b.addEventListener('click', () => { app.controlMode = b.dataset.ctrl; syncHeaderButtons(); }));
+    document.querySelectorAll('.walker-btn').forEach(b => b.addEventListener('click', () => { app.walkerKey = b.dataset.walker; syncHeaderButtons(); createFreshSim(); }));
+    document.querySelectorAll('.heat-btn').forEach(b => b.addEventListener('click', () => {
+      app.heatKey = b.dataset.heat;
+      app.hazardsEnabled = { ...HEATS[app.heatKey].defaultHazards };
+      syncHeaderButtons(); createFreshSim();
+    }));
+    document.querySelectorAll('.haz-btn').forEach(b => b.addEventListener('click', () => {
+      app.hazardsEnabled[b.dataset.haz] = !app.hazardsEnabled[b.dataset.haz];
+      syncHeaderButtons();
+    }));
+
+    // Tuning Lab Drawer Listeners
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
+      app.tuningPreset = b.dataset.preset;
+      app.tuning = { ...TUNING_PRESETS[app.tuningPreset] };
+      syncTuningUI();
+    }));
+    [
+      ['gravity', 'tune-gravity'],
+      ['counterSteer', 'tune-counter'],
+      ['greaseSlip', 'tune-grease'],
+      ['strideSpeed', 'tune-speed'],
+      ['hazardRate', 'tune-hazard'],
+      ['lungeForgiveness', 'tune-lunge']
+    ].forEach(([key, id]) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        app.tuning[key] = Number(e.target.value);
+        app.tuningPreset = 'custom';
+        syncTuningUI();
+      });
+    });
+    document.getElementById('btn-copy-tuning').addEventListener('click', (e) => {
+      const btn = e.target;
+      const json = JSON.stringify(app.tuning, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy Tuning JSON', 1500);
+        }).catch(() => {
+          btn.textContent = 'Logged';
+          setTimeout(() => btn.textContent = 'Copy Tuning JSON', 1500);
+        });
+      } else {
+        btn.textContent = 'Logged';
+        setTimeout(() => btn.textContent = 'Copy Tuning JSON', 1500);
+      }
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => { audio.enabled = !audio.enabled; e.target.textContent = `Audio Foley: ${audio.enabled ? 'ON' : 'OFF'}`; });
+    document.getElementById('btn-retry-top').addEventListener('click', createFreshSim);
+    document.getElementById('btn-replay-retry').addEventListener('click', createFreshSim);
+    document.getElementById('btn-cel-retry').addEventListener('click', createFreshSim);
+    document.getElementById('btn-cel-replay').addEventListener('click', enterReplayMode);
+    document.getElementById('btn-cel-next').addEventListener('click', () => {
+      const order = ['friday', 'saturday', 'champions'];
+      app.heatKey = order[(order.indexOf(app.heatKey) + 1) % order.length];
+      app.hazardsEnabled = { ...HEATS[app.heatKey].defaultHazards };
+      syncHeaderButtons(); createFreshSim();
+    });
+
+    const bindHold = (id, key) => {
+      const el = document.getElementById(id), down = (e) => { e.preventDefault(); app.touch[key] = true; }, up = (e) => { e.preventDefault(); app.touch[key] = false; };
+      el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
+    };
+    bindHold('touch-left', 'left'); bindHold('touch-right', 'right'); bindHold('touch-duck', 'duck');
+    document.getElementById('touch-stride').addEventListener('pointerdown', (e) => { e.preventDefault(); app.queuedStride = true; });
+    document.getElementById('touch-lunge').addEventListener('pointerdown', (e) => { e.preventDefault(); app.queuedLunge = true; });
+    document.getElementById('touch-lunge-b').addEventListener('pointerdown', (e) => { e.preventDefault(); app.queuedLunge = true; });
+
+    const stage = document.getElementById('game-stage');
+    stage.addEventListener('pointerdown', (e) => {
+      if (app.controlMode !== 'onethumb' || app.mode === 'replay' || app.mode === 'celebration' || e.target.closest('button')) return;
+      const rect = canvas.getBoundingClientRect();
+      app.drag.active = true;
+      app.drag.startX = ((e.clientX - rect.left) / rect.width) * 800;
+      app.drag.startY = ((e.clientY - rect.top) / rect.height) * 450;
+      app.drag.curX = app.drag.startX; app.drag.curY = app.drag.startY; app.drag.strideAccum = 0.65;
+      if (app.mode === 'ready') app.queuedStride = true;
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!app.drag.active) return;
+      const rect = canvas.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 800;
+      const ny = ((e.clientY - rect.top) / rect.height) * 450;
+      app.drag.vx = nx - app.drag.curX; app.drag.curX = nx; app.drag.curY = ny;
+      const ctxMode = getActionContext(app.sim).mode;
+      if (app.drag.vx > 20 && ctxMode !== 'WHIFF') { app.queuedLunge = true; app.drag.active = false; }
+    });
+    window.addEventListener('pointerup', () => app.drag.active = false);
+    window.addEventListener('pointercancel', () => app.drag.active = false);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat && (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp')) return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); app.keys.left = true; }
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); app.keys.right = true; }
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); app.keys.duck = true; }
+      if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') { e.preventDefault(); app.queuedStride = true; }
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Enter') { e.preventDefault(); app.queuedLunge = true; }
+      if (e.code === 'KeyR') { e.preventDefault(); createFreshSim(); }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') app.keys.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') app.keys.right = false;
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') app.keys.duck = false;
+    });
+
+    const scrubber = document.getElementById('replay-scrubber');
+    scrubber.addEventListener('input', () => { app.replayIdx = Number(scrubber.value); app.replayPlaying = false; document.getElementById('btn-replay-play').textContent = 'Play'; });
+    document.getElementById('btn-replay-play').addEventListener('click', (e) => { app.replayPlaying = !app.replayPlaying; e.target.textContent = app.replayPlaying ? 'Pause' : 'Play'; });
+    document.getElementById('btn-replay-speed').addEventListener('click', (e) => {
+      app.replaySpeed = app.replaySpeed === 0.35 ? 0.65 : (app.replaySpeed === 0.65 ? 1.0 : 0.35);
+      e.target.textContent = `${app.replaySpeed.toFixed(2)}×`;
+      document.getElementById('replay-title').textContent = `INSTANT REPLAY · ${app.replaySpeed.toFixed(2)}× SLOW-MO`;
+    });
+    document.getElementById('btn-replay-crop').addEventListener('click', (e) => {
+      app.replayVerticalCrop = !app.replayVerticalCrop;
+      e.target.textContent = app.replayVerticalCrop ? 'Frame: 9:16 Vertical' : 'Frame: 16:9';
+    });
+    document.getElementById('btn-replay-export').addEventListener('click', (e) => {
+      const btn = e.target; if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) { btn.textContent = 'Use iOS Native Export'; setTimeout(() => btn.textContent = 'Save Clip', 1800); return; }
+      btn.textContent = 'Recording...'; btn.disabled = true; app.replayIdx = Number(scrubber.min); app.replayPlaying = true;
+      const chunks = [], rec = new MediaRecorder(canvas.captureStream(30));
+      rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = `greasy-pole-${app.walkerKey}-replay.webm`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        btn.textContent = 'Saved!'; setTimeout(() => { btn.textContent = 'Save Clip'; btn.disabled = false; }, 1400);
+      };
+      rec.start(); setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, 2800);
+    });
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      if (rect.width > 0) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+    }
+    window.addEventListener('resize', resize);
+
+    let lastNow = performance.now(), accum = 0;
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+      if (app.mode === 'replay') {
+        if (app.replayPlaying && app.replayBuf.length > 0) {
+          app.replayIdx += dt * 60 * app.replaySpeed;
+          if (app.replayIdx >= app.replayBuf.length - 1) app.replayIdx = Number(scrubber.min);
+          scrubber.value = Math.floor(app.replayIdx);
+        }
+        const idx = Math.max(0, Math.min(app.replayBuf.length - 1, Math.floor(app.replayIdx)));
+        if (app.replayBuf[idx]) renderFrame(app.replayBuf[idx], true);
+      } else {
+        accum += dt;
+        while (accum >= FIXED_DT) { stepSimulation(); accum -= FIXED_DT; }
+        renderFrame(app.sim, false);
+        updateHUD();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    syncHeaderButtons(); syncTuningUI(); createFreshSim(); resize(); requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
