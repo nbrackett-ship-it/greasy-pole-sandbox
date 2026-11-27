@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Greasy Pole — Fiesta Playtest (v3.1)</title>
+  <title>Greasy Pole — Fiesta Playtest (v3.2)</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -67,9 +67,9 @@
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Phase 1 Sandbox v2</span>
+          <span>Phase 1 Sandbox v3.2</span>
           <span>•</span>
-          <span>Layered Fiesta Hazards · Dynamic Follow-Cam · 5 Comedic Falls</span>
+          <span>Layered Fiesta Hazards · Dynamic Follow-Cam · 7 Physics-Tracked Falls · Optional Replays</span>
         </div>
         <h1 class="text-xl font-bold tracking-tight mt-0.5">Greasy Pole — Difficulty, Falls &amp; Celebration Lab</h1>
       </div>
@@ -172,15 +172,16 @@
           </div>
         </div>
 
-        <!-- Scheme B: One-Thumb Drag Helper -->
-        <div id="overlay-onethumb" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-end p-3 md:p-4">
+        <!-- Scheme B: One-Thumb Drag Helper (Action/Lunge on Left for Right-Handers) -->
+        <div id="overlay-onethumb" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-end p-2.5 md:p-4">
           <div class="flex items-end justify-between w-full gap-2">
-            <div class="px-3 py-1.5 rounded-lg bg-black/55 border border-white/25 text-white text-xs backdrop-blur-sm">
-              Drag: <strong>Right</strong> Stride · <strong>Left</strong> Duck/Brake · <strong>Up/Down</strong> Balance · <strong>Flick Right</strong> Action
-            </div>
-            <button id="touch-lunge-b" class="pointer-events-auto px-4 py-3 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 shadow-lg transition">
-              <span id="lunge-label-b">ACTION</span>
+            <button id="touch-lunge-b" class="pointer-events-auto w-20 h-14 sm:w-24 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center">
+              <span id="lunge-label-b" class="text-xs sm:text-sm">ACTION</span>
+              <span id="lunge-sub-b" class="text-xs opacity-90">Swat/Catch</span>
             </button>
+            <div class="px-3 py-1.5 rounded-lg bg-black/55 border border-white/25 text-white text-xs backdrop-blur-sm">
+              Right Thumb Drag: <strong>Right</strong> Stride · <strong>Left</strong> Duck · <strong>Up/Down</strong> Balance · <strong>Flick →</strong> Action
+            </div>
           </div>
         </div>
 
@@ -213,6 +214,24 @@
               </button>
               <button id="btn-cel-retry" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
                 Run Again (R)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Wipeout Bar (Optional Replay for Standard / Deadpan Falls) -->
+        <div id="wipeout-overlay" class="hidden absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/72 to-transparent text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="wipeout-title" class="px-2.5 py-0.5 rounded bg-sky-600/85 text-xs font-extrabold uppercase tracking-wide">THE STATUE TIMBER</span>
+              <span id="wipeout-dist" class="text-xs font-mono text-white/85">14.2 ft / 45 ft</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-wipeout-replay" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+                Watch Slow-Mo Replay
+              </button>
+              <button id="btn-wipeout-retry" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+                TRY AGAIN (R)
               </button>
             </div>
           </div>
@@ -324,9 +343,9 @@
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-        <h3 class="font-bold text-sm">5 Comedic Falls &amp; 4 Lunges</h3>
+        <h3 class="font-bold text-sm">7 Physics-Tracked Falls &amp; Optional Replays</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          <strong>Nutcracker Straddle</strong>, <strong>Log-Bounce Chin Check</strong>, <strong>Banana-Peel Sky-Kick</strong>, <strong>Koala Pole-Hugger</strong>, and <strong>Hazard Wipeout</strong> — plus Superman Dives, One-Hand Snatches, Belly Grabs, and Fingertip Whiffs in <code>0.35×</code> slow-mo!
+          Fast sprints &amp; wild whips trigger dramatic <strong>Sky-Kicks</strong>, <strong>Log-Bounces</strong>, <strong>Straddles</strong> &amp; auto slow-mo replays (along with flag grabs &amp; near-misses) — while calm/slow tumbles produce deadpan <strong>Statue Timbers</strong> &amp; <strong>Polite Sit-Downs</strong> with instant retry or optional replay!
         </p>
       </div>
     </section>
@@ -476,14 +495,25 @@
         g.gain.setValueAtTime(0.2, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.38);
         o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4);
       },
-      splash() {
+      splash(scale = 1) {
         const c = this.ensure(); if (!c) return;
-        const bufSize = c.sampleRate * 0.5, buf = c.createBuffer(1, bufSize, c.sampleRate), d = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.16));
+        const sc = Math.max(0.4, Math.min(1.5, scale));
+        const bufSize = Math.round(c.sampleRate * (0.35 + 0.18 * sc)), buf = c.createBuffer(1, bufSize, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * (0.10 + 0.06 * sc)));
         const src = c.createBufferSource(); src.buffer = buf;
-        const filt = c.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 580;
-        const g = c.createGain(); g.gain.value = 0.32;
+        const filt = c.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = Math.max(380, 780 - sc * 220);
+        const g = c.createGain(); g.gain.value = Math.min(0.40, 0.14 + 0.19 * sc);
         src.connect(filt); filt.connect(g); g.connect(c.destination); src.start();
+      },
+      deadpanPlop() {
+        const c = this.ensure(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(240, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(115, c.currentTime + 0.24);
+        g.gain.setValueAtTime(0.11, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.25);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.26);
       },
       saveDing() {
         const c = this.ensure(); if (!c) return;
@@ -513,7 +543,7 @@
     };
 
     // =========================================================================
-    // 3. DETERMINISTIC 60HZ SIMULATION + LAYERED HAZARDS + 5 FALLS + 4 LUNGES
+    // 3. DETERMINISTIC 60HZ SIMULATION + LAYERED HAZARDS + 7 FALLS + 4 LUNGES
     // =========================================================================
     const FIXED_DT = 1 / 60;
     const MAX_REPLAY_FRAMES = 420; // 7 seconds at 60Hz
@@ -541,14 +571,14 @@
 
       keys: { left: false, right: false, duck: false },
       touch: { left: false, right: false, duck: false },
-      drag: { active: false, startX: 0, startY: 0, curX: 0, curY: 0, vx: 0, strideAccum: 0 },
+      drag: { active: false, pointerId: null, startX: 0, startY: 0, curX: 0, curY: 0, vx: 0, strideAccum: 0 },
       queuedStride: false,
       queuedLunge: false,
 
       sim: null,
       rng: makeRng(1989),
       replayBuf: [],
-      mode: 'ready', // ready | playing | settle | celebration | replay
+      mode: 'ready', // ready | playing | settle | celebration | wipeout | replay
       settleTimer: 0,
 
       // Dynamic Live Camera state (fixes lunge framing!)
@@ -574,6 +604,8 @@
       app.fireworks = [];
       app.queuedStride = false;
       app.queuedLunge = false;
+      app.drag.active = false;
+      app.drag.pointerId = null;
       app.mode = 'ready';
       app.settleTimer = 0;
       app.cam = { x: 400, y: 225, zoom: 1.0 };
@@ -593,6 +625,11 @@
         pitchVel: 0,
         rollSpin: 0,        // dramatic 360 cartwheel / ricochet spin!
         rollSpinVel: 0,
+        fallEnergy: 0.8,
+        fallDir: 1,
+        recentWhip: 0,
+        splashScale: 1.0,
+        isSpectacular: false,
         height: 0,
         vertVel: 0,
         koalaMode: false,   // upside-down pole hugger!
@@ -620,9 +657,9 @@
         flagGrabbed: false,
         flagWhiffFlutter: 0,
         lungeStyle: '',
-        outcome: null,      // WIN | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | HAZARD_WIPEOUT | WHIFF
+        outcome: null,      // WIN | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | DEADPAN_TIMBER | SITTING_PLOP | HAZARD_WIPEOUT | WHIFF
         outcomeTitle: '',
-        impactLabel: '',    // comic word ("BONK!", "OUCH!", "WHOOPS!", "SNATCH!")
+        impactLabel: '',    // comic word ("BONK!", "OUCH!", "TIMBER.", "WELP.", "SNATCH!")
         caption: 'TAP STRIDE TO STEP ONTO THE POLE!',
         impactPulse: 0,
         splashAmt: 0,
@@ -648,6 +685,7 @@
 
       document.getElementById('replay-bar').classList.add('hidden');
       document.getElementById('celebration-overlay').classList.add('hidden');
+      document.getElementById('wipeout-overlay').classList.add('hidden');
       syncControlOverlays();
       updateHUD();
     }
@@ -887,8 +925,15 @@
       } else {
         // Way too early -> belly flop dive!
         s.vertVel = 1.2; s.pitch = 1.1;
-        triggerOutcome('LOG_BOUNCE');
+        triggerOutcome('LOG_BOUNCE', 'EARLY_LUNGE');
       }
+    }
+
+    function computeFallEnergy(s) {
+      const speedTerm = Math.min(0.95, s.forwardVel * 2.55);
+      const whipTerm = Math.min(0.75, Math.max(Math.abs(s.leanVel) * 0.26, (s.recentWhip || 0) * 0.48));
+      const actionTerm = (s.actionAnim ? 0.40 : 0) + (s.rapidStepStreak || 0) * 0.06;
+      return Math.max(0.15, Math.min(1.85, speedTerm + whipTerm + actionTerm));
     }
 
     function triggerOutcome(type, customCaption) {
@@ -896,6 +941,18 @@
       if (s.outcome) return;
       s.outcome = type;
       s.runDuration = s.time;
+      s.fallEnergy = computeFallEnergy(s);
+      s.fallDir = s.leanAngle >= 0 ? 1 : -1;
+      if (type === 'HAZARD_WIPEOUT') s.fallEnergy = Math.min(1.85, s.fallEnergy + 0.45);
+      if (type === 'LOG_BOUNCE' && customCaption === 'EARLY_LUNGE') s.fallEnergy = Math.max(1.10, s.fallEnergy);
+      s.isSpectacular = (
+        type === 'WHIFF' ||
+        type === 'STRADDLE' ||
+        type === 'SKY_KICK' ||
+        type === 'HAZARD_WIPEOUT' ||
+        (type === 'LOG_BOUNCE' && (s.fallEnergy >= 0.95 || customCaption === 'EARLY_LUNGE')) ||
+        s.polePos >= 0.76
+      );
       app.mode = 'settle';
       app.climaxIdx = Math.max(0, app.replayBuf.length - 1);
 
@@ -937,10 +994,10 @@
       } else if (type === 'LOG_BOUNCE') {
         app.settleTimer = 1.85;
         s.hitstop = 0.09;
-        s.shake = 13;
-        s.vertVel = 1.25;
+        s.shake = 9 + s.fallEnergy * 4;
+        s.vertVel = 0.85 + s.fallEnergy * 0.42;
         s.pitch = 1.35;
-        s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 7.8;
+        s.rollSpinVel = s.fallDir * (5.8 + s.fallEnergy * 3.0);
         s.impactPulse = 1.0;
         s.impactLabel = 'BONK!';
         s.face = 'wince';
@@ -952,9 +1009,9 @@
       } else if (type === 'SKY_KICK') {
         app.settleTimer = 1.85;
         s.hitstop = 0.08;
-        s.shake = 10;
-        s.vertVel = 2.05; // Launches high into cartoon backflip!
-        s.rollSpinVel = -9.5;
+        s.shake = 8 + s.fallEnergy * 4;
+        s.vertVel = 1.45 + s.fallEnergy * 0.65; // Scaled launch into cartoon backflip!
+        s.rollSpinVel = -(6.8 + s.fallEnergy * 3.8);
         s.pitch = -1.2;
         s.impactPulse = 0.9;
         s.impactLabel = 'WHOA!!';
@@ -979,6 +1036,41 @@
         s.styleScore += 300;
         addPopup('KOALA SLIDE! +300', '#38bdf8');
         audio.slideWhistle();
+      } else if (type === 'DEADPAN_TIMBER') {
+        app.settleTimer = 1.80;
+        s.hitstop = 0.04;
+        s.shake = 2;
+        s.forwardVel *= 0.2;
+        s.vertVel = 0;
+        s.pitch = 0;
+        s.kneeBend = 0;
+        s.rollSpin = s.leanAngle * 0.78;
+        s.rollSpinVel = s.fallDir * 1.45;
+        s.impactPulse = 0.48;
+        s.impactLabel = 'TIMBER.';
+        s.face = 'deadpan';
+        s.outcomeTitle = 'THE STATUE TIMBER';
+        s.caption = 'TIMBER... NOT EVEN A FLINCH.';
+        s.styleScore += 180;
+        addPopup('STATUE TIMBER +180', '#94a3b8');
+        audio.deadpanPlop();
+      } else if (type === 'SITTING_PLOP') {
+        app.settleTimer = 1.75;
+        s.hitstop = 0.04;
+        s.shake = 2;
+        s.forwardVel *= 0.2;
+        s.vertVel = 0;
+        s.pitch = 0;
+        s.rollSpin = 0;
+        s.rollSpinVel = s.fallDir * 0.22;
+        s.impactPulse = 0.48;
+        s.impactLabel = 'WELP.';
+        s.face = 'deadpan';
+        s.outcomeTitle = 'THE POLITE SIT-DOWN';
+        s.caption = 'HE JUST SAT DOWN AND ACCEPTED HIS FATE.';
+        s.styleScore += 200;
+        addPopup('POLITE SIT-DOWN +200', '#7dd3fc');
+        audio.deadpanPlop();
       } else if (type === 'WHIFF') {
         app.settleTimer = 1.75;
         s.hitstop = 0.1;
@@ -994,9 +1086,9 @@
         // HAZARD_WIPEOUT
         app.settleTimer = 1.8;
         s.hitstop = 0.1;
-        s.shake = 12;
-        s.vertVel = 1.35;
-        s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 8.4;
+        s.shake = 10 + s.fallEnergy * 3;
+        s.vertVel = 1.15 + s.fallEnergy * 0.42;
+        s.rollSpinVel = s.fallDir * (6.8 + s.fallEnergy * 3.2);
         s.impactPulse = 1.0;
         s.impactLabel = 'SPLAT!';
         s.face = 'panic';
@@ -1261,6 +1353,10 @@
         s.leanVel += (gravityTorque + windTorque + greaseDrift + hesitationSlip + wakeJolt + playerTorque) * FIXED_DT;
         s.leanVel *= 0.956;
         s.leanAngle += s.leanVel * FIXED_DT;
+        s.recentWhip = Math.max(
+          s.recentWhip * 0.91,
+          Math.abs(s.leanVel) * 0.40 + (s.actionAnim ? 0.65 : 0) + (s.strideTimer > 0 ? 0.22 : 0)
+        );
         s.latOffset = Math.max(-0.58, Math.min(0.58, s.leanAngle * 0.38));
 
         const targetFlex = (0.09 + s.polePos * s.polePos * 0.36) * w.mass + Math.sin(s.wakePhase) * 0.14 * s.wakeWave;
@@ -1316,14 +1412,19 @@
         } else if (s.footSpread >= 1.0 && s.polePos > 0.20) {
           triggerOutcome(Math.abs(s.leanAngle) < 0.46 ? 'STRADDLE' : 'SKY_KICK');
         } else if (fellFromLean) {
-          if (s.forwardVel < 0.095) {
-            triggerOutcome('KOALA_SLIDE');
-          } else if (s.forwardVel > 0.26 && onGrease) {
+          const energy = computeFallEnergy(s);
+          if (s.isDucking && energy < 1.15) {
+            triggerOutcome('SITTING_PLOP');
+          } else if (energy < 0.72) {
+            if ((s.forwardVel < 0.085 && Math.abs(s.leanVel) < 1.75) || s.idleTime > 0.35) {
+              triggerOutcome('DEADPAN_TIMBER');
+            } else {
+              triggerOutcome('KOALA_SLIDE');
+            }
+          } else if (s.forwardVel >= 0.22 || s.actionAnim || energy >= 1.25 || (s.forwardVel > 0.16 && onGrease)) {
             triggerOutcome('SKY_KICK');
-          } else if (s.pitch > 0.14 || Math.abs(s.leanVel) > 2.4) {
-            triggerOutcome('LOG_BOUNCE');
           } else {
-            triggerOutcome('SKY_KICK');
+            triggerOutcome('LOG_BOUNCE');
           }
         }
       }
@@ -1358,6 +1459,33 @@
             s.vertVel -= 5.2 * FIXED_DT; s.height += s.vertVel * FIXED_DT;
             s.poleFlex *= 0.92;
           }
+        } else if (s.outcome === 'DEADPAN_TIMBER') {
+          if (app.settleTimer > 1.38) {
+            s.rollSpinVel += s.fallDir * 1.8 * FIXED_DT;
+            s.rollSpin += s.rollSpinVel * FIXED_DT;
+            s.latOffset += s.fallDir * 0.22 * FIXED_DT;
+            s.height = 0;
+            s.poleFlex *= 0.94;
+          } else {
+            if (Math.abs(s.rollSpin) < 1.78) s.rollSpin += s.fallDir * 0.95 * FIXED_DT;
+            s.vertVel -= 3.4 * FIXED_DT;
+            s.height += s.vertVel * FIXED_DT;
+            s.latOffset += s.fallDir * 0.52 * FIXED_DT;
+            s.poleFlex *= 0.92;
+          }
+        } else if (s.outcome === 'SITTING_PLOP') {
+          if (app.settleTimer > 1.41) {
+            s.height = 0;
+            s.latOffset += s.fallDir * 0.30 * FIXED_DT;
+            s.rollSpin += s.fallDir * 0.14 * FIXED_DT;
+            s.poleFlex = Math.max(0.16, s.poleFlex * 0.96);
+          } else {
+            s.vertVel -= 3.4 * FIXED_DT;
+            s.height += s.vertVel * FIXED_DT;
+            s.latOffset += s.fallDir * 0.48 * FIXED_DT;
+            if (Math.abs(s.rollSpin) < 0.26) s.rollSpin += s.fallDir * 0.18 * FIXED_DT;
+            s.poleFlex *= 0.92;
+          }
         } else if (s.outcome === 'LOG_BOUNCE') {
           // Ricochets off the log on first drop!
           s.polePos = Math.min(1.12, s.polePos + s.forwardVel * FIXED_DT * 0.5);
@@ -1365,16 +1493,15 @@
           s.height += s.vertVel * FIXED_DT;
           if (!s.bounceDone && s.height <= -0.12 && s.vertVel < 0) {
             s.bounceDone = true;
-            s.vertVel = 1.45; // Cartoon BOING off the log!
-            s.rollSpinVel = (s.leanAngle >= 0 ? 1 : -1) * 10.5;
+            s.vertVel = 1.05 + s.fallEnergy * 0.52; // Scaled cartoon BOING off the log!
+            s.rollSpinVel = s.fallDir * (7.2 + s.fallEnergy * 3.8);
             s.poleFlex = 0.55;
             s.shake = 10;
             s.impactPulse = 0.9;
             audio.bonk();
           }
           s.rollSpin += s.rollSpinVel * FIXED_DT;
-          const dir = s.leanAngle >= 0 ? 1 : -1;
-          s.latOffset += dir * 1.05 * FIXED_DT;
+          s.latOffset += s.fallDir * (0.72 + s.fallEnergy * 0.35) * FIXED_DT;
           s.poleFlex *= 0.93;
         } else if (s.outcome === 'WIN') {
           s.polePos = Math.min(1.09, s.polePos + s.forwardVel * FIXED_DT * 0.65);
@@ -1399,20 +1526,22 @@
           s.vertVel -= 5.0 * FIXED_DT;
           s.height += s.vertVel * FIXED_DT;
           s.rollSpin += s.rollSpinVel * FIXED_DT;
-          const dir = s.leanAngle >= 0 ? 1 : -1;
-          s.latOffset += dir * 1.1 * FIXED_DT;
-          s.armLAngle += 14 * FIXED_DT; s.armRAngle -= 14 * FIXED_DT;
+          s.latOffset += s.fallDir * (0.80 + s.fallEnergy * 0.40) * FIXED_DT;
+          s.armLAngle += (10 + s.fallEnergy * 6) * FIXED_DT; s.armRAngle -= (10 + s.fallEnergy * 6) * FIXED_DT;
           s.poleFlex *= 0.92;
         }
 
-        // Harbor Water Splash!
+        // Harbor Water Splash (scaled by fall kinetic energy)!
         if (s.height <= -1.42 && s.splashAmt === 0) {
+          s.splashScale = (s.outcome === 'DEADPAN_TIMBER' || s.outcome === 'SITTING_PLOP')
+            ? 0.48
+            : Math.max(0.65, Math.min(1.55, 0.65 + (s.fallEnergy || 0.8) * 0.50));
           s.splashAmt = 1; s.splashAge = 0; s.vertVel = 0; s.height = -1.48;
           s.rollSpin = 0; s.rollSpinVel = 0;
           if (s.outcome === 'WIN') s.resurfaced = true;
-          else s.face = 'splash';
-          spawnParticles('splash', 22, s.polePos, -1.25, s.latOffset);
-          audio.splash();
+          else if (s.outcome !== 'DEADPAN_TIMBER' && s.outcome !== 'SITTING_PLOP') s.face = 'splash';
+          spawnParticles('splash', Math.round(16 * s.splashScale), s.polePos, -1.25, s.latOffset);
+          audio.splash(s.splashScale);
         }
         if (s.splashAmt > 0) {
           s.splashAge = Math.min(1, s.splashAge + FIXED_DT * 1.0);
@@ -1422,10 +1551,15 @@
         if (app.mode === 'settle' && app.settleTimer <= 0) {
           if (s.outcome === 'WIN') {
             enterCelebrationMode();
-          } else {
+          } else if (s.isSpectacular) {
             enterReplayMode();
+          } else {
+            enterWipeoutMode();
           }
         }
+      } else if (app.mode === 'wipeout') {
+        s.height = -1.48 + Math.sin(s.time * 4.5) * 0.06;
+        s.poleFlex *= 0.92;
       }
 
       // Record deterministic pose + active hazards into Ring Buffer!
@@ -1439,7 +1573,7 @@
           kneeBend: s.kneeBend, leftFootSlip: s.leftFootSlip, rightFootSlip: s.rightFootSlip,
           poleFlex: s.poleFlex, face: s.face, flagGrabbed: s.flagGrabbed,
           flagWhiffFlutter: s.flagWhiffFlutter, impactPulse: s.impactPulse, impactLabel: s.impactLabel,
-          splashAmt: s.splashAmt, splashAge: s.splashAge, windForce: s.windForce,
+          splashAmt: s.splashAmt, splashAge: s.splashAge, splashScale: s.splashScale, windForce: s.windForce,
           windTelegraph: s.windTelegraph, windDir: s.windDir, wakeWave: s.wakeWave, wakePhase: s.wakePhase,
           hornPulse: s.hornPulse, caption: s.caption,
           gulls: s.gulls.map(g => ({ ...g })),
@@ -1454,8 +1588,10 @@
 
     function enterCelebrationMode() {
       app.mode = 'celebration';
+      app.drag.active = false; app.drag.pointerId = null;
       document.getElementById('overlay-twothumb').classList.add('hidden');
       document.getElementById('overlay-onethumb').classList.add('hidden');
+      document.getElementById('wipeout-overlay').classList.add('hidden');
       document.getElementById('cel-lunge-badge').textContent = app.sim.outcomeTitle;
       document.getElementById('cel-time').textContent = `${app.sim.runDuration.toFixed(1)}s`;
       document.getElementById('cel-dodged').textContent = String(app.sim.hazardsDodged);
@@ -1464,9 +1600,24 @@
       spawnFirework(240, 110); spawnFirework(560, 95);
     }
 
+    function enterWipeoutMode() {
+      app.mode = 'wipeout';
+      app.drag.active = false; app.drag.pointerId = null;
+      app.queuedStride = false; app.queuedLunge = false;
+      document.getElementById('overlay-twothumb').classList.add('hidden');
+      document.getElementById('overlay-onethumb').classList.add('hidden');
+      document.getElementById('celebration-overlay').classList.add('hidden');
+      document.getElementById('replay-bar').classList.add('hidden');
+      document.getElementById('wipeout-title').textContent = app.sim.outcomeTitle;
+      document.getElementById('wipeout-dist').textContent = `${Math.min(45, app.sim.polePos * 45).toFixed(1)} ft / 45 ft`;
+      document.getElementById('wipeout-overlay').classList.remove('hidden');
+    }
+
     function enterReplayMode() {
       app.mode = 'replay';
+      app.drag.active = false; app.drag.pointerId = null;
       document.getElementById('celebration-overlay').classList.add('hidden');
+      document.getElementById('wipeout-overlay').classList.add('hidden');
       document.getElementById('overlay-twothumb').classList.add('hidden');
       document.getElementById('overlay-onethumb').classList.add('hidden');
       const startFrame = Math.max(0, app.climaxIdx - 125);
@@ -1681,6 +1832,39 @@
         ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
       };
 
+      const drawHead = (hx, hy, rot) => {
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot);
+        ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(0, 0, w.headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (w.style === 'mustache_bald') {
+          ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
+          ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (w.style === 'headband_curls') {
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
+          ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
+        } else if (w.style === 'beard_cap') {
+          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
+          ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
+        }
+        if (f.face === 'wince') {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(2, -4); ctx.lineTo(7, -1); ctx.lineTo(2, 1.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(12, -4); ctx.lineTo(8, -1); ctx.lineTo(12, 1.5); ctx.stroke();
+        } else if (f.face === 'panic') {
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 4, 0, Math.PI*2); ctx.arc(11, -2, 3.7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.arc(11.5, -2, 1.5, 0, Math.PI*2); ctx.fill();
+        } else if (f.face === 'deadpan') {
+          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.3;
+          ctx.beginPath(); ctx.moveTo(1.5, -3.4); ctx.lineTo(7.5, -3.4); ctx.moveTo(8.5, -3.4); ctx.lineTo(14, -3.4); ctx.stroke();
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -1.2, 1.8, 0, Math.PI*2); ctx.arc(11, -1.2, 1.8, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(5, 6.2); ctx.lineTo(10.5, 6.2); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -2, 2.2, 0, Math.PI*2); ctx.arc(11, -2, 2.2, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      };
+
       const drawX = f.koalaMode ? vPt.x : vx;
       const drawY = f.koalaMode ? vPt.y : vy;
       ctx.save();
@@ -1723,6 +1907,46 @@
         drawLimb(-24 + squirm, 4, -15 + squirm, -9, 9.5, w.skin);
         drawLimb(15, 19, 22, 2, 9.5, w.skin);
         drawLimb(22, 2, 14, -10, 8.5, w.skin);
+      } else if (f.outcome === 'DEADPAN_TIMBER') {
+        // Stiff statue timber tip-over rotating rigidly around his feet!
+        ctx.save();
+        ctx.rotate(f.rollSpin);
+        drawLimb(-6, -38, -6, 0, 10, w.skinDark);
+        drawLimb(6, -38, 6, 2, 10, w.skin);
+        drawLimb(-13, -72, -15, -42, 8.5, w.skinDark);
+        ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.52, -46, w.bodyW * 1.04, 18, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = w.shirt;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.5, -80, w.bodyW, 38, 10); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+        for (let rx = -w.bodyW * 0.28; rx <= w.bodyW * 0.28; rx += 6) {
+          ctx.beginPath(); ctx.moveTo(rx, -74); ctx.lineTo(rx, -47); ctx.stroke();
+        }
+        drawHead(0, -96, 0);
+        drawLimb(13, -72, 15, -42, 8.5, w.skin);
+        ctx.restore();
+      } else if (f.outcome === 'SITTING_PLOP') {
+        // Polite seated L-shape slide right off the edge of the pole!
+        ctx.save();
+        ctx.translate(0, -24); ctx.rotate(f.rollSpin); ctx.translate(0, 24);
+        drawLimb(-8, -46, -12, -31, 8.5, w.skinDark);
+        drawLimb(-12, -31, 4, -25, 8, w.skinDark);
+        drawLimb(-2, -17, 18, -17, 10, w.skinDark);
+        drawLimb(18, -17, 36, -16, 9, w.skinDark);
+        drawLimb(0, -14, 20, -13, 10, w.skin);
+        drawLimb(20, -13, 39, -11, 9, w.skin);
+        ctx.fillStyle = w.shorts; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.55, -24, w.bodyW * 1.15, 18, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = w.shirt;
+        ctx.beginPath(); ctx.roundRect(-w.bodyW * 0.48, -54, w.bodyW * 0.96, 34, 10); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = w.shirtStripe; ctx.lineWidth = 2;
+        for (let rx = -w.bodyW * 0.26; rx <= w.bodyW * 0.26; rx += 6) {
+          ctx.beginPath(); ctx.moveTo(rx, -49); ctx.lineTo(rx, -25); ctx.stroke();
+        }
+        drawHead(0, -68, 0);
+        drawLimb(6, -46, 10, -29, 9, w.skin);
+        drawLimb(10, -29, 22, -23, 8.5, w.skin);
+        ctx.restore();
       } else {
         // Dramatic full-body rotation for Sky-Kick backflip or Log-Bounce spin!
         if (Math.abs(f.rollSpin) > 0.01) {
@@ -1773,31 +1997,7 @@
         ctx.restore();
 
         // Head + Character Traits
-        ctx.save(); ctx.translate(headX, headY); ctx.rotate(lean * 0.45);
-        ctx.fillStyle = w.skin; ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 3.2;
-        ctx.beginPath(); ctx.arc(0, 0, w.headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (w.style === 'mustache_bald') {
-          ctx.fillStyle = 'rgba(255,236,210,0.55)'; ctx.beginPath(); ctx.ellipse(-2, -7, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-6, -2, 8.5, Math.PI * 0.65, Math.PI * 1.45); ctx.fill();
-          ctx.fillStyle = '#241710'; ctx.beginPath(); ctx.ellipse(7, 4.5, 8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (w.style === 'headband_curls') {
-          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(-3, -7, 11, Math.PI * 0.85, Math.PI * 2.05); ctx.fill();
-          ctx.fillStyle = '#e02828'; ctx.fillRect(-13, -8, 26, 4.5);
-        } else if (w.style === 'beard_cap') {
-          ctx.fillStyle = w.hair; ctx.beginPath(); ctx.arc(4, 5, 11, -0.1, Math.PI * 1.05); ctx.fill();
-          ctx.fillStyle = '#1c3d70'; ctx.beginPath(); ctx.arc(0, -4, 14.5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillRect(2, -7, 16, 4);
-        }
-        if (f.face === 'wince') {
-          ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(2, -4); ctx.lineTo(7, -1); ctx.lineTo(2, 1.5); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(12, -4); ctx.lineTo(8, -1); ctx.lineTo(12, 1.5); ctx.stroke();
-        } else if (f.face === 'panic') {
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -2, 4, 0, Math.PI*2); ctx.arc(11, -2, 3.7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.arc(11.5, -2, 1.5, 0, Math.PI*2); ctx.fill();
-        } else {
-          ctx.fillStyle = '#1e1612'; ctx.beginPath(); ctx.arc(4.5, -2, 2.2, 0, Math.PI*2); ctx.arc(11, -2, 2.2, 0, Math.PI*2); ctx.fill();
-        }
-        ctx.restore();
+        drawHead(headX, headY, lean * 0.45);
 
         // Front Arm (with Swat / Bat / Catch Comic Smear Arc!)
         let aR = f.armRAngle * 0.72;
@@ -1827,23 +2027,35 @@
         }
       }
 
-      // Dramatic Comic Impact Burst + Word ("BONK!", "OUCH!", "GOT IT!!")
+      // Dramatic Comic Impact Burst OR Deadpan Speech Pill
       if (f.impactPulse > 0.08) {
-        ctx.save();
-        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 3;
-        ctx.beginPath();
-        for (let k = 0; k < 12; k++) {
-          const a = (k / 12) * Math.PI * 2 + f.time * 4;
-          const r = (k % 2 === 0 ? 44 : 22) * (0.6 + f.impactPulse * 0.5);
-          const px = Math.cos(a) * r, py = (f.koalaMode ? 18 : -52) + Math.sin(a) * r;
-          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        if (f.outcome === 'DEADPAN_TIMBER' || f.outcome === 'SITTING_PLOP') {
+          if (f.impactLabel) {
+            ctx.save();
+            const py = f.outcome === 'DEADPAN_TIMBER' ? -124 : -102;
+            ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(-36, py - 14, 72, 22, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(f.impactLabel, 0, py + 1); ctx.textAlign = 'left';
+            ctx.restore();
+          }
+        } else {
+          ctx.save();
+          ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let k = 0; k < 12; k++) {
+            const a = (k / 12) * Math.PI * 2 + f.time * 4;
+            const r = (k % 2 === 0 ? 44 : 22) * (0.6 + f.impactPulse * 0.5);
+            const px = Math.cos(a) * r, py = (f.koalaMode ? 18 : -52) + Math.sin(a) * r;
+            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (f.impactLabel) {
+            ctx.fillStyle = '#b91c1c'; ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(f.impactLabel, 0, f.koalaMode ? 23 : -47); ctx.textAlign = 'left';
+          }
+          ctx.restore();
         }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        if (f.impactLabel) {
-          ctx.fillStyle = '#b91c1c'; ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(f.impactLabel, 0, f.koalaMode ? 23 : -47); ctx.textAlign = 'left';
-        }
-        ctx.restore();
       }
       ctx.restore();
 
@@ -1952,13 +2164,15 @@
       // 6. Water Splash, Particles & Celebration Fireworks!
       if (f.splashAmt > 0 && f.splashAge < 0.92) {
         const sp = f.splashAge, sy = vPt.y + 72;
-        ctx.strokeStyle = `rgba(235,252,255,${1 - sp})`; ctx.lineWidth = 5 * (1 - sp * 0.4);
-        ctx.beginPath(); ctx.ellipse(vx, sy, 26 + sp * 95, 10 + sp * 32, 0, 0, Math.PI * 2); ctx.stroke();
+        const sScale = f.splashScale || 1.0;
+        const dropSpan = sScale < 0.65 ? 3 : 5;
+        ctx.strokeStyle = `rgba(235,252,255,${1 - sp})`; ctx.lineWidth = (4.5 * sScale) * (1 - sp * 0.4);
+        ctx.beginPath(); ctx.ellipse(vx, sy, (26 + sp * 95) * sScale, (10 + sp * 32) * sScale, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = `rgba(255,255,255,${1 - sp})`;
-        for (let d = -5; d <= 5; d++) {
-          const dx = vx + d * (12 + sp * 26);
-          const dy = sy - Math.sin(sp * Math.PI) * (76 - Math.abs(d) * 9);
-          ctx.beginPath(); ctx.arc(dx, dy, 6 * (1 - sp * 0.45), 0, Math.PI * 2); ctx.fill();
+        for (let d = -dropSpan; d <= dropSpan; d++) {
+          const dx = vx + d * (12 + sp * 26) * sScale;
+          const dy = sy - Math.sin(sp * Math.PI) * (76 - Math.abs(d) * 9) * sScale;
+          ctx.beginPath(); ctx.arc(dx, dy, 6 * sScale * (1 - sp * 0.45), 0, Math.PI * 2); ctx.fill();
         }
       }
       for (const pt of app.particles) {
@@ -1991,7 +2205,7 @@
         ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px monospace'; ctx.fillText(f.caption, 28, 33);
       }
 
-      if (!isReplay && app.mode !== 'celebration') {
+      if (!isReplay && app.mode !== 'celebration' && app.mode !== 'wipeout') {
         const gx = VW - 188, gy = 14;
         ctx.fillStyle = 'rgba(14,22,34,0.8)'; ctx.beginPath(); ctx.roundRect(gx, gy, 174, 48, 8); ctx.fill();
         ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px monospace'; ctx.fillText('BALANCE', gx + 10, gy + 16);
@@ -2013,7 +2227,7 @@
       }
       ctx.globalAlpha = 1;
 
-      if (!isReplay && app.mode !== 'celebration' && app.controlMode === 'onethumb' && app.drag.active) {
+      if (!isReplay && app.mode !== 'celebration' && app.mode !== 'wipeout' && app.controlMode === 'onethumb' && app.drag.active) {
         const sx = app.drag.startX, sy = app.drag.startY, cx = app.drag.curX, cy = app.drag.curY;
         const duckPull = (cx - sx) < -22;
         ctx.strokeStyle = duckPull ? 'rgba(56,189,248,0.85)' : 'rgba(255,255,255,0.45)'; ctx.lineWidth = 3;
@@ -2034,7 +2248,7 @@
     // =========================================================================
     function syncControlOverlays() {
       const two = document.getElementById('overlay-twothumb'), one = document.getElementById('overlay-onethumb');
-      if (app.mode === 'replay' || app.mode === 'celebration') { two.classList.add('hidden'); one.classList.add('hidden'); }
+      if (app.mode === 'replay' || app.mode === 'celebration' || app.mode === 'wipeout') { two.classList.add('hidden'); one.classList.add('hidden'); }
       else { two.classList.toggle('hidden', app.controlMode !== 'twothumb'); one.classList.toggle('hidden', app.controlMode !== 'onethumb'); }
     }
 
@@ -2100,10 +2314,11 @@
       const btnA = document.getElementById('touch-lunge');
       const btnB = document.getElementById('touch-lunge-b');
       btnA.className = `w-20 h-14 sm:w-24 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg ${st.clsA}${ringPulse}`;
-      btnB.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 font-extrabold text-xs active:scale-95 shadow-lg transition ${st.clsB}${ringPulse}`;
+      btnB.className = `pointer-events-auto w-20 h-14 sm:w-24 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center ${st.clsB}${ringPulse}`;
       document.getElementById('lunge-label-a').textContent = st.label;
       document.getElementById('lunge-sub-a').textContent = st.sub;
       document.getElementById('lunge-label-b').textContent = st.label;
+      document.getElementById('lunge-sub-b').textContent = st.sub;
     }
 
     function updateHUD() {
@@ -2168,6 +2383,8 @@
     document.getElementById('btn-sound').addEventListener('click', (e) => { audio.enabled = !audio.enabled; e.target.textContent = `Audio Foley: ${audio.enabled ? 'ON' : 'OFF'}`; });
     document.getElementById('btn-retry-top').addEventListener('click', createFreshSim);
     document.getElementById('btn-replay-retry').addEventListener('click', createFreshSim);
+    document.getElementById('btn-wipeout-retry').addEventListener('click', createFreshSim);
+    document.getElementById('btn-wipeout-replay').addEventListener('click', enterReplayMode);
     document.getElementById('btn-cel-retry').addEventListener('click', createFreshSim);
     document.getElementById('btn-cel-replay').addEventListener('click', enterReplayMode);
     document.getElementById('btn-cel-next').addEventListener('click', () => {
@@ -2188,25 +2405,32 @@
 
     const stage = document.getElementById('game-stage');
     stage.addEventListener('pointerdown', (e) => {
-      if (app.controlMode !== 'onethumb' || app.mode === 'replay' || app.mode === 'celebration' || e.target.closest('button')) return;
+      if (app.controlMode !== 'onethumb' || app.mode === 'replay' || app.mode === 'celebration' || app.mode === 'wipeout' || app.drag.active || e.target.closest('button')) return;
       const rect = canvas.getBoundingClientRect();
       app.drag.active = true;
+      app.drag.pointerId = e.pointerId;
       app.drag.startX = ((e.clientX - rect.left) / rect.width) * 800;
       app.drag.startY = ((e.clientY - rect.top) / rect.height) * 450;
       app.drag.curX = app.drag.startX; app.drag.curY = app.drag.startY; app.drag.strideAccum = 0.65;
       if (app.mode === 'ready') app.queuedStride = true;
     });
     stage.addEventListener('pointermove', (e) => {
-      if (!app.drag.active) return;
+      if (!app.drag.active || e.pointerId !== app.drag.pointerId) return;
       const rect = canvas.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 800;
       const ny = ((e.clientY - rect.top) / rect.height) * 450;
       app.drag.vx = nx - app.drag.curX; app.drag.curX = nx; app.drag.curY = ny;
       const ctxMode = getActionContext(app.sim).mode;
-      if (app.drag.vx > 20 && ctxMode !== 'WHIFF') { app.queuedLunge = true; app.drag.active = false; }
+      if (app.drag.vx > 20 && ctxMode !== 'WHIFF') { app.queuedLunge = true; app.drag.active = false; app.drag.pointerId = null; }
     });
-    window.addEventListener('pointerup', () => app.drag.active = false);
-    window.addEventListener('pointercancel', () => app.drag.active = false);
+    const endDragPointer = (e) => {
+      if (app.drag.active && e.pointerId === app.drag.pointerId) {
+        app.drag.active = false;
+        app.drag.pointerId = null;
+      }
+    };
+    window.addEventListener('pointerup', endDragPointer);
+    window.addEventListener('pointercancel', endDragPointer);
 
     window.addEventListener('keydown', (e) => {
       if (e.repeat && (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp')) return;
