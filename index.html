@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Greasy Pole — Fiesta Playtest (v3.3)</title>
+  <title>Greasy Pole — Fiesta Playtest (v3.4)</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -67,9 +67,9 @@
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Phase 1 Sandbox v3.3</span>
+          <span>Phase 1 Sandbox v3.4</span>
           <span>•</span>
-          <span>Pavilion Beach Vista · Grease Wear &amp; Courtesy Round · Platform Sabotage · 7 Falls</span>
+          <span>2.5D Pavilion Beach · Courtesy Walk (End w/o Flag) · Platform Sabotage · 7 Falls</span>
         </div>
         <h1 class="text-xl font-bold tracking-tight mt-0.5">Greasy Pole — Difficulty, Falls &amp; Celebration Lab</h1>
       </div>
@@ -121,7 +121,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
         <button data-heat="courtesy" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
           <div>1. Courtesy</div>
-          <span class="block text-xs opacity-80 font-normal">Fresh Grease</span>
+          <span class="block text-xs opacity-80 font-normal">End w/o Flag</span>
         </button>
         <button data-heat="friday" class="heat-btn px-2 py-1.5 rounded-lg text-xs font-semibold border transition text-left">
           <div>2. Fri Heat</div>
@@ -294,7 +294,6 @@
           <div><span class="text-[var(--muted-foreground)]">STYLE:</span> <strong id="stat-score">0</strong></div>
           <div><span class="text-[var(--muted-foreground)]">GRIP:</span> <strong id="stat-grip">100%</strong></div>
           <div><span class="text-[var(--muted-foreground)]">GREASE:</span> <strong id="stat-grease">100%</strong></div>
-          <div id="badge-badform" class="hidden text-amber-400 font-bold">BAD FORM!</div>
         </div>
         <div class="text-[var(--muted-foreground)]">
           Keys: <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">A/D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">←/→</kbd> Balance ·
@@ -362,9 +361,9 @@
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-        <h3 class="font-bold text-sm">Courtesy Round, Grease Wear &amp; Sabotage</h3>
+        <h3 class="font-bold text-sm">Courtesy Walk, Grease Wear &amp; Sabotage</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          Round 1 is the <strong>Courtesy Round</strong>: fresh 100% Crisco wears down as you walk and carries into Stage 2. Don't snatch the Round 1 flag unless you want the secret <strong>BAD FORM!</strong> booby prize. In Stage 5, rivals on the left pier stomp &amp; sling slop!
+          Round 1 is the <strong>Courtesy Round</strong>: the flag cannot be grabbed yet — reach the end without taking it to scrub 100% fresh Crisco for Friday Heat! In Stage 5, rivals on the left pier stomp &amp; sling slop!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -414,8 +413,8 @@
       courtesy: {
         short: 'Courtesy',
         nextLabel: 'Next: Fri Heat (+ Wind) →',
-        label: '1 · Fresh 100% Crisco (Pure Balance)',
-        banner: "ROUND 1 · COURTESY ROUND — Scrub fresh grease & score distance! (Unwritten rule: don't grab the flag yet…)",
+        label: '1 · Courtesy Walk (100% Crisco · End Without Flag)',
+        banner: 'ROUND 1 · COURTESY ROUND — Reach the end without grabbing the flag! (Fresh grease wears down)',
         baseGrease: 1.00, greaseMult: 1.18, windAmp: 0, windFreq: 0.1, hazardScale: 0.5, allowOverlap: false,
         patches: [[0.18, 0.36], [0.46, 0.66], [0.74, 0.94]],
         defaultHazards: { gusts: false, gulls: false, throwables: false, wakes: false, sabotage: false }
@@ -597,23 +596,6 @@
           });
         });
       },
-      badFormBoo() {
-        const c = this.ensure(); if (!c) return;
-        [233.1, 220.0, 185.0].forEach((freq, idx) => {
-          const offset = idx * 0.24;
-          const dur = idx === 2 ? 0.55 : 0.21;
-          const o = c.createOscillator(), g = c.createGain();
-          o.type = 'sawtooth';
-          o.frequency.setValueAtTime(freq, c.currentTime + offset);
-          if (idx === 2) o.frequency.exponentialRampToValueAtTime(155, c.currentTime + offset + dur);
-          const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 540;
-          g.gain.setValueAtTime(0.001, c.currentTime + offset);
-          g.gain.linearRampToValueAtTime(0.11, c.currentTime + offset + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + offset + dur);
-          o.connect(f); f.connect(g); g.connect(c.destination);
-          o.start(c.currentTime + offset); o.stop(c.currentTime + offset + dur + 0.02);
-        });
-      },
       stompThud() {
         const c = this.ensure(); if (!c) return;
         const o = c.createOscillator(), g = c.createGain();
@@ -649,7 +631,6 @@
       heatKey: 'courtesy',     // Start on Round 1 Courtesy Round!
       hazardsEnabled: { ...HEATS.courtesy.defaultHazards },
       poleWear: new Array(20).fill(HEATS.courtesy.baseGrease),
-      badFormUnlocked: false,
       tuningPreset: 'arcade',
       tuning: { ...TUNING_PRESETS.arcade },
       bestDistFt: 0,
@@ -768,13 +749,12 @@
         flagGrabbed: false,
         flagWhiffFlutter: 0,
         lungeStyle: '',
-        outcome: null,      // WIN | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | DEADPAN_TIMBER | SITTING_PLOP | HAZARD_WIPEOUT | WHIFF
+        outcome: null,      // WIN | COURTESY_CLEAR | STRADDLE | LOG_BOUNCE | SKY_KICK | KOALA_SLIDE | DEADPAN_TIMBER | SITTING_PLOP | HAZARD_WIPEOUT | WHIFF
         outcomeTitle: '',
-        impactLabel: '',    // comic word ("BONK!", "OUCH!", "TIMBER.", "WELP.", "BAD FORM!")
+        impactLabel: '',    // comic word ("BONK!", "OUCH!", "TIMBER.", "WELP.", "CLEARED!")
         caption: HEATS[app.heatKey].banner,
         stageBannerTimer: 3.4,
         greaseScrubbed: 0,
-        badForm: false,
         bystanderMood: 'watch',
         impactPulse: 0,
         splashAmt: 0,
@@ -855,8 +835,8 @@
     }
 
     function getActionContext(s) {
-      if (!s || s.outcome) return { mode: 'LUNGE', target: null };
-      if (s.lungeReady && s.polePos >= 0.86) return { mode: 'LUNGE', target: null };
+      if (!s || s.outcome) return { mode: app.heatKey === 'courtesy' ? 'WHIFF' : 'LUNGE', target: null };
+      if (app.heatKey !== 'courtesy' && s.lungeReady && s.polePos >= 0.86) return { mode: 'LUNGE', target: null };
       for (const g of s.gulls) {
         if (!g.hit && !g.swatted && g.progress >= 0.22 && g.progress <= 0.64 && Math.abs(s.polePos - g.targetPos) < 0.17) {
           return { mode: 'SWAT', target: g };
@@ -878,7 +858,7 @@
           }
         }
       }
-      if (s.polePos >= 0.72 || s.lungeReady) return { mode: 'LUNGE', target: null };
+      if (app.heatKey !== 'courtesy' && (s.polePos >= 0.72 || s.lungeReady)) return { mode: 'LUNGE', target: null };
       return { mode: 'WHIFF', target: null };
     }
 
@@ -1010,12 +990,12 @@
         return;
       }
 
-      if (ctxAction.mode === 'WHIFF') {
+      if (ctxAction.mode === 'WHIFF' || app.heatKey === 'courtesy') {
         s.actionAnim = { type: 'whiff', timer: 0.24, max: 0.24, dir: 1 };
         audio.step(false);
         s.leanVel += (s.leanAngle >= 0 ? 1 : -1) * 0.78;
-        addPopup('SWING & A MISS!', '#fbbf24');
-        s.caption = 'WHIFFED THE AIR — WATCH YOUR BALANCE!';
+        addPopup(app.heatKey === 'courtesy' ? 'NO FLAG IN ROUND 1!' : 'SWING & A MISS!', '#fbbf24');
+        s.caption = app.heatKey === 'courtesy' ? 'KEEP WALKING — FLAG STAYS UP IN COURTESY ROUND!' : 'WHIFFED THE AIR — WATCH YOUR BALANCE!';
         return;
       }
 
@@ -1090,35 +1070,40 @@
         s.shake = 12;
         s.flagGrabbed = true;
         s.impactPulse = 1.0;
-        if (app.heatKey === 'courtesy') {
-          s.badForm = true;
-          app.badFormUnlocked = true;
-          s.bystanderMood = 'boo';
-          s.impactLabel = 'BAD FORM!';
-          s.face = 'panic';
-          s.outcomeTitle = 'ACHIEVEMENT: GREASE HOG (BOOBY PRIZE)';
-          s.caption = "HEY!! BAD FORM!! YOU'RE NOT SUPPOSED TO WIN ROUND 1!!";
-          s.styleScore += 300;
-          app.bestDistFt = 45.0;
-          addPopup('BAD FORM! BOOBY PRIZE!', '#fb923c');
-          spawnParticles('confetti', 22, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
-          audio.badFormBoo();
-        } else {
-          s.bystanderMood = 'cheer';
-          s.impactLabel = 'GOT IT!!';
-          s.face = 'triumph';
-          s.outcomeTitle = s.lungeStyle || 'FLAG GRABBED!';
-          s.caption = `VIVA SAN PIETRO!! ${s.outcomeTitle}`;
-          s.styleScore += 1000 + s.hazardsDodged * 120;
-          app.flagsWon += 1;
-          app.bestDistFt = 45.0;
-          addPopup(s.outcomeTitle, '#4ade80');
-          spawnParticles('confetti', 38, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
-          spawnFirework(640, 110);
-          spawnFirework(480, 95);
-          s.hornPulse = 1.0;
-          audio.celebrationHorns();
-        }
+        s.bystanderMood = 'cheer';
+        s.impactLabel = 'GOT IT!!';
+        s.face = 'triumph';
+        s.outcomeTitle = s.lungeStyle || 'FLAG GRABBED!';
+        s.caption = `VIVA SAN PIETRO!! ${s.outcomeTitle}`;
+        s.styleScore += 1000 + s.hazardsDodged * 120;
+        app.flagsWon += 1;
+        app.bestDistFt = 45.0;
+        addPopup(s.outcomeTitle, '#4ade80');
+        spawnParticles('confetti', 38, Math.min(1.02, s.polePos + 0.08), 0.65, 0);
+        spawnFirework(640, 110);
+        spawnFirework(480, 95);
+        s.hornPulse = 1.0;
+        audio.celebrationHorns();
+      } else if (type === 'COURTESY_CLEAR') {
+        app.settleTimer = 2.00;
+        s.hitstop = 0.12;
+        s.shake = 6;
+        s.flagGrabbed = false;
+        s.vertVel = 1.25;
+        s.pitch = 0.85;
+        s.impactPulse = 1.0;
+        s.bystanderMood = 'cheer';
+        s.impactLabel = 'CLEARED!';
+        s.face = 'triumph';
+        s.outcomeTitle = s.lungeStyle || 'COURTESY WALK COMPLETE!';
+        s.caption = 'RESPECTED THE FLAG!! CLEAN COURTESY ROUND!!';
+        s.styleScore += 650 + Math.round(s.greaseScrubbed * 80);
+        app.bestDistFt = 45.0;
+        addPopup('COURTESY CLEARED! +650', '#38bdf8');
+        spawnParticles('confetti', 24, Math.min(1.02, s.polePos + 0.05), 0.55, 0);
+        spawnFirework(620, 120);
+        s.hornPulse = 0.85;
+        audio.celebrationHorns();
       } else {
         scrubPoleAt(s.polePos, 0.12);
         if (app.heatKey === 'courtesy') {
@@ -1596,7 +1581,7 @@
         s.bystanderMood = Math.abs(s.leanAngle) > 0.55 ? 'panic' : 'watch';
 
         const reachNow = computeLungeReach(s, w);
-        s.lungeReady = (s.polePos + reachNow >= 0.96 && Math.abs(s.leanAngle) < 0.80);
+        s.lungeReady = app.heatKey !== 'courtesy' && (s.polePos + reachNow >= 0.96 && Math.abs(s.leanAngle) < 0.80);
         s.actionContext = getActionContext(s).mode;
 
         // Heroic Recovery ("Nice Save!")
@@ -1610,6 +1595,7 @@
         } else {
           s.face = s.polePos > 0.80 ? 'focused' : (Math.abs(s.leanAngle) > 0.48 ? 'panic' : 'focused');
           if (s.lungeReady) s.caption = 'IN RANGE!! HIT LUNGE FOR THE FLAG!!';
+          else if (app.heatKey === 'courtesy' && s.polePos >= 0.74) s.caption = "ALMOST AT THE END — DON'T GRAB THE FLAG!!";
           else if (s.actionContext === 'SWAT') s.caption = 'GULL IN RANGE — HIT ACTION TO SWAT!';
           else if (s.actionContext === 'BAT_CAN') s.caption = 'ALUMINUM CAN — HIT ACTION TO BAT BACK!';
           else if (s.actionContext === 'CATCH_BALLOON') s.caption = 'BALLOON — HIT ACTION TO CATCH & TOSS!';
@@ -1631,7 +1617,10 @@
           }
         }
 
-        if (s.polePos >= 0.985) {
+        if (app.heatKey === 'courtesy' && s.polePos >= 0.965) {
+          s.lungeStyle = 'CLEAN COURTESY WALK!';
+          triggerOutcome('COURTESY_CLEAR');
+        } else if (app.heatKey !== 'courtesy' && s.polePos >= 0.985) {
           s.lungeStyle = 'CLEAN WALK-OFF GRAB!';
           triggerOutcome('WIN');
         } else if (s.footSpread >= 1.0 && s.polePos > 0.20) {
@@ -1728,14 +1717,14 @@
           s.rollSpin += s.rollSpinVel * FIXED_DT;
           s.latOffset += s.fallDir * (0.72 + s.fallEnergy * 0.35) * FIXED_DT;
           s.poleFlex *= 0.93;
-        } else if (s.outcome === 'WIN') {
+        } else if (s.outcome === 'WIN' || s.outcome === 'COURTESY_CLEAR') {
           s.polePos = Math.min(1.09, s.polePos + s.forwardVel * FIXED_DT * 0.65);
           s.forwardVel *= 0.94;
           if (!s.resurfaced) {
             s.vertVel -= 4.6 * FIXED_DT;
             s.height += s.vertVel * FIXED_DT;
           } else {
-            // Bobbing proudly in the harbor holding the red flag aloft!
+            // Bobbing proudly in the harbor after clearing or grabbing!
             s.height = -1.32 + Math.sin(s.time * 6) * 0.08;
             s.pitch *= 0.9;
             s.leanAngle = Math.sin(s.time * 5) * 0.12;
@@ -1763,7 +1752,7 @@
             : Math.max(0.65, Math.min(1.55, 0.65 + (s.fallEnergy || 0.8) * 0.50));
           s.splashAmt = 1; s.splashAge = 0; s.vertVel = 0; s.height = -1.48;
           s.rollSpin = 0; s.rollSpinVel = 0;
-          if (s.outcome === 'WIN') s.resurfaced = true;
+          if (s.outcome === 'WIN' || s.outcome === 'COURTESY_CLEAR') s.resurfaced = true;
           else if (s.outcome !== 'DEADPAN_TIMBER' && s.outcome !== 'SITTING_PLOP') s.face = 'splash';
           spawnParticles('splash', Math.round(16 * s.splashScale), s.polePos, -1.25, s.latOffset);
           audio.splash(s.splashScale);
@@ -1774,7 +1763,7 @@
         }
 
         if (app.mode === 'settle' && app.settleTimer <= 0) {
-          if (s.outcome === 'WIN') {
+          if (s.outcome === 'WIN' || s.outcome === 'COURTESY_CLEAR') {
             enterCelebrationMode();
           } else if (s.isSpectacular) {
             enterReplayMode();
@@ -1802,7 +1791,7 @@
           windTelegraph: s.windTelegraph, windDir: s.windDir, wakeWave: s.wakeWave, wakePhase: s.wakePhase,
           stompWave: s.stompWave, stompPhase: s.stompPhase,
           sabotage: s.sabotage ? { ...s.sabotage } : null,
-          bystanderMood: s.bystanderMood, badForm: s.badForm, stageBannerTimer: s.stageBannerTimer,
+          bystanderMood: s.bystanderMood, stageBannerTimer: s.stageBannerTimer,
           poleWear: app.poleWear.slice(),
           hornPulse: s.hornPulse, caption: s.caption,
           gulls: s.gulls.map(g => ({ ...g })),
@@ -1836,21 +1825,23 @@
       const heading = document.getElementById('cel-heading');
       const badge = document.getElementById('cel-lunge-badge');
       const note = document.getElementById('cel-note');
-      if (app.sim.badForm) {
-        card.className = 'max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-red-500 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md';
-        eyebrow.textContent = "UNWRITTEN RULE VIOLATED · ST. PETER'S FIESTA";
-        heading.textContent = 'BAD FORM!! (BOOBY PRIZE)';
-        badge.textContent = 'GREASE HOG · EMPTY CRISCO TUB';
-        note.textContent = 'You took the flag in the Courtesy Round! You win the Empty Crisco Tub achievement — now try Friday Heat!';
+      if (app.sim.outcome === 'COURTESY_CLEAR') {
+        card.className = 'max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-emerald-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md';
+        eyebrow.textContent = "COURTESY ROUND CLEARED · ST. PETER'S FIESTA";
+        heading.textContent = 'MADE IT TO THE END!';
+        badge.className = 'inline-block mt-1.5 px-3 py-0.5 rounded-full bg-emerald-600 text-xs font-extrabold uppercase tracking-wide';
+        badge.textContent = 'RESPECTED THE FLAG · GREASE SCRUBBED';
+        note.textContent = 'Nice walk across 100% fresh Crisco without taking the flag! Cleared grease carries into Friday Heat.';
         note.classList.remove('hidden');
       } else {
         card.className = 'max-w-md w-full rounded-2xl bg-slate-950/90 border-2 border-amber-400 shadow-2xl p-5 text-white text-center space-y-3 backdrop-blur-md';
         eyebrow.textContent = 'Viva San Pietro · Gloucester, MA';
         heading.textContent = 'CHAMPION OF THE POLE!';
+        badge.className = 'inline-block mt-1.5 px-3 py-0.5 rounded-full bg-red-600 text-xs font-extrabold uppercase tracking-wide';
         badge.textContent = app.sim.outcomeTitle;
         note.classList.add('hidden');
-        spawnFirework(240, 110); spawnFirework(560, 95);
       }
+      spawnFirework(240, 110); spawnFirework(560, 95);
       document.getElementById('btn-cel-next').textContent = HEATS[app.heatKey].nextLabel;
       document.getElementById('cel-time').textContent = `${app.sim.runDuration.toFixed(1)}s`;
       document.getElementById('cel-dodged').textContent = String(app.sim.hazardsDodged);
@@ -1872,7 +1863,7 @@
         ? `${distStr} · Pole ${getAvgPoleGreasePct()}% greased`
         : distStr;
       const nextBtn = document.getElementById('btn-wipeout-next');
-      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN';
+      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN' && app.sim.outcome !== 'COURTESY_CLEAR';
       nextBtn.textContent = HEATS.courtesy.nextLabel;
       nextBtn.classList.toggle('hidden', !canAdvanceCourtesy);
       document.getElementById('wipeout-overlay').classList.remove('hidden');
@@ -1891,7 +1882,7 @@
       document.getElementById('replay-bar').classList.remove('hidden');
       document.getElementById('replay-outcome-tag').textContent = app.sim.outcomeTitle;
       const nextBtn = document.getElementById('btn-replay-next');
-      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN';
+      const canAdvanceCourtesy = app.heatKey === 'courtesy' && app.sim.polePos >= 0.22 && app.sim.outcome !== 'WIN' && app.sim.outcome !== 'COURTESY_CLEAR';
       nextBtn.textContent = HEATS.courtesy.nextLabel;
       nextBtn.classList.toggle('hidden', !canAdvanceCourtesy);
       const scrub = document.getElementById('replay-scrubber');
@@ -2067,7 +2058,7 @@
       ctx.beginPath(); ctx.moveTo(-44, 0); ctx.lineTo(48, 0); ctx.lineTo(34, 16); ctx.lineTo(-30, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#d93829'; ctx.fillRect(-36, 2, 72, 5);
       for (let c = -20; c <= 20; c += 20) {
-        const hop = Math.abs(Math.sin(f.time * (f.flagGrabbed && !f.badForm ? 16 : 5) + c)) * (f.flagGrabbed && !f.badForm ? 11 : 3);
+        const hop = Math.abs(Math.sin(f.time * (f.flagGrabbed || f.outcome === 'COURTESY_CLEAR' ? 16 : 5) + c)) * (f.flagGrabbed || f.outcome === 'COURTESY_CLEAR' ? 11 : 3);
         ctx.fillStyle = '#24303d'; ctx.beginPath(); ctx.arc(c, -9 - hop, 5.5, 0, Math.PI * 2); ctx.fill();
       }
       // Visual Boat Horn Blast Rings on Victory!
@@ -2086,7 +2077,7 @@
       ctx.beginPath(); ctx.ellipse(0, 6, 17, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#0f4c6c'; ctx.beginPath(); ctx.ellipse(0, 5, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f2a96e'; ctx.beginPath(); ctx.arc(0, -4, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      const waveArm = Math.sin(f.time * (f.flagGrabbed ? 14 : 4)) * 0.4;
+      const waveArm = Math.sin(f.time * (f.flagGrabbed || f.outcome === 'COURTESY_CLEAR' ? 14 : 4)) * 0.4;
       ctx.beginPath(); ctx.moveTo(-5, 1); ctx.lineTo(-14, -7 + waveArm * 8); ctx.moveTo(5, 1); ctx.lineTo(14, -7 - waveArm * 8); ctx.stroke();
       ctx.restore();
 
@@ -2229,7 +2220,6 @@
           // Front arm (reacts or holds Crisco slop!)
           let fHandX = 14, fHandY = -44 + armBoost;
           if (mood === 'wince') { fHandX = 8; fHandY = -84; }
-          else if (mood === 'boo') { fHandX = 16; fHandY = -72 + Math.sin(f.time * 18) * 6; }
           else if (sab && sab.kind === 'slop' && !sab.fired) {
             fHandX = -10; fHandY = -66;
           }
@@ -2252,28 +2242,11 @@
             ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
             ctx.fillText(sab.kind === 'stomp' ? 'STOMP!' : 'SLOP!', 0, -108);
             ctx.textAlign = 'left';
-          } else if (mood === 'boo' && slot.idx === 1) {
-            ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#120d0a'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(-22, -118, 44, 18, 6); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#fef2f2'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('BOO!', 0, -105); ctx.textAlign = 'left';
           }
           ctx.restore();
         }
       };
       drawPlatformBystanders();
-
-      // Italian Tricolor Fiesta Bunting
-      const bCols = ['#1e8f48', '#faf7ed', '#d92b2b'];
-      const whip = f.windTelegraph > 0 ? f.windDir * 15 : f.windForce * 15;
-      ctx.strokeStyle = '#241c17'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-60, 24); ctx.quadraticCurveTo(170, 84, 390, 18); ctx.stroke();
-      for (let i = 0; i < 16; i++) {
-        const t = i / 15, bx = -60 + t * 450, by = (1-t)*(1-t)*24 + 2*(1-t)*t*84 + t*t*18;
-        const sway = whip + Math.sin(f.time * 7.5 + i) * 4;
-        ctx.fillStyle = bCols[i % 3];
-        ctx.beginPath(); ctx.moveTo(bx - 9, by); ctx.lineTo(bx + 9, by); ctx.lineTo(bx + sway, by + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
-      }
 
       // 3. RECEDING 2.5D GREASY POLE + WEARABLE PER-SEGMENT CRISCO COAT + IRON COLLAR
       const wear = f.poleWear || app.poleWear;
@@ -2322,10 +2295,21 @@
       });
       ctx.restore();
 
-      // Red Fiesta Flag at Pole Tip (pulses gold when Lunge-Ready; flutters wildly on Fingertip Whiff!)
+      // Red Fiesta Flag at Pole Tip (pulses gold when Lunge-Ready in Rds 2-5; stays untouched in Courtesy Round!)
       const p1 = polePoint(1);
+      if (app.heatKey === 'courtesy' && !f.flagGrabbed) {
+        const pGoal = polePoint(0.965);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(pGoal.x, pGoal.y, 16, 6, 0, 0, Math.PI * 2); ctx.stroke();
+        if (f.polePos >= 0.65 && !isReplay && !f.outcome) {
+          ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('END (NO FLAG)', p1.x - 10, p1.y - 68); ctx.textAlign = 'left';
+        }
+        ctx.restore();
+      }
       if (!f.flagGrabbed) {
-        if (f.lungeReady && !isReplay) {
+        if (f.lungeReady && !isReplay && app.heatKey !== 'courtesy') {
           const pulseR = 26 + Math.sin(f.time * 12) * 5;
           ctx.save();
           ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)'; ctx.lineWidth = 3;
@@ -2927,7 +2911,6 @@
       document.getElementById('stat-score').textContent = String(s.styleScore);
       document.getElementById('stat-grip').textContent = `${Math.round(s.grip * 100)}%`;
       document.getElementById('stat-grease').textContent = `${getAvgPoleGreasePct()}%`;
-      document.getElementById('badge-badform').classList.toggle('hidden', !app.badFormUnlocked);
       syncActionButtonUI();
     }
 
