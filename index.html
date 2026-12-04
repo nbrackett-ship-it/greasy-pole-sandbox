@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Greasy Pole — Fiesta Playtest (v3.4)</title>
+  <title>Greasy Pole — Fiesta Playtest (v3.5)</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -67,7 +67,7 @@
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Phase 1 Sandbox v3.4</span>
+          <span>Phase 1 Sandbox v3.5</span>
           <span>•</span>
           <span>2.5D Pavilion Beach · Courtesy Walk (End w/o Flag) · Platform Sabotage · 7 Falls</span>
         </div>
@@ -179,12 +179,12 @@
                 <span class="text-xs opacity-80">Brace</span>
               </button>
               <button id="touch-stride" class="w-16 h-14 sm:w-20 md:w-24 sm:h-16 rounded-2xl bg-amber-500/85 border-2 border-amber-200/85 text-slate-950 font-extrabold text-xs active:scale-95 active:bg-amber-400 backdrop-blur-sm flex flex-col items-center justify-center shadow-lg">
-                <span class="text-xs sm:text-sm">STRIDE</span>
+                <span class="text-xs sm:text-sm">STEP</span>
                 <span class="text-xs opacity-80">Tap Fast</span>
               </button>
-              <button id="touch-lunge" class="w-20 h-14 sm:w-24 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg">
-                <span id="lunge-label-a" class="text-xs sm:text-sm">ACTION</span>
-                <span id="lunge-sub-a" class="text-xs opacity-90">Swat/Catch</span>
+              <button id="touch-lunge" class="w-24 sm:w-28 h-14 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg whitespace-nowrap">
+                <span id="lunge-label-a" class="text-xs leading-tight whitespace-nowrap">LUNGE/SWAT</span>
+                <span id="lunge-sub-a" class="text-xs opacity-90">Flag/Catch</span>
               </button>
             </div>
           </div>
@@ -193,12 +193,12 @@
         <!-- Scheme B: One-Thumb Drag Helper (Action/Lunge on Left for Right-Handers) -->
         <div id="overlay-onethumb" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-end p-2.5 md:p-4">
           <div class="flex items-end justify-between w-full gap-2">
-            <button id="touch-lunge-b" class="pointer-events-auto w-20 h-14 sm:w-24 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center">
-              <span id="lunge-label-b" class="text-xs sm:text-sm">ACTION</span>
-              <span id="lunge-sub-b" class="text-xs opacity-90">Swat/Catch</span>
+            <button id="touch-lunge-b" class="pointer-events-auto w-24 sm:w-28 h-14 sm:h-16 rounded-2xl bg-red-600/85 border-2 border-red-200/85 text-white font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center whitespace-nowrap">
+              <span id="lunge-label-b" class="text-xs leading-tight whitespace-nowrap">LUNGE/SWAT</span>
+              <span id="lunge-sub-b" class="text-xs opacity-90">Flag/Catch</span>
             </button>
             <div class="px-3 py-1.5 rounded-lg bg-black/55 border border-white/25 text-white text-xs backdrop-blur-sm">
-              Right Thumb Drag: <strong>Right</strong> Stride · <strong>Left</strong> Duck · <strong>Up/Down</strong> Balance · <strong>Flick →</strong> Action
+              Right Thumb Drag: <strong>Right</strong> Step · <strong>Left</strong> Duck · <strong>Up/Down</strong> Balance · <strong>Flick →</strong> Lunge/Swat
             </div>
           </div>
         </div>
@@ -298,8 +298,8 @@
         <div class="text-[var(--muted-foreground)]">
           Keys: <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">A/D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">←/→</kbd> Balance ·
           <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">S/↓</kbd> Duck ·
-          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Space/W</kbd> Stride ·
-          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Shift/Enter</kbd> Action·Lunge ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Space/W</kbd> Step ·
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">Shift/Enter</kbd> Lunge/Swat ·
           <kbd class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">R</kbd> Retry
         </div>
       </div>
@@ -355,9 +355,9 @@
     <!-- Fall & Lunge Discovery Guide -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-        <h3 class="font-bold text-sm">Cap'n, Vinny &amp; Sully + Action/Lunge</h3>
+        <h3 class="font-bold text-sm">Cap'n, Vinny &amp; Sully + Lunge/Swat</h3>
         <p class="text-[var(--muted-foreground)] leading-relaxed">
-          Try <strong>Cap'n</strong> (short yellow-slicker frame dodges overhead gulls &amp; cans more easily, balanced by small steps &amp; shorter lunge reach). Hit <strong>ACTION</strong> to <strong>SWAT!</strong> gulls (+200), <strong>BAT!</strong> aluminum cans or <strong>CATCH!</strong> water balloons (+250), or <strong>LUNGE!</strong> at the flag!
+          Try <strong>Cap'n</strong> (short yellow-slicker frame dodges overhead gulls &amp; cans more easily, balanced by small steps &amp; shorter lunge reach). Hit <strong>LUNGE/SWAT</strong> to <strong>SWAT!</strong> gulls (+200), <strong>BAT!</strong> aluminum cans or <strong>CATCH!</strong> water balloons (+250), or <strong>LUNGE!</strong> at the flag!
         </p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -432,7 +432,7 @@
         short: 'Sat Slop',
         nextLabel: 'Next: Sun Chaos (+ Boats & Wakes) →',
         label: '3 · + Swooping Seagulls (Duck or Swat!)',
-        banner: 'STAGE 3 · SATURDAY SLOP — NEW: Swooping Gloucester Seagulls (Duck or hit Action to Swat!)',
+        banner: 'STAGE 3 · SATURDAY SLOP — NEW: Swooping Gloucester Seagulls (Duck or hit Lunge/Swat!)',
         baseGrease: 0.74, greaseMult: 0.86, windAmp: 0.98, windFreq: 0.32, hazardScale: 0.82, allowOverlap: false,
         patches: [[0.22, 0.35], [0.56, 0.70]],
         defaultHazards: { gusts: true, gulls: true, throwables: false, wakes: false, sabotage: false }
@@ -909,7 +909,7 @@
       audio.step(onGrease);
 
       if (s.footSpread >= 0.62 && s.footSpread < 1.0) {
-        s.caption = 'FEET SPLAYING!! EASE UP ON STRIDE!';
+        s.caption = 'FEET SPLAYING!! EASE UP ON STEP!';
       }
 
       // Emergent Grease Wipeouts (Straddle vs Banana-Peel Sky-Kick!)
@@ -1596,12 +1596,12 @@
           s.face = s.polePos > 0.80 ? 'focused' : (Math.abs(s.leanAngle) > 0.48 ? 'panic' : 'focused');
           if (s.lungeReady) s.caption = 'IN RANGE!! HIT LUNGE FOR THE FLAG!!';
           else if (app.heatKey === 'courtesy' && s.polePos >= 0.74) s.caption = "ALMOST AT THE END — DON'T GRAB THE FLAG!!";
-          else if (s.actionContext === 'SWAT') s.caption = 'GULL IN RANGE — HIT ACTION TO SWAT!';
-          else if (s.actionContext === 'BAT_CAN') s.caption = 'ALUMINUM CAN — HIT ACTION TO BAT BACK!';
-          else if (s.actionContext === 'CATCH_BALLOON') s.caption = 'BALLOON — HIT ACTION TO CATCH & TOSS!';
+          else if (s.actionContext === 'SWAT') s.caption = 'GULL IN RANGE — HIT LUNGE/SWAT TO SWAT!';
+          else if (s.actionContext === 'BAT_CAN') s.caption = 'ALUMINUM CAN — HIT LUNGE/SWAT TO BAT BACK!';
+          else if (s.actionContext === 'CATCH_BALLOON') s.caption = 'BALLOON — HIT LUNGE/SWAT TO CATCH & TOSS!';
           else if (s.isDucking) s.caption = 'DUCKED & BRACED — STEADY!';
           else if (s.windTelegraph > 0) s.caption = s.windDir > 0 ? 'HARBOR GUST → BRACE!' : '← HARBOR GUST! BRACE!';
-          else if (s.footSpread >= 0.62) s.caption = 'FEET SPLAYING!! EASE UP ON STRIDE!';
+          else if (s.footSpread >= 0.62) s.caption = 'FEET SPLAYING!! EASE UP ON STEP!';
           else if (onGrease) s.caption = 'THICK CRISCO PATCH — STEADY STEPS!';
         }
 
@@ -2881,11 +2881,11 @@
     }
 
     const ACTION_STYLES = {
-      SWAT:          { label: 'SWAT!',  sub: 'Bat Gull',   clsA: 'bg-cyan-400/95 border-white text-slate-950 ring-2 ring-cyan-200', clsB: 'bg-cyan-400/95 border-white text-slate-950' },
-      BAT_CAN:       { label: 'BAT!',   sub: 'Swat Can',   clsA: 'bg-amber-300/95 border-white text-slate-950 ring-2 ring-amber-100', clsB: 'bg-amber-300/95 border-white text-slate-950' },
-      CATCH_BALLOON: { label: 'CATCH!', sub: 'Toss Back',  clsA: 'bg-sky-400/95 border-white text-slate-950 ring-2 ring-sky-200', clsB: 'bg-sky-400/95 border-white text-slate-950' },
-      LUNGE:         { label: 'LUNGE!', sub: 'Grab Flag',  clsA: 'bg-red-600/90 border-red-200/90 text-white', clsB: 'bg-red-600/90 border-red-200/90 text-white' },
-      WHIFF:         { label: 'ACTION', sub: 'Swat/Catch', clsA: 'bg-slate-700/85 border-white/40 text-white', clsB: 'bg-slate-700/85 border-white/40 text-white' }
+      SWAT:          { label: 'SWAT!',      sub: 'Bat Gull',   clsA: 'bg-cyan-400/95 border-white text-slate-950 ring-2 ring-cyan-200', clsB: 'bg-cyan-400/95 border-white text-slate-950' },
+      BAT_CAN:       { label: 'BAT!',       sub: 'Swat Can',   clsA: 'bg-amber-300/95 border-white text-slate-950 ring-2 ring-amber-100', clsB: 'bg-amber-300/95 border-white text-slate-950' },
+      CATCH_BALLOON: { label: 'CATCH!',     sub: 'Toss Back',  clsA: 'bg-sky-400/95 border-white text-slate-950 ring-2 ring-sky-200', clsB: 'bg-sky-400/95 border-white text-slate-950' },
+      LUNGE:         { label: 'LUNGE!',     sub: 'Grab Flag',  clsA: 'bg-red-600/90 border-red-200/90 text-white', clsB: 'bg-red-600/90 border-red-200/90 text-white' },
+      WHIFF:         { label: 'LUNGE/SWAT', sub: 'Flag/Catch', clsA: 'bg-slate-700/85 border-white/40 text-white', clsB: 'bg-slate-700/85 border-white/40 text-white' }
     };
 
     function syncActionButtonUI() {
@@ -2895,8 +2895,8 @@
       const ringPulse = (mode === 'LUNGE' && s.lungeReady) ? ' ring-4 ring-amber-300 animate-pulse' : '';
       const btnA = document.getElementById('touch-lunge');
       const btnB = document.getElementById('touch-lunge-b');
-      btnA.className = `w-20 h-14 sm:w-24 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg ${st.clsA}${ringPulse}`;
-      btnB.className = `pointer-events-auto w-20 h-14 sm:w-24 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center ${st.clsB}${ringPulse}`;
+      btnA.className = `w-24 sm:w-28 h-14 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 transition backdrop-blur-sm flex flex-col items-center justify-center shadow-lg whitespace-nowrap ${st.clsA}${ringPulse}`;
+      btnB.className = `pointer-events-auto w-24 sm:w-28 h-14 sm:h-16 rounded-2xl border-2 font-extrabold text-xs active:scale-95 shadow-lg transition backdrop-blur-sm flex flex-col items-center justify-center whitespace-nowrap ${st.clsB}${ringPulse}`;
       document.getElementById('lunge-label-a').textContent = st.label;
       document.getElementById('lunge-sub-a').textContent = st.sub;
       document.getElementById('lunge-label-b').textContent = st.label;
